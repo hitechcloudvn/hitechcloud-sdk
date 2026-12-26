@@ -1,11 +1,10 @@
 > [English](README.md) | **Tiếng Việt**
 
-# HiTechCloud PHP SDK
+# HiTechCloud SDK cho PHP
 
-[![Packagist Version](https://img.shields.io/packagist/v/hitechcloud/sdk)](https://packagist.org/packages/hitechcloud/sdk)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+SDK PHP chính thức cho [HiTechCloud User API](https://developers.hitechcloud.vn/user-api). Tài liệu: <https://developers.hitechcloud.vn/sdk>
 
-PHP SDK chính thức cho [HiTechCloud UserAPI](https://docs.hitechcloud.vn).
+PHP 8.1+, Guzzle 7.
 
 ## Cài đặt
 
@@ -13,182 +12,81 @@ PHP SDK chính thức cho [HiTechCloud UserAPI](https://docs.hitechcloud.vn).
 composer require hitechcloud/sdk
 ```
 
+## Base URL
+
+| Preset | URL |
+|--------|-----|
+| `production` (mặc định) | `https://api.hitechcloud.vn` |
+| `ote` | `https://ote.hitechcloud.vn` (sandbox, tài khoản demo `demo@ote.hitechcloud.vn` / `ote-demo-2026`) |
+| `legacy` / `my` | `https://my.hitechcloud.vn/api` |
+
+Đường dẫn không có tiền tố `/api`. **Tới khi `api.hitechcloud.vn` mở, đặt `HITECHCLOUD_API_URL=https://my.hitechcloud.vn/api`.**
+Biến môi trường: `HITECHCLOUD_API_URL`, `HITECHCLOUD_TOKEN`, `HITECHCLOUD_REFRESH_TOKEN`, `HITECHCLOUD_USERNAME`, `HITECHCLOUD_PASSWORD`.
+
 ## Bắt đầu nhanh
 
-```php
-<?php
+Tạo token cá nhân tại my.hitechcloud.vn → **API & MCP**.
 
+```php
 use HiTechCloud\SDK\HiTechCloud;
 
-// Sử dụng thông tin đăng nhập
-$client = new HiTechCloud(
-    baseUrl: 'https://api.hitechcloud.vn',
-    username: 'your@email.com',
-    password: 'your_password'
-);
+// 1. Personal access token (recommended): reads HITECHCLOUD_API_URL and HITECHCLOUD_TOKEN
+$client = new HiTechCloud();
 
-// Hoặc sử dụng token có sẵn
-$client = new HiTechCloud(
-    token: 'your_api_token'
-);
+// or explicitly: base URL / preset, username, password, token
+$legacy = new HiTechCloud('legacy', null, null, 'hbuat_...');
 
-// Liệt kê dịch vụ
-$services = $client->services->list();
+$details = $client->users->getDetails();
+$invoices = $client->billing->listInvoices()['invoices'];
+$raw = $client->request('GET', '/balance'); // any endpoint, no /api prefix
 
-// Lấy chi tiết tên miền
-$domain = $client->domains->get(123);
-
-// Kiểm tra số dư
-$balance = $client->billing->getBalance();
-```
-
-## Môi trường
-
-| Môi trường | Base URL |
-|-------------|----------|
-| Production  | `https://api.hitechcloud.vn` |
-| Sandbox (OTE) | `https://ote.hitechcloud.vn` |
-
-## Các nhóm API
-
-### Tài khoản & Xác thực
-```php
-$client->auth->login('email', 'password');
-$client->auth->logout();
-$client->auth->refreshToken();
-$client->auth->revokeToken();
-$client->auth->passwordReset('email');
-$client->auth->signup('email', 'password', 'firstName', 'lastName');
-```
-
-### Hồ sơ người dùng
-```php
-$client->users->getDetails();
-$client->users->updateDetails(['first_name' => 'New Name']);
-$client->users->getLogs();
-```
-
-### Dịch vụ
-```php
-$client->services->list();
-$client->services->get($serviceId);
-$client->services->cancel($serviceId, 'No longer needed');
-$client->services->renew($serviceId);
-```
-
-### Tên miền
-```php
-$client->domains->list();
-$client->domains->get($domainId);
-$client->domains->whois('example.com');
-$client->domains->checkAvailability('example.com');
-$client->domains->getNameservers($domainId);
-$client->domains->updateNameservers($domainId, ['ns1' => 'ns1.example.com']);
-$client->domains->getEppCode($domainId);
-```
-
-### Quản lý DNS
-```php
-// Bản ghi DNS của tên miền
-$client->dnsManage->getRecords($domainId);
-$client->dnsManage->createRecord($domainId, ['name' => 'www', 'type' => 'A', 'content' => '1.2.3.4']);
-
-// Zone DNS của dịch vụ
-$client->dns->list();
-$client->dns->addZone($serviceId, 'example.com');
-```
-
-### Chứng chỉ SSL
-```php
-$client->ssl->list();
-$client->ssl->get($certificateId);
-$client->ssl->download($certificateId);
-```
-
-### Thanh toán
-```php
-$client->billing->getBalance();
-$client->billing->listInvoices();
-$client->billing->getInvoice($invoiceId);
-$client->billing->applyCredit($invoiceId);
-```
-
-### Hỗ trợ
-```php
-$client->support->listTickets();
-$client->support->createTicket(['subject' => 'Help', 'message' => '...', 'department_id' => 1]);
-$client->support->getTicket('TKT-001');
-$client->support->reply('TKT-001', 'Additional info');
-```
-
-### Danh bạ
-```php
-$client->contacts->list();
-$client->contacts->create(['first_name' => 'John', 'last_name' => 'Doe']);
-$client->contacts->update($contactId, ['phone' => '+84901234567']);
-$client->contacts->delete($contactId);
-```
-
-### Giỏ hàng
-```php
-$client->cart->get();
-$client->cart->add(1, ['billing_cycle' => 'monthly']);
-$client->cart->applyPromo('DISCOUNT20');
-$client->cart->checkout(['payment_method' => 'sepay']);
-```
-
-### Thông báo
-```php
-$client->notifications->list();
-$client->notifications->getPreferences();
-$client->notifications->updatePreferences(['email' => true, 'sms' => false]);
-```
-
-### Tiếp thị liên kết (Affiliate)
-```php
-$client->affiliate->getDetails();
-$client->affiliate->getBalance();
-$client->affiliate->listReferrals();
-```
-
-### Cloud GPU
-```php
-$client->cloudGpu->list();
-$client->cloudGpu->get($gpuId);
-$client->cloudGpu->start($gpuId);
-```
-
-### Virtualizor
-```php
-$client->virtualizor->list();
-$client->virtualizor->get($vpsId);
-$client->virtualizor->start($vpsId);
-```
-
-## Xử lý lỗi
-
-```php
-use HiTechCloud\SDK\AuthenticationException;
-use HiTechCloud\SDK\NotFoundException;
-use HiTechCloud\SDK\RateLimitException;
-use HiTechCloud\SDK\ValidationException;
-use HiTechCloud\SDK\HiTechCloudException;
-
-try {
-    $client->domains->get(99999);
-} catch (AuthenticationException $e) {
-    echo 'Thông tin đăng nhập không hợp lệ hoặc token đã hết hạn';
-} catch (NotFoundException $e) {
-    echo 'Không tìm thấy tài nguyên';
-} catch (RateLimitException $e) {
-    echo 'Vượt giới hạn tần suất. Thử lại sau ' . $e->getRetryAfter() . ' giây';
-} catch (ValidationException $e) {
-    echo 'Lỗi xác thực dữ liệu: ' . $e->getMessage();
-} catch (HiTechCloudException $e) {
-    echo 'Lỗi API: ' . $e->getMessage();
+foreach ($client->paginate('/tickets', 'tickets', ['perpage' => 50]) as $ticket) {
+    echo $ticket['subject'], PHP_EOL;
 }
 ```
 
+## Xác thực
+
+```php
+// 2. Email + password (lazy login, refresh once on 401)
+$ote = new HiTechCloud('ote', 'demo@ote.hitechcloud.vn', 'ote-demo-2026');
+
+// 3. Two-factor: supply a code or a handler
+$client->login('you@example.com', 'secret', null, fn (array $challenge): string => readline('Code: '));
+```
+
+Token cá nhân (`hbuat_...`) không bao giờ được làm mới. JWT từ `/login` được làm mới một lần khi gặp `401` qua `POST /token`, rồi yêu cầu được gửi lại một lần. Bước 2FA được xử lý theo phản hồi của máy chủ (gửi lại mã trong `code`/`mfa`).
+
+## Lỗi và thử lại
+
+```php
+use HiTechCloud\SDK\HiTechCloudException;
+use HiTechCloud\SDK\RateLimitException;
+
+try {
+    $client->services->get(123);
+} catch (RateLimitException $e) {
+    echo 'retry after ', $e->getRetryAfter();
+} catch (HiTechCloudException $e) {
+    echo $e->getStatusCode(), ' ', json_encode($e->getBody());
+}
+```
+
+`429` được thử lại cho mọi phương thức, `502`/`503`/`504`/lỗi mạng chỉ cho `GET`/`HEAD`, theo `Retry-After` (nếu không có thì backoff mũ kèm jitter), tối đa `maxRetries` lần và không chờ quá mức trần.
+
+## Tuỳ chọn
+
+constructor `($baseUrl, $username, $password, $token, $timeout = 30, $maxRetries = 3, $options)`; `$options`: `refreshToken`, `twoFactorCode`, `onTwoFactor`, `maxRetryDelay`, `userAgent`, `handler` (Guzzle)
+
+## Phát triển
+
+```bash
+composer install
+vendor/bin/phpunit
+```
+
+Kiểm thử thật (chỉ đọc) chỉ chạy khi có `HITECHCLOUD_TOKEN` hoặc `HITECHCLOUD_USERNAME`/`HITECHCLOUD_PASSWORD`.
+
 ## Giấy phép
 
-Giấy phép MIT - xem [LICENSE](../../LICENSE) để biết chi tiết.
+MIT

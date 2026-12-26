@@ -9,7 +9,7 @@ class Contacts extends BaseResource
      */
     public function list(array $params = []): array
     {
-        return $this->http->get('/api/contact', $params);
+        return $this->http->get('/contact', $params);
     }
 
     /**
@@ -17,7 +17,7 @@ class Contacts extends BaseResource
      */
     public function create(array $data): array
     {
-        return $this->http->post('/api/contact', $data);
+        return $this->http->post('/contact', $data);
     }
 
     /**
@@ -25,7 +25,7 @@ class Contacts extends BaseResource
      */
     public function getPrivileges(): array
     {
-        return $this->http->get('/api/contact/privileges');
+        return $this->http->get('/contact/privileges');
     }
 
     /**
@@ -33,7 +33,7 @@ class Contacts extends BaseResource
      */
     public function get(int $contactId): array
     {
-        return $this->http->get('/api/contact/' . $serviceId);
+        return $this->http->get('/contact/' . $serviceId);
     }
 
     /**
@@ -41,7 +41,7 @@ class Contacts extends BaseResource
      */
     public function update(int $contactId, array $data): array
     {
-        return $this->http->put('/api/contact/' . $serviceId, $data);
+        return $this->http->put('/contact/' . $serviceId, $data);
     }
 
 }

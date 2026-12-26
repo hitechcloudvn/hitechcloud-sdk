@@ -55,7 +55,7 @@ def test_list_services():
 | Biến | Mô tả |
 |----------|-------------|
 | `HITECHCLOUD_API_KEY` | API key của bạn |
-| `HITECHCLOUD_BASE_URL` | Base URL tùy chỉnh (mặc định: `https://docs.hitechcloud.vn`) |
+| `HITECHCLOUD_BASE_URL` | Base URL tùy chỉnh (mặc định: `https://developers.hitechcloud.vn`) |
 
 ## Thêm ví dụ
 

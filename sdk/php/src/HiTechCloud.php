@@ -1,11 +1,22 @@
 <?php
 
+declare(strict_types=1);
+
 namespace HiTechCloud\SDK;
 
+/**
+ * Client for the HiTechCloud User API.
+ *
+ * Base URL: preset name (production = https://api.hitechcloud.vn, ote = https://ote.hitechcloud.vn,
+ * legacy = https://my.hitechcloud.vn/api) or URL; null reads HITECHCLOUD_API_URL, then production.
+ * Token: personal access token hbuat_... (recommended) or JWT; null reads HITECHCLOUD_TOKEN.
+ */
 class HiTechCloud
 {
-    const PRODUCTION_URL = 'https://api.hitechcloud.vn';
-    const OTE_URL = 'https://ote.hitechcloud.vn';
+    public const VERSION = HttpClient::VERSION;
+    public const PRODUCTION_URL = 'https://api.hitechcloud.vn';
+    public const OTE_URL = 'https://ote.hitechcloud.vn';
+    public const LEGACY_URL = 'https://my.hitechcloud.vn/api';
 
     private HttpClient $http;
 
@@ -48,19 +59,30 @@ class HiTechCloud
     public Resources\Ipam $ipam;
     public Resources\Partner $partner;
 
+    /**
+     * @param array{refreshToken?: string, twoFactorCode?: string, onTwoFactor?: callable(array<string, mixed>): string,
+     *     maxRetryDelay?: float, userAgent?: string, handler?: \GuzzleHttp\HandlerStack|callable,
+     *     sleep?: callable(float): void, random?: callable(): float} $options
+     */
     public function __construct(
-        string $baseUrl = self::PRODUCTION_URL,
+        ?string $baseUrl = null,
         ?string $username = null,
         ?string $password = null,
         ?string $token = null,
-        int $timeout = 30,
-        int $maxRetries = 3
+        float $timeout = 30,
+        int $maxRetries = 3,
+        array $options = []
     ) {
-        $this->http = new HttpClient($baseUrl, $timeout, $maxRetries);
-
-        if ($token) {
-            $this->http->setToken($token);
+        $this->http = new HttpClient(Config::resolveBaseUrl($baseUrl), $timeout, $maxRetries, $options);
+        $token = $token ?? Config::env(Config::ENV_TOKEN);
+        $this->http->setToken($token, $options['refreshToken'] ?? Config::env(Config::ENV_REFRESH_TOKEN));
+        if ($token === null && $username === null) {
+            $username = Config::env(Config::ENV_USERNAME);
+            $password = Config::env(Config::ENV_PASSWORD);
         }
+        // Password login happens lazily, on the first request.
+        $this->http->setCredentials($username, $password);
+        $this->http->setTwoFactor($options['twoFactorCode'] ?? null, $options['onTwoFactor'] ?? null);
 
         $this->auth = new Resources\Auth($this->http);
         $this->users = new Resources\Users($this->http);
@@ -101,24 +123,103 @@ class HiTechCloud
         $this->ipam = new Resources\Ipam($this->http);
         $this->partner = new Resources\Partner($this->http);
 
-        if ($username && $password && !$token) {
-            $this->login($username, $password);
-        }
     }
 
-    public function login(string $username, string $password): array
+    public function getBaseUrl(): string
     {
-        $result = $this->auth->login($username, $password);
-        if (isset($result['token'])) {
-            $this->http->setToken($result['token']);
-        }
-        return $result;
+        return $this->http->getBaseUrl();
     }
 
+    public function getToken(): ?string
+    {
+        return $this->http->getToken();
+    }
+
+    public function getRefreshToken(): ?string
+    {
+        return $this->http->getRefreshToken();
+    }
+
+    public function setToken(?string $token, ?string $refreshToken = null): void
+    {
+        $this->http->setToken($token, $refreshToken);
+    }
+
+    /**
+     * Log in with email and password (POST /login) and store the token pair.
+     *
+     * @param (callable(array<string, mixed>): string)|null $onTwoFactor
+     * @return array<mixed>
+     */
+    public function login(string $username, string $password, ?string $code = null, ?callable $onTwoFactor = null): array
+    {
+        return $this->http->login($username, $password, $code, $onTwoFactor);
+    }
+
+    /**
+     * Refresh the token pair now (POST /token). Done automatically on 401.
+     *
+     * @return array<mixed>
+     */
+    public function refresh(): array
+    {
+        return $this->http->refresh();
+    }
+
+    /**
+     * Log out (POST /logout) and clear stored tokens, even on error.
+     *
+     * @return array<mixed>
+     */
     public function logout(): array
     {
-        $result = $this->auth->logout();
-        $this->http->clearToken();
-        return $result;
+        try {
+            return $this->http->post('/logout');
+        } finally {
+            $this->http->clearToken();
+            $this->http->setCredentials(null, null);
+        }
+    }
+
+    /**
+     * Call any endpoint; the path has no /api prefix, e.g. request('GET', '/details').
+     *
+     * @param array<string, mixed>|null $body
+     * @param array<string, mixed> $query
+     * @return array<mixed>
+     */
+    public function request(string $method, string $path, ?array $body = null, array $query = []): array
+    {
+        return $this->http->request($method, $path, $body, $query);
+    }
+
+    /**
+     * Iterate every item of a paged list (?page=N, pages counted from 0; pass 'perpage' in $query),
+     * e.g. paginate('/tickets', 'tickets', ['perpage' => 50]). GET /tickets returns
+     * ['tickets' => [...], 'page' => ['current' => 0, 'total' => 3]]. Stops after the last page
+     * reported by page.total, on an empty or repeated page, or after $maxPages.
+     *
+     * @param array<string, mixed> $query
+     * @return \Generator<int, mixed>
+     */
+    public function paginate(string $path, string $itemsKey, array $query = [], int $startPage = 0, int $maxPages = 100): \Generator
+    {
+        $previous = null;
+        for ($page = $startPage; $page < $startPage + $maxPages; $page++) {
+            $result = $this->http->get($path, $query + ['page' => $page]);
+            $items = $result[$itemsKey] ?? null;
+            if (!is_array($items) || $items === [] || $items === $previous) {
+                return;
+            }
+            $previous = $items;
+            yield from array_values($items);
+            $info = $result['page'] ?? null;
+            if (is_array($info) && is_int($info['total'] ?? null)) {
+                $current = is_int($info['current'] ?? null) ? $info['current'] : $page;
+                if ($current + 1 >= $info['total']) {
+                    return;
+                }
+            }
+        }
     }
 }

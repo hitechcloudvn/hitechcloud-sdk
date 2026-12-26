@@ -4,11 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "hitechcloud-sdk"
-version = "1.0.0"
-description = "Official HiTechCloud UserAPI SDK for Python"
+version = "2.0.0"
+description = "Official Python SDK for the HiTechCloud User API"
 readme = "README.md"
 license = {text = "MIT"}
-requires-python = ">=3.8"
+requires-python = ">=3.10"
 authors = [
     {name = "HiTechCloud", email = "support@hitechcloud.vn"},
 ]
@@ -17,8 +17,6 @@ classifiers = [
     "Intended Audience :: Developers",
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.8",
-    "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
@@ -30,15 +28,30 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-async = ["aiohttp>=3.8.0"]
-dev = ["pytest>=7.0", "pytest-asyncio>=0.21", "responses>=0.23"]
+dev = ["pytest>=7.0", "responses>=0.23", "ruff>=0.6", "mypy>=1.8", "types-requests"]
 
 [project.urls]
 Homepage = "https://github.com/hitechcloudvn/hitechcloud-sdk"
-Documentation = "https://docs.hitechcloud.vn"
+Documentation = "https://developers.hitechcloud.vn/sdk"
 Repository = "https://github.com/hitechcloudvn/hitechcloud-sdk"
 Issues = "https://github.com/hitechcloudvn/hitechcloud-sdk/issues"
 
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["hitechcloud*"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools.package-data]
+hitechcloud = ["py.typed"]
+
+[tool.mypy]
+ignore_missing_imports = true

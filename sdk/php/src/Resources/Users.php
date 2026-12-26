@@ -9,7 +9,7 @@ class Users extends BaseResource
      */
     public function getDetails(): array
     {
-        return $this->http->get('/api/details');
+        return $this->http->get('/details');
     }
 
     /**
@@ -17,7 +17,7 @@ class Users extends BaseResource
      */
     public function updateDetails(array $data): array
     {
-        return $this->http->put('/api/details', $data);
+        return $this->http->put('/details', $data);
     }
 
     /**
@@ -25,7 +25,7 @@ class Users extends BaseResource
      */
     public function getLogs(array $params = []): array
     {
-        return $this->http->get('/api/logs', $params);
+        return $this->http->get('/logs', $params);
     }
 
 }

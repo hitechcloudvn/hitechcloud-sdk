@@ -11,12 +11,30 @@ module HiTechCloud
                 :vneidekyc, :will_expired, :url_shortener, :proxmox_backup,
                 :ceph_s3, :pmg, :proxmox, :ipam, :partner
 
+    # token: personal access token hbuat_... (recommended) or JWT; nil reads HITECHCLOUD_TOKEN.
+    # base_url: preset (production, ote, legacy) or URL; nil reads HITECHCLOUD_API_URL, then production.
+    # email/password: password login, done lazily on the first request (2FA via two_factor_code/two_factor_handler).
     def initialize(token: nil, email: nil, password: nil,
-                   base_url: PRODUCTION_URL, sandbox: false,
-                   timeout: 30, max_retries: 3)
+                   base_url: nil, sandbox: false,
+                   timeout: 30, max_retries: 3, refresh_token: nil,
+                   two_factor_code: nil, two_factor_handler: nil, max_retry_delay: 30)
       base_url = OTE_URL if sandbox
 
-      @http = HTTPClient.new(base_url, timeout: timeout, max_retries: max_retries)
+      @http = HTTPClient.new(HiTechCloud.resolve_base_url(base_url), timeout: timeout,
+                                                                     max_retries: max_retries,
+                                                                     max_retry_delay: max_retry_delay)
+      token ||= HiTechCloud.env(ENV_TOKEN)
+      @http.token = token
+      @http.refresh_token = refresh_token || HiTechCloud.env(ENV_REFRESH_TOKEN)
+      if token.nil? && email.nil?
+        email = HiTechCloud.env(ENV_USERNAME)
+        password = ENV.fetch(ENV_PASSWORD, nil)
+      end
+      @http.username = email
+      @http.password = password
+      handler = two_factor_handler
+      handler ||= ->(_challenge) { two_factor_code } if two_factor_code
+      @http.two_factor_handler = handler
 
       @auth = Resources::Auth.new(@http)
       @users = Resources::Users.new(@http)
@@ -57,23 +75,43 @@ module HiTechCloud
       @ipam = Resources::Ipam.new(@http)
       @partner = Resources::Partner.new(@http)
 
-      if token
-        @http.token = token
-      elsif email && password
-        login(email, password)
-      end
     end
 
-    def login(email, password)
-      result = @auth.login(email, password)
-      @http.token = result["token"] if result.is_a?(Hash) && result["token"]
-      result
+    def base_url
+      @http.base_url
     end
 
+    def token
+      @http.token
+    end
+
+    def refresh_token
+      @http.refresh_token
+    end
+
+    # POST /login and store the token pair.
+    def login(email, password, code: nil)
+      @http.login(email, password, code: code)
+    end
+
+    # POST /token now (done automatically on 401).
+    def refresh
+      @http.refresh
+    end
+
+    # POST /logout and clear stored tokens, even on error.
     def logout
-      result = @auth.logout
+      @http.post('/logout')
+    ensure
       @http.token = nil
-      result
+      @http.refresh_token = nil
+      @http.username = nil
+      @http.password = nil
+    end
+
+    # Call any endpoint; path has no /api prefix, e.g. request(:get, '/details').
+    def request(method, path, body: nil, params: nil)
+      @http.request(method, path, body: body, params: params)
     end
   end
 end

@@ -2,7 +2,7 @@
 
 # Tham chiếu API
 
-URL gốc: `https://docs.hitechcloud.vn`
+URL gốc: `https://developers.hitechcloud.vn`
 
 ## Nhóm tài nguyên
 

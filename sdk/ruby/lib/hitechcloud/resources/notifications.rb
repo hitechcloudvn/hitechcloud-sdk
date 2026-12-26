@@ -4,17 +4,17 @@ module HiTechCloud
 
         # List notifications
         def notifications
-          @http.get("/api/notifications")
+          @http.get("/notifications")
         end
 
         # Get new notifications
         def new_notifications
-          @http.get("/api/notifications/new")
+          @http.get("/notifications/new")
         end
 
         # Acknowledge notification
         def acknowledge(id)
-          @http.put("/api/notifications/%{id}/ack" % { id: id })
+          @http.put("/notifications/%{id}/ack" % { id: id })
       end
     end
   end

@@ -9,7 +9,7 @@ class VNeIdeKyc extends BaseResource
      */
     public function startPersonalEkyc(array $params = []): array
     {
-        return $this->http->get('/api/vneidekyc/ekyc/session', $params);
+        return $this->http->get('/vneidekyc/ekyc/session', $params);
     }
 
     /**
@@ -17,7 +17,7 @@ class VNeIdeKyc extends BaseResource
      */
     public function getEkycSession(string $sessionHash): array
     {
-        return $this->http->get('/api/vneidekyc/ekyc/session/' . $sessionHash);
+        return $this->http->get('/vneidekyc/ekyc/session/' . $sessionHash);
     }
 
     /**
@@ -25,7 +25,7 @@ class VNeIdeKyc extends BaseResource
      */
     public function listClientSessions(int $clientId): array
     {
-        return $this->http->get('/api/vneidekyc/ekyc/list/' . $clientId);
+        return $this->http->get('/vneidekyc/ekyc/list/' . $clientId);
     }
 
     /**
@@ -33,7 +33,7 @@ class VNeIdeKyc extends BaseResource
      */
     public function uploadFile(string $sessionHash, array $data): array
     {
-        return $this->http->post('/api/vneidekyc/ekyc/' . $sessionHash . '/upload', $data);
+        return $this->http->post('/vneidekyc/ekyc/' . $sessionHash . '/upload', $data);
     }
 
     /**
@@ -41,7 +41,7 @@ class VNeIdeKyc extends BaseResource
      */
     public function submitEkyc(string $sessionHash, array $data): array
     {
-        return $this->http->post('/api/vneidekyc/ekyc/' . $sessionHash . '/submit', $data);
+        return $this->http->post('/vneidekyc/ekyc/' . $sessionHash . '/submit', $data);
     }
 
     /**
@@ -49,7 +49,7 @@ class VNeIdeKyc extends BaseResource
      */
     public function cancelSession(string $sessionHash): array
     {
-        return $this->http->post('/api/vneidekyc/ekyc/' . $sessionHash . '/cancel');
+        return $this->http->post('/vneidekyc/ekyc/' . $sessionHash . '/cancel');
     }
 
     /**
@@ -57,7 +57,7 @@ class VNeIdeKyc extends BaseResource
      */
     public function acceptEkyc(string $sessionHash): array
     {
-        return $this->http->post('/api/vneidekyc/ekyc/' . $sessionHash . '/accept');
+        return $this->http->post('/vneidekyc/ekyc/' . $sessionHash . '/accept');
     }
 
     /**
@@ -65,7 +65,7 @@ class VNeIdeKyc extends BaseResource
      */
     public function rejectEkyc(string $sessionHash, array $data): array
     {
-        return $this->http->post('/api/vneidekyc/ekyc/' . $sessionHash . '/reject', $data);
+        return $this->http->post('/vneidekyc/ekyc/' . $sessionHash . '/reject', $data);
     }
 
     /**
@@ -73,7 +73,7 @@ class VNeIdeKyc extends BaseResource
      */
     public function lookupOrganization(array $data): array
     {
-        return $this->http->post('/api/vneidekyc/org/lookup', $data);
+        return $this->http->post('/vneidekyc/org/lookup', $data);
     }
 
     /**
@@ -81,7 +81,7 @@ class VNeIdeKyc extends BaseResource
      */
     public function startOrgVerification(array $data): array
     {
-        return $this->http->post('/api/vneidekyc/org/start', $data);
+        return $this->http->post('/vneidekyc/org/start', $data);
     }
 
     /**
@@ -89,7 +89,7 @@ class VNeIdeKyc extends BaseResource
      */
     public function getOrganization(string $orgHash): array
     {
-        return $this->http->get('/api/vneidekyc/org/' . $orgHash);
+        return $this->http->get('/vneidekyc/org/' . $orgHash);
     }
 
     /**
@@ -97,7 +97,7 @@ class VNeIdeKyc extends BaseResource
      */
     public function acceptOrganization(string $orgHash): array
     {
-        return $this->http->post('/api/vneidekyc/org/' . $orgHash . '/accept');
+        return $this->http->post('/vneidekyc/org/' . $orgHash . '/accept');
     }
 
     /**
@@ -105,7 +105,7 @@ class VNeIdeKyc extends BaseResource
      */
     public function rejectOrganization(string $orgHash, array $data): array
     {
-        return $this->http->post('/api/vneidekyc/org/' . $orgHash . '/reject', $data);
+        return $this->http->post('/vneidekyc/org/' . $orgHash . '/reject', $data);
     }
 
     /**
@@ -113,7 +113,7 @@ class VNeIdeKyc extends BaseResource
      */
     public function uploadSignedPdf(array $data): array
     {
-        return $this->http->post('/api/vneidekyc/pdf/upload', $data);
+        return $this->http->post('/vneidekyc/pdf/upload', $data);
     }
 
     /**
@@ -121,7 +121,7 @@ class VNeIdeKyc extends BaseResource
      */
     public function getSignedPdf(string $pdfHash): array
     {
-        return $this->http->get('/api/vneidekyc/pdf/' . $pdfHash);
+        return $this->http->get('/vneidekyc/pdf/' . $pdfHash);
     }
 
     /**
@@ -129,7 +129,7 @@ class VNeIdeKyc extends BaseResource
      */
     public function getClientStatus(int $clientId): array
     {
-        return $this->http->get('/api/vneidekyc/client/' . $clientId . '/status');
+        return $this->http->get('/vneidekyc/client/' . $clientId . '/status');
     }
 
 }

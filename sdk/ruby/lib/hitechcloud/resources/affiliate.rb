@@ -4,32 +4,32 @@ module HiTechCloud
 
         # Get affiliate summary
         def summary
-          @http.get("/api/affiliates/summary")
+          @http.get("/affiliates/summary")
         end
 
         # Get campaigns
         def campaigns
-          @http.get("/api/affiliates/campaigns")
+          @http.get("/affiliates/campaigns")
         end
 
         # Get commissions
         def commissions
-          @http.get("/api/affiliates/commissions")
+          @http.get("/affiliates/commissions")
         end
 
         # Get payouts
         def payouts
-          @http.get("/api/affiliates/payouts")
+          @http.get("/affiliates/payouts")
         end
 
         # Get vouchers
         def vouchers
-          @http.get("/api/affiliates/vouchers")
+          @http.get("/affiliates/vouchers")
         end
 
         # Get commission plans
         def commission_plans
-          @http.get("/api/affiliates/commissionplans")
+          @http.get("/affiliates/commissionplans")
       end
     end
   end

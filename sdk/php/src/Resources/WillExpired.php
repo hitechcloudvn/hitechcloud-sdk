@@ -9,7 +9,7 @@ class WillExpired extends BaseResource
      */
     public function list(array $params = []): array
     {
-        return $this->http->get('/api/willexpired', $params);
+        return $this->http->get('/willexpired', $params);
     }
 
     /**
@@ -17,7 +17,7 @@ class WillExpired extends BaseResource
      */
     public function getSummary(array $params = []): array
     {
-        return $this->http->get('/api/willexpired/summary', $params);
+        return $this->http->get('/willexpired/summary', $params);
     }
 
     /**
@@ -25,7 +25,7 @@ class WillExpired extends BaseResource
      */
     public function getConfig(): array
     {
-        return $this->http->get('/api/willexpired/config');
+        return $this->http->get('/willexpired/config');
     }
 
     /**
@@ -33,7 +33,7 @@ class WillExpired extends BaseResource
      */
     public function listInvoices(): array
     {
-        return $this->http->get('/api/willexpired/invoices');
+        return $this->http->get('/willexpired/invoices');
     }
 
     /**
@@ -41,7 +41,7 @@ class WillExpired extends BaseResource
      */
     public function listRequests(): array
     {
-        return $this->http->get('/api/willexpired/requests');
+        return $this->http->get('/willexpired/requests');
     }
 
     /**
@@ -49,7 +49,7 @@ class WillExpired extends BaseResource
      */
     public function exportAll(): array
     {
-        return $this->http->get('/api/willexpired/export');
+        return $this->http->get('/willexpired/export');
     }
 
     /**
@@ -57,7 +57,7 @@ class WillExpired extends BaseResource
      */
     public function getItem(string $itemType, int $itemId): array
     {
-        return $this->http->get('/api/willexpired/' . $itemType . '/' . $serviceId);
+        return $this->http->get('/willexpired/' . $itemType . '/' . $serviceId);
     }
 
     /**
@@ -65,7 +65,7 @@ class WillExpired extends BaseResource
      */
     public function renew(string $itemType, int $itemId): array
     {
-        return $this->http->post('/api/willexpired/' . $itemType . '/' . $serviceId . '/renew');
+        return $this->http->post('/willexpired/' . $itemType . '/' . $serviceId . '/renew');
     }
 
     /**
@@ -73,7 +73,7 @@ class WillExpired extends BaseResource
      */
     public function getAutorenew(string $itemType, int $itemId): array
     {
-        return $this->http->get('/api/willexpired/' . $itemType . '/' . $serviceId . '/autorenew');
+        return $this->http->get('/willexpired/' . $itemType . '/' . $serviceId . '/autorenew');
     }
 
     /**
@@ -81,7 +81,7 @@ class WillExpired extends BaseResource
      */
     public function setAutorenew(string $itemType, int $itemId, array $data): array
     {
-        return $this->http->put('/api/willexpired/' . $itemType . '/' . $serviceId . '/autorenew', $data);
+        return $this->http->put('/willexpired/' . $itemType . '/' . $serviceId . '/autorenew', $data);
     }
 
 }

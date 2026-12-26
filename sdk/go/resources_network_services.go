@@ -8,16 +8,16 @@ type NetworkServicesResource struct {
 }
 
 // GetIps - Get IPs
-func (r *NetworkServicesResource) GetIps(serviceId int )(map[string]interface{}, error) {
-	return r.client.Get(fmt.Sprintf("/api/service/%d/ip", serviceId), nil)
+func (r *NetworkServicesResource) GetIps(serviceId int) (map[string]interface{}, error) {
+	return r.client.Get(fmt.Sprintf("/service/%d/ip", serviceId), nil)
 }
 
 // GetRdns - Get rDNS
-func (r *NetworkServicesResource) GetRdns(serviceId int )(map[string]interface{}, error) {
-	return r.client.Get(fmt.Sprintf("/api/service/%d/rdns", serviceId), nil)
+func (r *NetworkServicesResource) GetRdns(serviceId int) (map[string]interface{}, error) {
+	return r.client.Get(fmt.Sprintf("/service/%d/rdns", serviceId), nil)
 }
 
 // SetRdns - Set rDNS
-func (r *NetworkServicesResource) SetRdns(serviceId int, data map[string]interface{} )(map[string]interface{}, error) {
-	return r.client.Post(fmt.Sprintf("/api/service/%d/rdns", serviceId), data)
+func (r *NetworkServicesResource) SetRdns(serviceId int, data map[string]interface{}) (map[string]interface{}, error) {
+	return r.client.Post(fmt.Sprintf("/service/%d/rdns", serviceId), data)
 }

@@ -32,7 +32,8 @@ nodejs:
     - if: $CI_COMMIT_TAG == null
   script:
     - cd sdk/nodejs
-    - npm install
+    - npm ci
+    - npm run lint
     - npm test
 
 php:
@@ -45,8 +46,8 @@ php:
     - curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
   script:
     - cd sdk/php
-    - composer install
-    - php -l src/
+    - composer update --no-interaction --prefer-dist
+    - for f in $(find src tests -name '*.php'); do php -l "$f" > /dev/null || exit 1; done
     - vendor/bin/phpunit
 
 go:

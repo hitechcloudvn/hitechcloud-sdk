@@ -9,11 +9,11 @@ public class ServiceStatus : BaseResource
 
     public async Task<Dictionary<string, object?>> StatusesAsync()
     {
-        return await Http.GetAsync("/api/statuses");
+        return await Http.GetAsync("/statuses");
     }
 
     public async Task<Dictionary<string, object?>> UpdateStatusAsync(int id, Dictionary<string, object> data)
     {
-        return await Http.PutAsync(string.Format("/api/statuses/{id}", id), data);
+        return await Http.PutAsync(string.Format("/statuses/{0}", id), data);
     }
 }

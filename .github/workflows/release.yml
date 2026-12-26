@@ -1,9 +1,9 @@
 name: Release
 
-# Publishes a GitHub Release when a version tag is pushed.
-# Also supports manual dispatch to backfill releases for existing tags.
-# Phát hành GitHub Release khi đẩy tag phiên bản.
-# Hỗ trợ chạy thủ công để tạo lại release cho các tag đã có.
+# Publishes a GitHub Release when a version tag is pushed, then publishes packages
+# to registries whose credentials exist in the repository/organization secrets.
+# Phát hành GitHub Release khi đẩy tag phiên bản, rồi đăng gói lên các registry
+# có secret tương ứng (không có secret thì bước đó được bỏ qua).
 
 on:
   push:
@@ -12,17 +12,18 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Existing tag to release (e.g. v1.0.0). Leave empty to release the current ref. / Tag đã có để phát hành (vd: v1.0.0). Để trống nếu phát hành ref hiện tại.'
+        description: 'Existing tag to release (e.g. v2.0.0). Leave empty to release the current ref. / Tag đã có để phát hành.'
         required: false
         default: ''
 
 permissions:
   contents: write
-  packages: write
 
 jobs:
   release:
     runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.tag.outputs.name }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,8 +33,10 @@ jobs:
       - name: Resolve tag name / Xác định tên tag
         id: tag
         shell: bash
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
         run: |
-          TAG="${{ inputs.tag || github.ref_name }}"
+          TAG="${INPUT_TAG:-$GITHUB_REF_NAME}"
           echo "name=$TAG" >> "$GITHUB_OUTPUT"
           echo "Releasing tag: $TAG"
 
@@ -43,8 +46,158 @@ jobs:
           tag_name: ${{ steps.tag.outputs.name }}
           generate_release_notes: true
           body: |
-            ## HiTechCloud UserAPI SDK ${{ steps.tag.outputs.name }}
+            ## HiTechCloud User API SDK ${{ steps.tag.outputs.name }}
 
-            **English** — Official multi-language SDK for the HiTechCloud User API (348 endpoints, 38 groups). See [CHANGELOG.md](https://github.com/hitechcloudvn/hitechcloud-sdk/blob/main/CHANGELOG.md) for details.
+            **English** — Official multi-language SDK for the HiTechCloud User API. See [CHANGELOG.md](https://github.com/hitechcloudvn/hitechcloud-sdk/blob/main/CHANGELOG.md) and https://developers.hitechcloud.vn/sdk.
 
-            **Tiếng Việt** — SDK đa ngôn ngữ chính thức cho HiTechCloud User API (348 endpoint, 38 nhóm). Xem [CHANGELOG.md](https://github.com/hitechcloudvn/hitechcloud-sdk/blob/main/CHANGELOG.md) để biết chi tiết.
+            **Tiếng Việt** — SDK đa ngôn ngữ chính thức cho HiTechCloud User API. Xem [CHANGELOG.vi.md](https://github.com/hitechcloudvn/hitechcloud-sdk/blob/main/CHANGELOG.vi.md) và https://developers.hitechcloud.vn/sdk.
+
+  npm:
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.release.outputs.tag }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      - name: Publish to npm (needs NPM_TOKEN)
+        if: env.NODE_AUTH_TOKEN != ''
+        working-directory: sdk/nodejs
+        run: npm ci && npm test && npm publish --provenance --access public
+      - if: env.NODE_AUTH_TOKEN == ''
+        run: echo "NPM_TOKEN not set - skipping npm publish"
+
+  pypi:
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      PYPI_API_TOKEN: ${{ secrets.PYPI_API_TOKEN }}
+      PYPI_TRUSTED: ${{ vars.PYPI_TRUSTED_PUBLISHING }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.release.outputs.tag }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build
+        if: env.PYPI_API_TOKEN != '' || env.PYPI_TRUSTED == 'true'
+        working-directory: sdk/python
+        run: pip install build && python -m build
+      - name: Publish to PyPI with token (needs PYPI_API_TOKEN)
+        if: env.PYPI_API_TOKEN != ''
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: sdk/python/dist
+          password: ${{ secrets.PYPI_API_TOKEN }}
+      - name: Publish to PyPI with trusted publishing (repository variable PYPI_TRUSTED_PUBLISHING=true)
+        if: env.PYPI_API_TOKEN == '' && env.PYPI_TRUSTED == 'true'
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: sdk/python/dist
+      - if: env.PYPI_API_TOKEN == '' && env.PYPI_TRUSTED != 'true'
+        run: echo "PYPI_API_TOKEN / trusted publishing not configured - skipping PyPI publish"
+
+  packagist:
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      PACKAGIST_USERNAME: ${{ secrets.PACKAGIST_USERNAME }}
+      PACKAGIST_TOKEN: ${{ secrets.PACKAGIST_TOKEN }}
+    steps:
+      - name: Notify Packagist (needs PACKAGIST_USERNAME + PACKAGIST_TOKEN)
+        if: env.PACKAGIST_USERNAME != '' && env.PACKAGIST_TOKEN != ''
+        run: |
+          curl -fsS -X POST -H 'Content-Type: application/json' \
+            "https://packagist.org/api/update-package?username=${PACKAGIST_USERNAME}&apiToken=${PACKAGIST_TOKEN}" \
+            -d '{"repository":{"url":"https://github.com/hitechcloudvn/hitechcloud-sdk"}}'
+      - if: env.PACKAGIST_USERNAME == '' || env.PACKAGIST_TOKEN == ''
+        run: echo "PACKAGIST_USERNAME / PACKAGIST_TOKEN not set - skipping Packagist update"
+
+  nuget:
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.release.outputs.tag }}
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Publish to NuGet (needs NUGET_API_KEY)
+        if: env.NUGET_API_KEY != ''
+        working-directory: sdk/csharp
+        run: |
+          dotnet pack HiTechCloud.SDK.csproj -c Release -o out
+          dotnet nuget push "out/*.nupkg" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
+      - if: env.NUGET_API_KEY == ''
+        run: echo "NUGET_API_KEY not set - skipping NuGet publish"
+
+  rubygems:
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      GEM_HOST_API_KEY: ${{ secrets.RUBYGEMS_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.release.outputs.tag }}
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+      - name: Publish to RubyGems (needs RUBYGEMS_API_KEY)
+        if: env.GEM_HOST_API_KEY != ''
+        working-directory: sdk/ruby
+        run: gem build hitechcloud.gemspec && gem push hitechcloud-*.gem
+      - if: env.GEM_HOST_API_KEY == ''
+        run: echo "RUBYGEMS_API_KEY not set - skipping RubyGems publish"
+
+  maven:
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      MAVEN_CENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+      MAVEN_CENTRAL_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+      MAVEN_GPG_PRIVATE_KEY: ${{ secrets.MAVEN_GPG_PRIVATE_KEY }}
+      MAVEN_GPG_PASSPHRASE: ${{ secrets.MAVEN_GPG_PASSPHRASE }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.release.outputs.tag }}
+      - uses: actions/setup-java@v4
+        if: env.MAVEN_CENTRAL_USERNAME != '' && env.MAVEN_GPG_PRIVATE_KEY != ''
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          server-id: central
+          server-username: MAVEN_CENTRAL_USERNAME
+          server-password: MAVEN_CENTRAL_PASSWORD
+          gpg-private-key: ${{ secrets.MAVEN_GPG_PRIVATE_KEY }}
+          gpg-passphrase: MAVEN_GPG_PASSPHRASE
+      - name: Publish to Maven Central (needs MAVEN_CENTRAL_USERNAME/PASSWORD + MAVEN_GPG_PRIVATE_KEY/PASSPHRASE)
+        if: env.MAVEN_CENTRAL_USERNAME != '' && env.MAVEN_GPG_PRIVATE_KEY != ''
+        working-directory: sdk/java
+        run: mvn -B -P release deploy
+      - if: env.MAVEN_CENTRAL_USERNAME == '' || env.MAVEN_GPG_PRIVATE_KEY == ''
+        run: echo "Maven Central credentials not set - skipping Maven publish"

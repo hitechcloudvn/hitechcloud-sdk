@@ -9,21 +9,21 @@ public class Pmg : BaseResource
 
     public async Task<Dictionary<string, object?>> ConfigAsync(int id)
     {
-        return await Http.GetAsync(string.Format("/api/service/{id}/htcpmg/config", id));
+        return await Http.GetAsync(string.Format("/service/{0}/htcpmg/config", id));
     }
 
     public async Task<Dictionary<string, object?>> AddDomainAsync(int id, Dictionary<string, object> data)
     {
-        return await Http.PostAsync(string.Format("/api/service/{id}/htcpmg/domains", id), data);
+        return await Http.PostAsync(string.Format("/service/{0}/htcpmg/domains", id), data);
     }
 
     public async Task<Dictionary<string, object?>> AddTransportAsync(int id, Dictionary<string, object> data)
     {
-        return await Http.PostAsync(string.Format("/api/service/{id}/htcpmg/transport", id), data);
+        return await Http.PostAsync(string.Format("/service/{0}/htcpmg/transport", id), data);
     }
 
     public async Task<Dictionary<string, object?>> StatsAsync(int id)
     {
-        return await Http.GetAsync(string.Format("/api/service/{id}/htcpmg/stats", id));
+        return await Http.GetAsync(string.Format("/service/{0}/htcpmg/stats", id));
     }
 }

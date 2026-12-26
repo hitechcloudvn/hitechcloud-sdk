@@ -1,28 +1,128 @@
 > **English** | [Tiếng Việt](README.vi.md)
 
-# HiTechCloud UserAPI SDK
+# HiTechCloud User API SDK
 
 [![CI](https://github.com/hitechcloudvn/hitechcloud-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-sdk/actions/workflows/ci.yml)
-[![GitLab Pipeline](https://gitlab.com/hitechcloudvn/hitechcloud-sdk/badges/main/pipeline.svg)](https://gitlab.com/hitechcloudvn/hitechcloud-sdk/-/pipelines)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> Official multi-language SDK for the [HiTechCloud User API](https://docs.hitechcloud.vn) — 348 endpoints across 38 groups.
+Official multi-language SDK for the [HiTechCloud User API](https://developers.hitechcloud.vn/user-api): services, domains, DNS, billing, support tickets, SSL certificates and more (348 endpoints in 38 groups).
 
-## Overview
+Documentation: <https://developers.hitechcloud.vn/sdk>
 
-This repository contains official SDK implementations for the HiTechCloud User API in multiple programming languages. The SDKs provide a clean, idiomatic interface to manage your HiTechCloud account: services, domains, DNS, billing, support tickets, SSL certificates, and more.
+## Base URL and environments
+
+| Preset | Base URL | Use |
+|--------|----------|-----|
+| `production` (default) | `https://api.hitechcloud.vn` | Your real account |
+| `ote` | `https://ote.hitechcloud.vn` | Sandbox with sample data (public demo account below) |
+| `legacy` (alias `my`) | `https://my.hitechcloud.vn/api` | Portal API path that works today |
+
+Endpoint paths never include an `/api` prefix: `GET /details` becomes `https://api.hitechcloud.vn/details` or `https://my.hitechcloud.vn/api/details`.
+
+> **Until `api.hitechcloud.vn` and `ote.hitechcloud.vn` are opened, set `HITECHCLOUD_API_URL=https://my.hitechcloud.vn/api`** (or the preset `legacy`).
+
+Every v2 SDK reads the same environment variables:
+
+| Variable | Meaning |
+|----------|---------|
+| `HITECHCLOUD_API_URL` | Base URL or preset name |
+| `HITECHCLOUD_TOKEN` | Personal access token `hbuat_...` (recommended) or a JWT |
+| `HITECHCLOUD_REFRESH_TOKEN` | Refresh token from `POST /login` (optional) |
+| `HITECHCLOUD_USERNAME` / `HITECHCLOUD_PASSWORD` | Email/password login when no token is set |
+
+## Authentication
+
+1. **Personal access token (recommended for scripts, CI and CLI).** Create one at my.hitechcloud.vn → **API & MCP**, then export `HITECHCLOUD_TOKEN=hbuat_...`. Sent as `Authorization: Bearer hbuat_...`; never refreshed.
+2. **Email and password.** `POST /login` returns `{token, refresh}`; the SDK logs in lazily, refreshes once with `POST /token` when a request gets `401`, and retries that request once.
+3. **Two-factor authentication.** If the server response to `/login` asks for a second factor, the SDK calls your handler (or uses the code you passed) and sends the login again with the code in `code`/`mfa`. Without a code it raises a typed *TwoFactorRequired* error carrying the server challenge.
+
+Public OTE demo account (sandbox only): `demo@ote.hitechcloud.vn` / `ote-demo-2026`.
+
+## Reliability built in
+
+1. Bounded retries: `429` for every method, `502`/`503`/`504` and network errors only for `GET`/`HEAD`; waits follow `Retry-After`, otherwise exponential backoff with jitter; waits longer than 30 s are not taken (you get a rate-limit error with `retryAfter`).
+2. Per-request timeout (30 s default) and `User-Agent: hitechcloud-sdk-<lang>/<version>`.
+3. Typed errors carrying HTTP status and body (authentication, authorization, not found, validation, rate limit, server, network, two-factor).
+4. Pagination helper for list endpoints with `?page=N&perpage=M` (pages count from 0; e.g. `GET /tickets` returns `{tickets, page: {current, total}}`).
+
+## Quick start
+
+```bash
+export HITECHCLOUD_API_URL=https://my.hitechcloud.vn/api   # until api.hitechcloud.vn opens
+export HITECHCLOUD_TOKEN=hbuat_xxx                          # my.hitechcloud.vn → API & MCP
+curl -s "$HITECHCLOUD_API_URL/details" -H "Authorization: Bearer $HITECHCLOUD_TOKEN"
+```
+
+### TypeScript / JavaScript
+
+```bash
+npm install hitechcloud-sdk
+```
+
+```ts
+import { HiTechCloud } from "hitechcloud-sdk";
+
+const client = new HiTechCloud(); // reads HITECHCLOUD_API_URL and HITECHCLOUD_TOKEN
+const { services } = await client.services.list();
+for await (const ticket of client.paginate("/tickets", { itemsKey: "tickets", perPage: 50 })) {
+  console.log(ticket);
+}
+
+// Sandbox with the public demo account
+const ote = new HiTechCloud({ baseUrl: "ote", username: "demo@ote.hitechcloud.vn", password: "ote-demo-2026" });
+```
+
+### Python
+
+```bash
+pip install hitechcloud-sdk
+```
+
+```python
+from hitechcloud import HiTechCloud
+
+client = HiTechCloud()  # reads HITECHCLOUD_API_URL and HITECHCLOUD_TOKEN
+print(client.billing.get_balance())
+for ticket in client.paginate("/tickets", "tickets", per_page=50):
+    print(ticket["subject"])
+```
+
+### Go
+
+```bash
+go get github.com/hitechcloudvn/hitechcloud-sdk/sdk/go
+```
+
+```go
+client, err := hitechcloud.NewClient() // reads HITECHCLOUD_API_URL and HITECHCLOUD_TOKEN
+if err != nil { log.Fatal(err) }
+details, err := client.Users.GetDetails()
+```
+
+### PHP
+
+```bash
+composer require hitechcloud/sdk
+```
+
+```php
+$client = new HiTechCloud\SDK\HiTechCloud(); // reads HITECHCLOUD_API_URL and HITECHCLOUD_TOKEN
+$services = $client->services->list();
+```
+
+Java, C# and Ruby follow the same model; see each folder under [`sdk/`](sdk).
 
 ## Supported Languages
 
 | Language | Package | Status |
 |----------|---------|--------|
-| Python | `hitechcloud-sdk` (PyPI) | ✅ |
-| Node.js | `hitechcloud-sdk` (npm) | ✅ |
-| PHP | `hitechcloud/sdk` (Composer) | ✅ |
-| Go | `github.com/hitechcloudvn/hitechcloud-sdk/sdk/go` | ✅ |
-| Ruby | `hitechcloud_sdk` (RubyGems) | ✅ |
-| Java | `vn.hitechcloud:sdk` (Maven) | ✅ |
-| C# | `HiTechCloud.SDK` (NuGet) | ✅ |
+| Python | `hitechcloud-sdk` (PyPI) | ✅ v2 (retry, refresh, 2FA) |
+| TypeScript / Node.js | `hitechcloud-sdk` (npm) | ✅ v2 (retry, refresh, 2FA) |
+| PHP | `hitechcloud/sdk` (Composer) | ✅ v2 (retry, refresh, 2FA) |
+| Go | `github.com/hitechcloudvn/hitechcloud-sdk/sdk/go` | ✅ v2 (retry, refresh, 2FA) |
+| Ruby | `hitechcloud` (RubyGems) | ✅ v2 (retry, refresh, 2FA) |
+| Java | `vn.hitechcloud:hitechcloud-sdk` (Maven) | ✅ v2 (retry, refresh, 2FA) |
+| C# | `HiTechCloud.SDK` (NuGet) | ✅ v2 (retry, refresh, 2FA) |
 | Kotlin | `vn.hitechcloud:sdk-kotlin` (Maven) | ✅ |
 | Swift | `HiTechCloudSDK` (SPM) | ✅ |
 | Rust | `hitechcloud-sdk` (crates.io) | ✅ |
@@ -35,6 +135,8 @@ This repository contains official SDK implementations for the HiTechCloud User A
 | Shell (Bash) | `hitechcloud.sh` | ✅ |
 | PowerShell | `HiTechCloud.SDK` | ✅ |
 | C (libcurl) | `libhitechcloud` | ✅ |
+
+The other languages are community-grade ports of the v1 surface; their endpoint paths may still carry the old `/api` prefix (use the `legacy` URL without `/api` with them, or prefer one of the v2 SDKs).
 
 ## API Groups
 
@@ -56,139 +158,34 @@ This repository contains official SDK implementations for the HiTechCloud User A
 | Virtualizor Services | 4 | VM suspend, unsuspend, rebuild, SSH keys |
 | Cloud GPU | 6 | VM reboot, start, stop, firewall rules |
 
-## Quick Start
+## Related tools
 
-### Authentication
+| Tool | Where |
+|------|-------|
+| Docs: SDK | <https://developers.hitechcloud.vn/sdk> |
+| Docs: User API reference | <https://developers.hitechcloud.vn/user-api> |
+| CLI `hitechcloud` | [hitechcloudvn/hitechcloud-cli](https://github.com/hitechcloudvn/hitechcloud-cli) · <https://developers.hitechcloud.vn/cli> |
+| MCP for AI assistants (Claude, ChatGPT, Cursor, VS Code...) | `https://mcp.hitechcloud.vn/mcp` · <https://developers.hitechcloud.vn/ket-noi-mcp> |
+| Claude Code plugin and Agent Skills | [hitechcloudvn/hitechcloud-skills](https://github.com/hitechcloudvn/hitechcloud-skills) · <https://developers.hitechcloud.vn/claude-plugin> |
+| VS Code extension | [hitechcloudvn/hitechcloud-vscode](https://github.com/hitechcloudvn/hitechcloud-vscode) · <https://developers.hitechcloud.vn/vscode> |
 
-```bash
-# Get token / Lấy token
-TOKEN=$(curl -s -X POST "https://ote.hitechcloud.vn/login" \
-  -H "Content-Type: application/json" \
-  -d '{"username":"demo@ote.hitechcloud.vn","password":"W9vTyPuJLyTVHAJ3Fe3Coi2h"}' \
-  | grep -o '"token":"[^"]*"' | cut -d'"' -f4)
-
-# Use token / Dùng token
-curl -s "https://ote.hitechcloud.vn/service" \
-  -H "Authorization: Bearer $TOKEN"
-```
-
-### Python
-
-```python
-from hitechcloud import HiTechCloud
-
-client = HiTechCloud(
-    base_url="https://ote.hitechcloud.vn",
-    username="demo@ote.hitechcloud.vn",
-    password="W9vTyPuJLyTVHAJ3Fe3Coi2h"
-)
-
-# List services / Danh sách dịch vụ
-services = client.services.list()
-
-# Get domain details / Xem chi tiết miền
-domain = client.domains.get(123)
-
-# Create support ticket / Tạo phiếu hỗ trợ
-ticket = client.support.create_ticket(
-    subject="Need help",
-    message="Having an issue with my service",
-    department_id=1
-)
-```
-
-### Node.js
-
-```javascript
-import { HiTechCloud } from 'hitechcloud-sdk';
-
-const client = new HiTechCloud({
-    baseUrl: 'https://ote.hitechcloud.vn',
-    username: 'demo@ote.hitechcloud.vn',
-    password: 'W9vTyPuJLyTVHAJ3Fe3Coi2h'
-});
-
-// List services / Danh sách dịch vụ
-const services = await client.services.list();
-
-// Get domain details / Xem chi tiết miền
-const domain = await client.domains.get(123);
-```
-
-### PHP
-
-```php
-use HiTechCloud\SDK\Client;
-
-$client = new Client([
-    'base_url' => 'https://ote.hitechcloud.vn',
-    'username' => 'demo@ote.hitechcloud.vn',
-    'password' => 'W9vTyPuJLyTVHAJ3Fe3Coi2h',
-]);
-
-// List services / Danh sách dịch vụ
-$services = client->services()->list();
-
-// Get domain details / Xem chi tiết miền
-$domain = client->domains()->get(123);
-```
-
-## Environments
-
-| Environment | Base URL | Description |
-|-------------|----------|-------------|
-| Production | `https://api.hitechcloud.vn` | Real account data |
-| OTE (Sandbox) | `https://ote.hitechcloud.vn` | Test environment with sample data |
-
-## Rate Limits
-
-- **120 requests/minute** per IP at the proxy layer
-- Additional rate limits from the origin server
-- `429` response with `Retry-After` header when exceeded
-
-## Error Codes
-
-| Code | Description |
-|------|-------------|
-| 401 | Missing or invalid authentication token |
-| 403 | Insufficient permissions |
-| 404 | Resource not found |
-| 429 | Rate limit exceeded |
-| 500 | Internal server error |
-| 501 | Endpoint not implemented in OTE |
+The folders [`skills/`](skills), [`agents/`](agents) and [`mcp/`](mcp) in this repository are kept for reference; new work lives in the repositories above.
 
 ## Development
 
 ```bash
-# Clone repository / Clone kho lưu trữ
-git clone https://github.com/hitechcloudvn/hitechcloud-sdk.git
-cd hitechcloud-sdk
-
-# Run tests (Python example) / Chạy kiểm thử (ví dụ Python)
-cd sdk/python && pip install -e ".[dev]" && pytest
-
-# Run tests (Node.js example) / Chạy kiểm thử (ví dụ Node.js)
-cd sdk/nodejs && npm install && npm test
+cd sdk/nodejs && npm install && npm run lint && npm test
+cd sdk/python && pip install -e ".[dev]" && ruff check . && pytest
+cd sdk/go && go vet ./... && go test ./...
+cd sdk/php && composer install && vendor/bin/phpunit
 ```
 
-CI/CD runs automatically on GitHub Actions and GitLab CI when you push — do not build release artifacts locally.
-CI/CD chạy tự động trên GitHub Actions và GitLab CI khi bạn đẩy code — không build artifact phát hành ở máy cục bộ.
+Live read-only tests run only when `HITECHCLOUD_TOKEN` (or `HITECHCLOUD_USERNAME`/`HITECHCLOUD_PASSWORD`) is set; CI skips them.
 
-## Contributing
+## Contributing, changelog, license
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) / Xem [CONTRIBUTING.md](CONTRIBUTING.vi.md).
-
-## Changelog
-
-See [CHANGELOG.md](CHANGELOG.md) / Xem [CHANGELOG.md](CHANGELOG.vi.md).
-
-## License
-
-MIT License - see [LICENSE](LICENSE) for details.
+See [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md) and [LICENSE](LICENSE) (MIT).
 
 ## Support
 
-- 📧 Email: support@hitechcloud.vn
-- 📖 Documentation: https://docs.hitechcloud.vn
-- 🐛 Issues: https://github.com/hitechcloudvn/hitechcloud-sdk/issues
-- 🦊 GitLab Mirror: https://gitlab.com/hitechcloudvn/hitechcloud-sdk
+Open a support ticket at my.hitechcloud.vn, or an issue at <https://github.com/hitechcloudvn/hitechcloud-sdk/issues>. Service status: <https://hitechcloud.vn/trang-thai-dich-vu/>.

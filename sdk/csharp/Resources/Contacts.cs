@@ -9,26 +9,26 @@ public class Contacts : BaseResource
 
     public async Task<Dictionary<string, object?>> ContactsAsync()
     {
-        return await Http.GetAsync("/api/contact");
+        return await Http.GetAsync("/contact");
     }
 
     public async Task<Dictionary<string, object?>> CreateContactAsync(Dictionary<string, object> data)
     {
-        return await Http.PostAsync("/api/contact", data);
+        return await Http.PostAsync("/contact", data);
     }
 
     public async Task<Dictionary<string, object?>> PrivilegesAsync()
     {
-        return await Http.GetAsync("/api/contact/privileges");
+        return await Http.GetAsync("/contact/privileges");
     }
 
     public async Task<Dictionary<string, object?>> ContactAsync(int id)
     {
-        return await Http.GetAsync(string.Format("/api/contact/{id}", id));
+        return await Http.GetAsync(string.Format("/contact/{0}", id));
     }
 
     public async Task<Dictionary<string, object?>> UpdateContactAsync(int id, Dictionary<string, object> data)
     {
-        return await Http.PutAsync(string.Format("/api/contact/{id}", id), data);
+        return await Http.PutAsync(string.Format("/contact/{0}", id), data);
     }
 }

@@ -11,27 +11,27 @@ public class Contacts extends BaseResource {
 
     /** List contacts */
     public Map<String, Object> contacts() throws Exception {
-        return http.get("/api/contact");
+        return http.get("/contact");
     }
 
     /** Create contact */
     public Map<String, Object> createContact(Map<String, Object> data) throws Exception {
-        return http.post("/api/contact", data);
+        return http.post("/contact", data);
     }
 
     /** Get privileges */
     public Map<String, Object> privileges() throws Exception {
-        return http.get("/api/contact/privileges");
+        return http.get("/contact/privileges");
     }
 
     /** Get contact */
     public Map<String, Object> contact(int id) throws Exception {
-        return http.get(String.format("/api/contact/%id", id));
+        return http.get(String.format("/contact/%s", id));
     }
 
     /** Update contact */
     public Map<String, Object> updateContact(int id, Map<String, Object> data) throws Exception {
-        return http.put(String.format("/api/contact/%id", id), data);
+        return http.put(String.format("/contact/%s", id), data);
     }
 
 }

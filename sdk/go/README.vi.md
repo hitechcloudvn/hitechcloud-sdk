@@ -1,8 +1,10 @@
 > [English](README.md) | **Tiếng Việt**
 
-# HiTechCloud Go SDK
+# HiTechCloud SDK cho Go
 
-SDK Go cho HiTechCloud UserAPI - Quản lý hosting, tên miền, DNS, SSL, thanh toán và nhiều hơn nữa.
+SDK Go chính thức cho [HiTechCloud User API](https://developers.hitechcloud.vn/user-api). Tài liệu: <https://developers.hitechcloud.vn/sdk>
+
+Go 1.21+, chỉ dùng thư viện chuẩn.
 
 ## Cài đặt
 
@@ -10,256 +12,81 @@ SDK Go cho HiTechCloud UserAPI - Quản lý hosting, tên miền, DNS, SSL, than
 go get github.com/hitechcloudvn/hitechcloud-sdk/sdk/go
 ```
 
+## Base URL
+
+| Preset | URL |
+|--------|-----|
+| `production` (mặc định) | `https://api.hitechcloud.vn` |
+| `ote` | `https://ote.hitechcloud.vn` (sandbox, tài khoản demo `demo@ote.hitechcloud.vn` / `ote-demo-2026`) |
+| `legacy` / `my` | `https://my.hitechcloud.vn/api` |
+
+Đường dẫn không có tiền tố `/api`. **Tới khi `api.hitechcloud.vn` mở, đặt `HITECHCLOUD_API_URL=https://my.hitechcloud.vn/api`.**
+Biến môi trường: `HITECHCLOUD_API_URL`, `HITECHCLOUD_TOKEN`, `HITECHCLOUD_REFRESH_TOKEN`, `HITECHCLOUD_USERNAME`, `HITECHCLOUD_PASSWORD`.
+
 ## Bắt đầu nhanh
 
-```go
-package main
-
-import (
-    "fmt"
-    "log"
-
-    hitechcloud "github.com/hitechcloudvn/hitechcloud-sdk/sdk/go"
-)
-
-func main() {
-    // Đăng nhập bằng email/mật khẩu
-    client, err := hitechcloud.NewClient(
-        hitechcloud.WithEmail("user@example.com", "password"),
-    )
-    if err != nil {
-        log.Fatal(err)
-    }
-    defer client.Logout()
-
-    // Hoặc bằng API token
-    client, err = hitechcloud.NewClient(
-        hitechcloud.WithToken("your-api-token"),
-    )
-    if err != nil {
-        log.Fatal(err)
-    }
-
-    // Liệt kê dịch vụ
-    services, err := client.Services.List(nil)
-    if err != nil {
-        log.Fatal(err)
-    }
-    fmt.Println(services)
-}
-```
-
-## Tùy chọn cấu hình
-
-```go
-client, err := hitechcloud.NewClient(
-    hitechcloud.WithToken("token"),           // API token
-    hitechcloud.WithEmail("email", "pass"),   // Đăng nhập bằng email/mật khẩu
-    hitechcloud.WithBaseURL("https://..."),   // URL gốc tùy chỉnh
-    hitechcloud.WithTimeout(30*time.Second),  // Thời gian chờ của request
-    hitechcloud.WithMaxRetries(3),            // Số lần thử lại tối đa
-    hitechcloud.WithSandbox(),                // Sử dụng môi trường sandbox
-)
-```
-
-## Tài nguyên
-
-### Xác thực
-```go
-client.Auth.Login(email, password)
-client.Auth.Logout()
-client.Auth.RefreshToken()
-client.Auth.RevokeToken()
-client.Auth.PasswordReset(email)
-client.Auth.Signup(email, password, firstName, lastName)
-```
-
-### Người dùng
-```go
-client.Users.GetDetails()
-client.Users.UpdateDetails(data)
-client.Users.GetLogs()
-```
-
-### Dịch vụ
-```go
-client.Services.List(params)
-client.Services.Get(serviceID)
-client.Services.ListMethods()
-client.Services.Cancel(serviceID, reason)
-client.Services.GetLabel(serviceID)
-client.Services.SetLabel(serviceID, label)
-client.Services.Renew(serviceID)
-client.Services.ListBillingCycles(serviceID)
-client.Services.ChangeBillingCycle(serviceID, billingCycle)
-```
-
-### Tên miền
-```go
-client.Domains.List(params)
-client.Domains.Get(domainID)
-client.Domains.GetByName(name)
-client.Domains.Whois(domain)
-client.Domains.WhoisLookup(domain)
-client.Domains.CheckAvailability(domain)
-client.Domains.GetNameservers(domainID)
-client.Domains.UpdateNameservers(domainID, ns)
-client.Domains.GetEppCode(domainID)
-client.Domains.Sync(domainID)
-client.Domains.GetLock(domainID)
-client.Domains.UpdateLock(domainID, reglock)
-client.Domains.UpdateIDProtection(domainID, idprotection)
-client.Domains.GetContact(domainID)
-client.Domains.UpdateContact(domainID, data)
-client.Domains.GetEmailForwarding(domainID)
-client.Domains.UpdateEmailForwarding(domainID, entries)
-client.Domains.GetAvailableTlds()
-client.Domains.Order(domain, years, data)
-client.Domains.Renew(domainID, years)
-client.Domains.GetTldForm(tldID)
-client.Domains.GetDocuments(domainID)
-```
-
-### Quản lý DNS
-```go
-client.DnsManage.GetRecords(domainID)
-client.DnsManage.CreateRecord(domainID, data)
-client.DnsManage.UpdateRecord(domainID, recordID, data)
-client.DnsManage.DeleteRecord(domainID, recordID)
-client.DnsManage.GetRecordTypes()
-client.DnsManage.GetDnssecFlags()
-client.DnsManage.GetDnssecRecords(domainID)
-client.DnsManage.CreateDnssecRecord(domainID, data)
-client.DnsManage.DeleteDnssecRecord(domainID, recordID)
-client.DnsManage.RegisterNameserver(domainID, hostname, ips)
-```
-
-### DNS
-```go
-client.Dns.List(params)
-client.Dns.ListForService(serviceID)
-client.Dns.AddZone(data)
-client.Dns.GetZone(zoneID)
-client.Dns.DeleteZone(zoneID)
-client.Dns.AddRecord(zoneID, data)
-client.Dns.EditRecord(zoneID, recordID, data)
-client.Dns.DeleteRecord(zoneID, recordID)
-```
-
-### SSL
-```go
-client.Ssl.List(params)
-client.Ssl.Get(sslID)
-client.Ssl.Download(sslID)
-client.Ssl.ListAvailable(params)
-client.Ssl.Order(data)
-client.Ssl.ListServerSoftware()
-```
-
-### Thanh toán
-```go
-client.Billing.GetBalance()
-client.Billing.ListInvoices(params)
-client.Billing.GetInvoice(invoiceID)
-client.Billing.ApplyCredit(amount)
-client.Billing.GetPaymentMethods()
-client.Billing.GetPaymentFees()
-```
-
-### Hỗ trợ
-```go
-client.Support.ListDepartments()
-client.Support.ListTickets(params)
-client.Support.GetTicket(ticketID)
-client.Support.CreateTicket(data)
-client.Support.ReplyTicket(ticketID, message)
-client.Support.CloseTicket(ticketID)
-client.Support.ListNews(params)
-client.Support.GetNews(newsID)
-client.Support.ListKbCategories()
-client.Support.ListKbArticles(params)
-client.Support.GetKbArticle(articleID)
-client.Support.SearchKb(query)
-client.Support.ListAnnouncements(params)
-```
-
-### Liên hệ
-```go
-client.Contacts.List(params)
-client.Contacts.Get(contactID)
-client.Contacts.Create(data)
-client.Contacts.Update(contactID, data)
-client.Contacts.Delete(contactID)
-```
-
-### Giỏ hàng
-```go
-client.Cart.Get()
-client.Cart.Add(data)
-client.Cart.Remove(itemID)
-client.Cart.ApplyPromo(code)
-client.Cart.Checkout(data)
-client.Cart.GetPaymentMethods()
-```
-
-### Thông báo
-```go
-client.Notifications.List(params)
-client.Notifications.GetPreferences()
-client.Notifications.UpdatePreferences(data)
-```
-
-### Tiếp thị liên kết
-```go
-client.Affiliate.GetDetails()
-client.Affiliate.GetBalance()
-client.Affiliate.GetPayout()
-client.Affiliate.UpdatePayout(data)
-client.Affiliate.ListReferrals(params)
-client.Affiliate.ListTransactions(params)
-```
-
-### Cloud GPU
-```go
-client.CloudGpu.List(params)
-client.CloudGpu.Get(gpuID)
-client.CloudGpu.Start(gpuID)
-client.CloudGpu.Stop(gpuID)
-client.CloudGpu.Restart(gpuID)
-client.CloudGpu.GetConsole(gpuID)
-```
-
-### Virtualizor
-```go
-client.Virtualizor.List(params)
-client.Virtualizor.Get(vpsID)
-client.Virtualizor.Start(vpsID)
-client.Virtualizor.Stop(vpsID)
-```
-
-## Xử lý lỗi
+Tạo token cá nhân tại my.hitechcloud.vn → **API & MCP**.
 
 ```go
 import hitechcloud "github.com/hitechcloudvn/hitechcloud-sdk/sdk/go"
 
-result, err := client.Services.List(nil)
-if err != nil {
-    switch e := err.(type) {
-    case *hitechcloud.AuthenticationError:
-        fmt.Println("Auth error:", e.Message)
-    case *hitechcloud.NotFoundError:
-        fmt.Println("Not found:", e.Message)
-    case *hitechcloud.RateLimitError:
-        fmt.Println("Rate limited, retry after:", e.RetryAfter, "seconds")
-    case *hitechcloud.ValidationError:
-        fmt.Println("Validation error:", e.Message)
-    case *hitechcloud.ServerError:
-        fmt.Println("Server error:", e.Message)
-    default:
-        fmt.Println("Error:", err)
-    }
+// 1. Personal access token (recommended): reads HITECHCLOUD_API_URL and HITECHCLOUD_TOKEN
+client, err := hitechcloud.NewClient()
+// or explicitly
+client, err = hitechcloud.NewClient(hitechcloud.WithBaseURL("legacy"), hitechcloud.WithToken("hbuat_..."))
+
+details, err := client.Users.GetDetails()
+raw, err := client.Do(ctx, "GET", "/balance", nil, nil) // any endpoint, no /api prefix
+
+err = client.Paginate(ctx, "/tickets", "tickets", map[string]string{"perpage": "50"}, func(item interface{}) error {
+	fmt.Println(item)
+	return nil
+})
+```
+
+## Xác thực
+
+```go
+// 2. Email + password (WithEmail logs in immediately; env credentials log in lazily)
+ote, err := hitechcloud.NewClient(hitechcloud.WithSandbox(), hitechcloud.WithEmail("demo@ote.hitechcloud.vn", "ote-demo-2026"))
+
+// 3. Two-factor
+client, err = hitechcloud.NewClient(hitechcloud.WithTwoFactor(func(challenge map[string]interface{}) (string, error) {
+	return readCode()
+}))
+```
+
+Token cá nhân (`hbuat_...`) không bao giờ được làm mới. JWT từ `/login` được làm mới một lần khi gặp `401` qua `POST /token`, rồi yêu cầu được gửi lại một lần. Bước 2FA được xử lý theo phản hồi của máy chủ (gửi lại mã trong `code`/`mfa`).
+
+## Lỗi và thử lại
+
+```go
+var rl *hitechcloud.RateLimitError
+var tfa *hitechcloud.TwoFactorRequiredError
+switch {
+case errors.As(err, &rl):
+	fmt.Println("retry after", rl.RetryAfter)
+case errors.As(err, &tfa):
+	fmt.Println("2FA needed", tfa.Data)
+default:
+	fmt.Println(hitechcloud.StatusCodeOf(err), err)
 }
 ```
+
+`429` được thử lại cho mọi phương thức, `502`/`503`/`504`/lỗi mạng chỉ cho `GET`/`HEAD`, theo `Retry-After` (nếu không có thì backoff mũ kèm jitter), tối đa `maxRetries` lần và không chờ quá mức trần.
+
+## Tuỳ chọn
+
+`WithBaseURL`, `WithSandbox`, `WithToken`, `WithRefreshToken`, `WithEmail`, `WithTwoFactor`, `WithTimeout` (30s), `WithMaxRetries` (3), `WithMaxRetryDelay` (30s), `WithUserAgent`, `WithHTTPClient`
+
+## Phát triển
+
+```bash
+go vet ./...
+go test ./...
+```
+
+Kiểm thử thật (chỉ đọc) chỉ chạy khi có `HITECHCLOUD_TOKEN` hoặc `HITECHCLOUD_USERNAME`/`HITECHCLOUD_PASSWORD`.
 
 ## Giấy phép
 

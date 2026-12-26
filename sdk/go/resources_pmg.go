@@ -8,21 +8,21 @@ type PmgResource struct {
 }
 
 // GetConfig - Get config
-func (r *PmgResource) GetConfig(serviceId int )(map[string]interface{}, error) {
-	return r.client.Get(fmt.Sprintf("/api/service/%d/htcpmg/config", serviceId), nil)
+func (r *PmgResource) GetConfig(serviceId int) (map[string]interface{}, error) {
+	return r.client.Get(fmt.Sprintf("/service/%d/htcpmg/config", serviceId), nil)
 }
 
 // AddDomain - Add domain
-func (r *PmgResource) AddDomain(serviceId int, data map[string]interface{} )(map[string]interface{}, error) {
-	return r.client.Post(fmt.Sprintf("/api/service/%d/htcpmg/domains", serviceId), data)
+func (r *PmgResource) AddDomain(serviceId int, data map[string]interface{}) (map[string]interface{}, error) {
+	return r.client.Post(fmt.Sprintf("/service/%d/htcpmg/domains", serviceId), data)
 }
 
 // SetTransport - Set transport
-func (r *PmgResource) SetTransport(serviceId int, data map[string]interface{} )(map[string]interface{}, error) {
-	return r.client.Post(fmt.Sprintf("/api/service/%d/htcpmg/transport", serviceId), data)
+func (r *PmgResource) SetTransport(serviceId int, data map[string]interface{}) (map[string]interface{}, error) {
+	return r.client.Post(fmt.Sprintf("/service/%d/htcpmg/transport", serviceId), data)
 }
 
 // GetStats - Get stats
-func (r *PmgResource) GetStats(serviceId int )(map[string]interface{}, error) {
-	return r.client.Get(fmt.Sprintf("/api/service/%d/htcpmg/stats", serviceId), nil)
+func (r *PmgResource) GetStats(serviceId int) (map[string]interface{}, error) {
+	return r.client.Get(fmt.Sprintf("/service/%d/htcpmg/stats", serviceId), nil)
 }

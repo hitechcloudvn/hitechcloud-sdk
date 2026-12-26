@@ -2,6 +2,8 @@
 
 # HiTechCloud MCP Server
 
+> **Use the official MCP server instead.** HiTechCloud runs a hosted MCP server at `https://mcp.hitechcloud.vn/mcp` (Streamable HTTP; OAuth 2.1 or a personal access token `Authorization: Bearer hbuat_...`). Setup for Claude, ChatGPT, Cursor, VS Code and others: <https://developers.hitechcloud.vn/ket-noi-mcp>. This local `server.js` is a legacy example kept for reference and is no longer maintained.
+
 Model Context Protocol (MCP) server for the HiTechCloud User API.
 
 ## Setup

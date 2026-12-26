@@ -2,7 +2,7 @@
 
 # API Reference
 
-Base URL: `https://docs.hitechcloud.vn`
+Base URL: `https://developers.hitechcloud.vn`
 
 ## Resource Groups
 

@@ -4,6 +4,19 @@
 
 SDK C# cho HiTechCloud UserAPI - Quản lý hosting, domains, DNS, SSL, thanh toán và nhiều hơn nữa.
 
+## v2: base URL, xác thực, thử lại
+
+Preset: `production` (mặc định, `https://api.hitechcloud.vn`), `ote` (`https://ote.hitechcloud.vn`), `legacy` (`https://my.hitechcloud.vn/api`). Đường dẫn endpoint không có tiền tố `/api`. **Tới khi `api.hitechcloud.vn` mở, đặt `HITECHCLOUD_API_URL=https://my.hitechcloud.vn/api`.** Biến môi trường: `HITECHCLOUD_API_URL`, `HITECHCLOUD_TOKEN` (token cá nhân `hbuat_...`, khuyên dùng), `HITECHCLOUD_REFRESH_TOKEN`, `HITECHCLOUD_USERNAME`/`HITECHCLOUD_PASSWORD`.
+
+```csharp
+var client = new HiTechCloudClient();                                // HITECHCLOUD_API_URL + HITECHCLOUD_TOKEN
+var legacy = new HiTechCloudClient("hbuat_...", "legacy");
+await client.LoginAsync("demo@ote.hitechcloud.vn", "ote-demo-2026"); // JWT + refresh; 2FA code as 3rd argument
+var raw = await client.RequestAsync("GET", "/details");
+```
+
+JWT được làm mới một lần khi gặp `401` (`POST /token`); bước 2FA gửi mã trong `code`/`mfa` theo phản hồi của máy chủ. `429` được thử lại cho mọi phương thức, `502`/`503`/`504` chỉ cho GET, theo `Retry-After`. User-Agent: `hitechcloud-sdk-csharp/2.0.0`. Tài liệu: <https://developers.hitechcloud.vn/sdk>
+
 ## Cài đặt
 
 ### NuGet

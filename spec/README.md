@@ -30,5 +30,5 @@ openapi-generator generate -i openapi.json -g javascript -o sdk/nodejs
 ## Documentation
 
 Interactive API documentation is available at:
-- [docs.hitechcloud.vn](https://docs.hitechcloud.vn)
-- [Swagger UI](https://docs.hitechcloud.vn/swagger)
+- [developers.hitechcloud.vn/user-api](https://developers.hitechcloud.vn/user-api)
+- [Swagger UI](https://developers.hitechcloud.vn/user-api)

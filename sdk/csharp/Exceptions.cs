@@ -53,3 +53,10 @@ public class ServerException : HiTechCloudException
     public ServerException(string message, int statusCode, object? data)
         : base(message, statusCode, data) { }
 }
+
+/// <summary>The server asked for a second factor and no code was supplied; Data holds the challenge.</summary>
+public class TwoFactorRequiredException : AuthenticationException
+{
+    public TwoFactorRequiredException(string message, int statusCode, object? data)
+        : base(message, statusCode, data) { }
+}

@@ -9,7 +9,7 @@ class Ipam extends BaseResource
      */
     public function listIps(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/htcipam/ips');
+        return $this->http->get('/service/' . $serviceId . '/htcipam/ips');
     }
 
     /**
@@ -17,7 +17,7 @@ class Ipam extends BaseResource
      */
     public function listSubnets(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/htcipam/subnets');
+        return $this->http->get('/service/' . $serviceId . '/htcipam/subnets');
     }
 
     /**
@@ -25,7 +25,7 @@ class Ipam extends BaseResource
      */
     public function listRdns(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/htcipam/rdns');
+        return $this->http->get('/service/' . $serviceId . '/htcipam/rdns');
     }
 
     /**
@@ -33,7 +33,7 @@ class Ipam extends BaseResource
      */
     public function setRdns(int $serviceId, array $data): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/htcipam/rdns', $data);
+        return $this->http->post('/service/' . $serviceId . '/htcipam/rdns', $data);
     }
 
 }

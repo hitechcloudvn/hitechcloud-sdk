@@ -24,4 +24,4 @@ Chào mừng bạn đến với tài liệu HiTechCloud SDK.
 - [Đặc tả OpenAPI](../openapi.json)
 - [Kho lưu trữ GitHub](https://github.com/hitechcloudvn/hitechcloud-sdk)
 - [Mirror GitLab](https://gitlab.com/hitechcloudvn/hitechcloud-sdk)
-- [Tài liệu API](https://docs.hitechcloud.vn)
+- [Tài liệu API](https://developers.hitechcloud.vn)

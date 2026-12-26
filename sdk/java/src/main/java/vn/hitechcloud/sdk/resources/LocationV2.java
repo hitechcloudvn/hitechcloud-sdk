@@ -11,22 +11,22 @@ public class LocationV2 extends BaseResource {
 
     /** Get countries */
     public Map<String, Object> countries() throws Exception {
-        return http.get("/api/location_v2/countries");
+        return http.get("/location_v2/countries");
     }
 
     /** Get states */
     public Map<String, Object> states(String code) throws Exception {
-        return http.get(String.format("/api/location_v2/%code/state", code));
+        return http.get(String.format("/location_v2/%s/state", code));
     }
 
     /** Get cities */
     public Map<String, Object> cities(int id) throws Exception {
-        return http.get(String.format("/api/location_v2/state/%id/city", id));
+        return http.get(String.format("/location_v2/state/%s/city", id));
     }
 
     /** Get city by name */
     public Map<String, Object> cityByName(String name) throws Exception {
-        return http.get(String.format("/api/location_v2/state/city/%name", name));
+        return http.get(String.format("/location_v2/state/city/%s", name));
     }
 
 }

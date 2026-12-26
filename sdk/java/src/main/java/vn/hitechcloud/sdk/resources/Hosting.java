@@ -11,32 +11,32 @@ public class Hosting extends BaseResource {
 
     /** Get reinstall info */
     public Map<String, Object> reinstall(int id) throws Exception {
-        return http.get(String.format("/api/service/%id/reinstall", id));
+        return http.get(String.format("/service/%s/reinstall", id));
     }
 
     /** Reinstall */
     public Map<String, Object> doReinstall(int id, Map<String, Object> data) throws Exception {
-        return http.post(String.format("/api/service/%id/reinstall", id), data);
+        return http.post(String.format("/service/%s/reinstall", id), data);
     }
 
     /** Get status */
     public Map<String, Object> status(int id) throws Exception {
-        return http.get(String.format("/api/service/%id/status", id));
+        return http.get(String.format("/service/%s/status", id));
     }
 
     /** Get bandwidth graphs */
     public Map<String, Object> bandwidthGraphs(int id) throws Exception {
-        return http.get(String.format("/api/service/%id/bandwidth-graphs", id));
+        return http.get(String.format("/service/%s/bandwidth-graphs", id));
     }
 
     /** Get bandwidth */
     public Map<String, Object> bandwidth(int id) throws Exception {
-        return http.get(String.format("/api/service/%id/bandwidth", id));
+        return http.get(String.format("/service/%s/bandwidth", id));
     }
 
     /** Reset password */
     public Map<String, Object> resetPassword(int id, Map<String, Object> data) throws Exception {
-        return http.post(String.format("/api/service/%id/reset", id), data);
+        return http.post(String.format("/service/%s/reset", id), data);
     }
 
 }

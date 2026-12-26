@@ -9,46 +9,46 @@ public class CloudVm : BaseResource
 
     public async Task<Dictionary<string, object?>> UpgradeAsync(int id)
     {
-        return await Http.GetAsync(string.Format("/api/service/{id}/upgrade", id));
+        return await Http.GetAsync(string.Format("/service/{0}/upgrade", id));
     }
 
     public async Task<Dictionary<string, object?>> DoUpgradeAsync(int id, Dictionary<string, object> data)
     {
-        return await Http.PostAsync(string.Format("/api/service/{id}/upgrade", id), data);
+        return await Http.PostAsync(string.Format("/service/{0}/upgrade", id), data);
     }
 
     public async Task<Dictionary<string, object?>> ResourcesAsync(int id)
     {
-        return await Http.GetAsync(string.Format("/api/service/{id}/resources", id));
+        return await Http.GetAsync(string.Format("/service/{0}/resources", id));
     }
 
     public async Task<Dictionary<string, object?>> TemplateAsync(int id, int vmid)
     {
-        return await Http.GetAsync(string.Format("/api/service/{id}/templates/{vmid}", id, vmid));
+        return await Http.GetAsync(string.Format("/service/{0}/templates/{1}", id, vmid));
     }
 
     public async Task<Dictionary<string, object?>> MemoryUsageAsync(int id, int vmid)
     {
-        return await Http.GetAsync(string.Format("/api/service/{id}/vms/{vmid}/usage/memory", id, vmid));
+        return await Http.GetAsync(string.Format("/service/{0}/vms/{1}/usage/memory", id, vmid));
     }
 
     public async Task<Dictionary<string, object?>> VmImagesAsync(int id, int vmid)
     {
-        return await Http.GetAsync(string.Format("/api/service/{id}/vms/{vmid}/images", id, vmid));
+        return await Http.GetAsync(string.Format("/service/{0}/vms/{1}/images", id, vmid));
     }
 
     public async Task<Dictionary<string, object?>> CreateVmImageAsync(int id, int vmid, Dictionary<string, object> data)
     {
-        return await Http.PostAsync(string.Format("/api/service/{id}/vms/{vmid}/images", id, vmid), data);
+        return await Http.PostAsync(string.Format("/service/{0}/vms/{1}/images", id, vmid), data);
     }
 
     public async Task<Dictionary<string, object?>> BootOrderAsync(int id, int vmid, Dictionary<string, object> data)
     {
-        return await Http.PostAsync(string.Format("/api/service/{id}/vms/{vmid}/boot", id, vmid), data);
+        return await Http.PostAsync(string.Format("/service/{0}/vms/{1}/boot", id, vmid), data);
     }
 
     public async Task<Dictionary<string, object?>> TuntapAsync(int id, int vmid, Dictionary<string, object> data)
     {
-        return await Http.PostAsync(string.Format("/api/service/{id}/vms/{vmid}/tuntap", id, vmid), data);
+        return await Http.PostAsync(string.Format("/service/{0}/vms/{1}/tuntap", id, vmid), data);
     }
 }

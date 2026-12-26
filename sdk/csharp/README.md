@@ -4,6 +4,19 @@
 
 C# SDK for HiTechCloud UserAPI - Manage hosting, domains, DNS, SSL, billing, and more.
 
+## v2: base URL, authentication, retries
+
+Presets: `production` (default, `https://api.hitechcloud.vn`), `ote` (`https://ote.hitechcloud.vn`), `legacy` (`https://my.hitechcloud.vn/api`). Endpoint paths carry no `/api` prefix. **Until `api.hitechcloud.vn` opens, set `HITECHCLOUD_API_URL=https://my.hitechcloud.vn/api`.** Environment variables: `HITECHCLOUD_API_URL`, `HITECHCLOUD_TOKEN` (personal access token `hbuat_...`, recommended), `HITECHCLOUD_REFRESH_TOKEN`, `HITECHCLOUD_USERNAME`/`HITECHCLOUD_PASSWORD`.
+
+```csharp
+var client = new HiTechCloudClient();                                // HITECHCLOUD_API_URL + HITECHCLOUD_TOKEN
+var legacy = new HiTechCloudClient("hbuat_...", "legacy");
+await client.LoginAsync("demo@ote.hitechcloud.vn", "ote-demo-2026"); // JWT + refresh; 2FA code as 3rd argument
+var raw = await client.RequestAsync("GET", "/details");
+```
+
+JWTs are refreshed once on `401` (`POST /token`); a second factor is sent in `code`/`mfa` when the server asks for it. `429` is retried for every method, `502`/`503`/`504` only for GET, honouring `Retry-After`. User-Agent: `hitechcloud-sdk-csharp/2.0.0`. Docs: <https://developers.hitechcloud.vn/sdk>
+
 ## Installation
 
 ### NuGet

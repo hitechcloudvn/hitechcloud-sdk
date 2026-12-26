@@ -6,66 +6,101 @@ on:
   pull_request:
     branches: [main]
 
-jobs:
-  python:
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        python-version: ['3.9', '3.10', '3.11', '3.12']
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: ${{ matrix.python-version }}
-      - run: cd sdk/python && pip install -e ".[dev]" && python -m pytest tests/ -v
+permissions:
+  contents: read
 
+jobs:
   nodejs:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         node-version: [18, 20, 22]
+    defaults:
+      run:
+        working-directory: sdk/nodejs
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
-      - run: cd sdk/nodejs && npm install && npm test
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.10', '3.11', '3.12', '3.13']
+    defaults:
+      run:
+        working-directory: sdk/python
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: mypy hitechcloud
+      - run: python -m pytest -v
 
   php:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        php-version: ['8.1', '8.2', '8.3']
+        php-version: ['8.1', '8.2', '8.3', '8.4']
+    defaults:
+      run:
+        working-directory: sdk/php
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php-version }}
-      - run: cd sdk/php && composer install && php -l src/ && vendor/bin/phpunit
+      - run: composer update --no-interaction --prefer-dist
+      - run: for f in $(find src tests -name '*.php'); do php -l "$f" > /dev/null || exit 1; done
+      - run: vendor/bin/phpunit
 
   go:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        go-version: ['1.21', '1.22']
+        go-version: ['1.21', '1.22', '1.23']
+    defaults:
+      run:
+        working-directory: sdk/go
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
           go-version: ${{ matrix.go-version }}
-      - run: cd sdk/go && go vet ./... && go test ./...
+      - run: test -z "$(gofmt -l .)"
+      - run: go vet ./...
+      - run: go test ./...
 
   ruby:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         ruby-version: ['3.1', '3.2', '3.3']
+    defaults:
+      run:
+        working-directory: sdk/ruby
     steps:
       - uses: actions/checkout@v4
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: ${{ matrix.ruby-version }}
-      - run: cd sdk/ruby && bundle install && bundle exec rake test
+          working-directory: sdk/ruby
+      - run: bundle install
+      - run: bundle exec rake test
 
   java:
     runs-on: ubuntu-latest
@@ -75,7 +110,7 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-      - run: cd sdk/java && mvn test
+      - run: cd sdk/java && mvn -B test
 
   csharp:
     runs-on: ubuntu-latest

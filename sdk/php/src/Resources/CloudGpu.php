@@ -9,7 +9,7 @@ class CloudGpu extends BaseResource
      */
     public function reboot(int $serviceId, array $data): array
     {
-        return $this->http->put('/api/service/' . $serviceId . '/vms/reboot', $data);
+        return $this->http->put('/service/' . $serviceId . '/vms/reboot', $data);
     }
 
     /**
@@ -17,7 +17,7 @@ class CloudGpu extends BaseResource
      */
     public function stop(int $serviceId, array $data): array
     {
-        return $this->http->put('/api/service/' . $serviceId . '/vms/stop', $data);
+        return $this->http->put('/service/' . $serviceId . '/vms/stop', $data);
     }
 
     /**
@@ -25,7 +25,7 @@ class CloudGpu extends BaseResource
      */
     public function start(int $serviceId, array $data): array
     {
-        return $this->http->put('/api/service/' . $serviceId . '/vms/start', $data);
+        return $this->http->put('/service/' . $serviceId . '/vms/start', $data);
     }
 
     /**
@@ -33,7 +33,7 @@ class CloudGpu extends BaseResource
      */
     public function getFirewall(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/vms/firewall');
+        return $this->http->get('/service/' . $serviceId . '/vms/firewall');
     }
 
     /**
@@ -41,7 +41,7 @@ class CloudGpu extends BaseResource
      */
     public function createFirewallRule(int $serviceId, array $data): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/vms/firewall', $data);
+        return $this->http->post('/service/' . $serviceId . '/vms/firewall', $data);
     }
 
     /**
@@ -49,7 +49,7 @@ class CloudGpu extends BaseResource
      */
     public function deleteFirewallRule(int $serviceId, int $position): array
     {
-        return $this->http->delete('/api/service/' . $serviceId . '/vms/firewall/' . $position);
+        return $this->http->delete('/service/' . $serviceId . '/vms/firewall/' . $position);
     }
 
 }

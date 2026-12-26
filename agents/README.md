@@ -2,6 +2,8 @@
 
 # HiTechCloud SDK Agents
 
+> **Moved.** Agent definitions are now maintained in [hitechcloudvn/hitechcloud-skills](https://github.com/hitechcloudvn/hitechcloud-skills). The files below are kept for reference only.
+
 AI agent configurations for using the HiTechCloud SDK.
 
 ## Available Agents

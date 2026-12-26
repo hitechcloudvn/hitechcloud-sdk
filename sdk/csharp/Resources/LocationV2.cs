@@ -9,21 +9,21 @@ public class LocationV2 : BaseResource
 
     public async Task<Dictionary<string, object?>> CountriesAsync()
     {
-        return await Http.GetAsync("/api/location_v2/countries");
+        return await Http.GetAsync("/location_v2/countries");
     }
 
     public async Task<Dictionary<string, object?>> StatesAsync(string code)
     {
-        return await Http.GetAsync(string.Format("/api/location_v2/{code}/state", code));
+        return await Http.GetAsync(string.Format("/location_v2/{0}/state", code));
     }
 
     public async Task<Dictionary<string, object?>> CitiesAsync(int id)
     {
-        return await Http.GetAsync(string.Format("/api/location_v2/state/{id}/city", id));
+        return await Http.GetAsync(string.Format("/location_v2/state/{0}/city", id));
     }
 
     public async Task<Dictionary<string, object?>> CityByNameAsync(string name)
     {
-        return await Http.GetAsync(string.Format("/api/location_v2/state/city/{name}", name));
+        return await Http.GetAsync(string.Format("/location_v2/state/city/{0}", name));
     }
 }

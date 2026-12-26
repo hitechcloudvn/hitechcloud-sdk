@@ -9,7 +9,7 @@ class Billing extends BaseResource
      */
     public function getBalance(): array
     {
-        return $this->http->get('/api/balance');
+        return $this->http->get('/balance');
     }
 
     /**
@@ -17,7 +17,7 @@ class Billing extends BaseResource
      */
     public function listInvoices(array $params = []): array
     {
-        return $this->http->get('/api/invoice', $params);
+        return $this->http->get('/invoice', $params);
     }
 
     /**
@@ -25,7 +25,7 @@ class Billing extends BaseResource
      */
     public function getInvoice(int $invoiceId): array
     {
-        return $this->http->get('/api/invoice/' . $serviceId);
+        return $this->http->get('/invoice/' . $serviceId);
     }
 
     /**
@@ -33,7 +33,7 @@ class Billing extends BaseResource
      */
     public function applyCredit(int $invoiceId, array $data): array
     {
-        return $this->http->post('/api/invoice/' . $serviceId . '/credit', $data);
+        return $this->http->post('/invoice/' . $serviceId . '/credit', $data);
     }
 
     /**
@@ -41,7 +41,7 @@ class Billing extends BaseResource
      */
     public function listPayments(array $params = []): array
     {
-        return $this->http->get('/api/payment', $params);
+        return $this->http->get('/payment', $params);
     }
 
     /**
@@ -49,7 +49,7 @@ class Billing extends BaseResource
      */
     public function getPaymentFees(): array
     {
-        return $this->http->get('/api/payment/fees');
+        return $this->http->get('/payment/fees');
     }
 
 }

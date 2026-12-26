@@ -4,12 +4,12 @@ module HiTechCloud
 
         # List statuses
         def statuses
-          @http.get("/api/statuses")
+          @http.get("/statuses")
         end
 
         # Update status
         def update_status(id, data)
-          @http.put("/api/statuses/%{id}" % { id: id }, data)
+          @http.put("/statuses/%{id}" % { id: id }, data)
       end
     end
   end

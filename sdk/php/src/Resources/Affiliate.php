@@ -9,7 +9,7 @@ class Affiliate extends BaseResource
      */
     public function getSummary(): array
     {
-        return $this->http->get('/api/affiliates/summary');
+        return $this->http->get('/affiliates/summary');
     }
 
     /**
@@ -17,7 +17,7 @@ class Affiliate extends BaseResource
      */
     public function listCampaigns(): array
     {
-        return $this->http->get('/api/affiliates/campaigns');
+        return $this->http->get('/affiliates/campaigns');
     }
 
     /**
@@ -25,7 +25,7 @@ class Affiliate extends BaseResource
      */
     public function listCommissions(array $params = []): array
     {
-        return $this->http->get('/api/affiliates/commissions', $params);
+        return $this->http->get('/affiliates/commissions', $params);
     }
 
     /**
@@ -33,7 +33,7 @@ class Affiliate extends BaseResource
      */
     public function listPayouts(): array
     {
-        return $this->http->get('/api/affiliates/payouts');
+        return $this->http->get('/affiliates/payouts');
     }
 
     /**
@@ -41,7 +41,7 @@ class Affiliate extends BaseResource
      */
     public function listVouchers(): array
     {
-        return $this->http->get('/api/affiliates/vouchers');
+        return $this->http->get('/affiliates/vouchers');
     }
 
     /**
@@ -49,7 +49,7 @@ class Affiliate extends BaseResource
      */
     public function listCommissionPlans(): array
     {
-        return $this->http->get('/api/affiliates/commissionplans');
+        return $this->http->get('/affiliates/commissionplans');
     }
 
 }

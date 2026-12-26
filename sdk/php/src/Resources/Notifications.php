@@ -9,7 +9,7 @@ class Notifications extends BaseResource
      */
     public function list(array $params = []): array
     {
-        return $this->http->get('/api/notifications', $params);
+        return $this->http->get('/notifications', $params);
     }
 
     /**
@@ -17,7 +17,7 @@ class Notifications extends BaseResource
      */
     public function getNew(): array
     {
-        return $this->http->get('/api/notifications/new');
+        return $this->http->get('/notifications/new');
     }
 
     /**
@@ -25,7 +25,7 @@ class Notifications extends BaseResource
      */
     public function acknowledge(int $notificationId): array
     {
-        return $this->http->put('/api/notifications/' . $serviceId . '/ack');
+        return $this->http->put('/notifications/' . $serviceId . '/ack');
     }
 
 }

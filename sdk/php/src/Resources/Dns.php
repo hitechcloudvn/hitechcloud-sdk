@@ -9,7 +9,7 @@ class Dns extends BaseResource
      */
     public function listZones(array $params = []): array
     {
-        return $this->http->get('/api/dns', $params);
+        return $this->http->get('/dns', $params);
     }
 
     /**
@@ -17,7 +17,7 @@ class Dns extends BaseResource
      */
     public function createZone(int $serviceId, array $data): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/dns', $data);
+        return $this->http->post('/service/' . $serviceId . '/dns', $data);
     }
 
     /**
@@ -25,7 +25,7 @@ class Dns extends BaseResource
      */
     public function getZones(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/dns');
+        return $this->http->get('/service/' . $serviceId . '/dns');
     }
 
     /**
@@ -33,7 +33,7 @@ class Dns extends BaseResource
      */
     public function getZone(int $serviceId, int $zoneId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/dns/' . $zoneId);
+        return $this->http->get('/service/' . $serviceId . '/dns/' . $zoneId);
     }
 
     /**
@@ -41,7 +41,7 @@ class Dns extends BaseResource
      */
     public function deleteZone(int $serviceId, int $zoneId): array
     {
-        return $this->http->delete('/api/service/' . $serviceId . '/dns/' . $zoneId);
+        return $this->http->delete('/service/' . $serviceId . '/dns/' . $zoneId);
     }
 
     /**
@@ -49,7 +49,7 @@ class Dns extends BaseResource
      */
     public function createRecord(int $serviceId, int $zoneId, array $data): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/dns/' . $zoneId . '/records', $data);
+        return $this->http->post('/service/' . $serviceId . '/dns/' . $zoneId . '/records', $data);
     }
 
     /**
@@ -57,7 +57,7 @@ class Dns extends BaseResource
      */
     public function updateRecord(int $serviceId, int $zoneId, int $recordId, array $data): array
     {
-        return $this->http->put('/api/service/' . $serviceId . '/dns/' . $zoneId . '/records/' . $recordId, $data);
+        return $this->http->put('/service/' . $serviceId . '/dns/' . $zoneId . '/records/' . $recordId, $data);
     }
 
     /**
@@ -65,7 +65,7 @@ class Dns extends BaseResource
      */
     public function deleteRecord(int $serviceId, int $zoneId, int $recordId): array
     {
-        return $this->http->delete('/api/service/' . $serviceId . '/dns/' . $zoneId . '/records/' . $recordId);
+        return $this->http->delete('/service/' . $serviceId . '/dns/' . $zoneId . '/records/' . $recordId);
     }
 
 }

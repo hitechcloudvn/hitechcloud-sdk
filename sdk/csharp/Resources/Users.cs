@@ -9,16 +9,16 @@ public class Users : BaseResource
 
     public async Task<Dictionary<string, object?>> DetailsAsync()
     {
-        return await Http.GetAsync("/api/details");
+        return await Http.GetAsync("/details");
     }
 
     public async Task<Dictionary<string, object?>> UpdateDetailsAsync(Dictionary<string, object> data)
     {
-        return await Http.PutAsync("/api/details", data);
+        return await Http.PutAsync("/details", data);
     }
 
     public async Task<Dictionary<string, object?>> LogsAsync()
     {
-        return await Http.GetAsync("/api/logs");
+        return await Http.GetAsync("/logs");
     }
 }

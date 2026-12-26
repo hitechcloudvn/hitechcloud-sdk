@@ -1,42 +1,50 @@
 package vn.hitechcloud.sdk.resources;
 
+import java.util.LinkedHashMap;
 import java.util.Map;
 import vn.hitechcloud.sdk.HttpClient;
 
+/** Account Authentication. Prefer HiTechCloudClient.login/logout, which also manage tokens. */
 public class Auth extends BaseResource {
 
     public Auth(HttpClient http) {
         super(http);
     }
 
-    /** Login */
+    /** POST /login (stores the token pair) */
     public Map<String, Object> login(String email, String password) throws Exception {
-        return http.post("/api/login", email);
+        return http.login(email, password, null);
     }
 
-    /** Logout */
+    /** POST /logout */
     public Map<String, Object> logout() throws Exception {
-        return http.post("/api/logout", null);
+        return http.post("/logout", null);
     }
 
-    /** Refresh token */
+    /** POST /token using the stored refresh token */
     public Map<String, Object> refreshToken() throws Exception {
-        return http.post("/api/token", null);
+        return http.refresh();
     }
 
-    /** Revoke token */
+    /** POST /revoke */
     public Map<String, Object> revokeToken() throws Exception {
-        return http.post("/api/revoke", null);
+        return http.post("/revoke", null);
     }
 
-    /** Password reset */
+    /** POST /passwordreset */
     public Map<String, Object> passwordReset(String email) throws Exception {
-        return http.post("/api/passwordreset", email);
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("email", email);
+        return http.requestAnonymous("POST", "/passwordreset", body);
     }
 
-    /** Signup */
+    /** POST /signup */
     public Map<String, Object> signup(String email, String password, String firstName, String lastName) throws Exception {
-        return http.post("/api/signup", email);
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("email", email);
+        body.put("password", password);
+        body.put("first_name", firstName);
+        body.put("last_name", lastName);
+        return http.requestAnonymous("POST", "/signup", body);
     }
-
 }

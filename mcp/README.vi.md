@@ -2,6 +2,8 @@
 
 # Máy chủ MCP của HiTechCloud
 
+> **Hãy dùng MCP chính thức.** HiTechCloud vận hành máy chủ MCP tại `https://mcp.hitechcloud.vn/mcp` (Streamable HTTP; OAuth 2.1 hoặc token cá nhân `Authorization: Bearer hbuat_...`). Hướng dẫn kết nối Claude, ChatGPT, Cursor, VS Code và các ứng dụng khác: <https://developers.hitechcloud.vn/ket-noi-mcp>. `server.js` cục bộ này là ví dụ cũ, chỉ giữ để tham khảo và không còn được duy trì.
+
 Máy chủ Model Context Protocol (MCP) cho User API của HiTechCloud.
 
 ## Thiết lập

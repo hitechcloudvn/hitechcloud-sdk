@@ -11,32 +11,32 @@ public class EmailMfaV2 extends BaseResource {
 
     /** Get status */
     public Map<String, Object> status(String userType, int userId) throws Exception {
-        return http.get(String.format("/api/email_mfa_v2/status/%userType/%userId", userType, userId));
+        return http.get(String.format("/email_mfa_v2/status/%s/%s", userType, userId));
     }
 
     /** Send OTP */
     public Map<String, Object> send(Map<String, Object> data) throws Exception {
-        return http.post("/api/email_mfa_v2/send", data);
+        return http.post("/email_mfa_v2/send", data);
     }
 
     /** Verify OTP */
     public Map<String, Object> verify(Map<String, Object> data) throws Exception {
-        return http.post("/api/email_mfa_v2/verify", data);
+        return http.post("/email_mfa_v2/verify", data);
     }
 
     /** List sessions */
     public Map<String, Object> list(String userType, int userId) throws Exception {
-        return http.get(String.format("/api/email_mfa_v2/list/%userType/%userId", userType, userId));
+        return http.get(String.format("/email_mfa_v2/list/%s/%s", userType, userId));
     }
 
     /** Revoke all */
     public Map<String, Object> revokeAll(Map<String, Object> data) throws Exception {
-        return http.post("/api/email_mfa_v2/revokeall", data);
+        return http.post("/email_mfa_v2/revokeall", data);
     }
 
     /** Disable MFA */
     public Map<String, Object> disable(Map<String, Object> data) throws Exception {
-        return http.post("/api/email_mfa_v2/disable", data);
+        return http.post("/email_mfa_v2/disable", data);
     }
 
 }

@@ -11,17 +11,17 @@ public class Users extends BaseResource {
 
     /** Get user details */
     public Map<String, Object> details() throws Exception {
-        return http.get("/api/details");
+        return http.get("/details");
     }
 
     /** Update user details */
     public Map<String, Object> updateDetails(Map<String, Object> data) throws Exception {
-        return http.put("/api/details", data);
+        return http.put("/details", data);
     }
 
     /** Get user logs */
     public Map<String, Object> logs() throws Exception {
-        return http.get("/api/logs");
+        return http.get("/logs");
     }
 
 }

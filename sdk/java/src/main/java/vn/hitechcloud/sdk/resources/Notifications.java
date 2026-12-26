@@ -11,17 +11,17 @@ public class Notifications extends BaseResource {
 
     /** List notifications */
     public Map<String, Object> notifications() throws Exception {
-        return http.get("/api/notifications");
+        return http.get("/notifications");
     }
 
     /** Get new notifications */
     public Map<String, Object> newNotifications() throws Exception {
-        return http.get("/api/notifications/new");
+        return http.get("/notifications/new");
     }
 
     /** Acknowledge notification */
     public Map<String, Object> acknowledge(int id) throws Exception {
-        return http.put(String.format("/api/notifications/%id/ack", id), null);
+        return http.put(String.format("/notifications/%s/ack", id), null);
     }
 
 }

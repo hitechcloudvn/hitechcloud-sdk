@@ -9,7 +9,7 @@ class Cart extends BaseResource
      */
     public function listCategories(): array
     {
-        return $this->http->get('/api/category');
+        return $this->http->get('/category');
     }
 
     /**
@@ -17,7 +17,7 @@ class Cart extends BaseResource
      */
     public function listProducts(int $categoryId): array
     {
-        return $this->http->get('/api/category/' . $categoryId . '/product');
+        return $this->http->get('/category/' . $categoryId . '/product');
     }
 
     /**
@@ -25,7 +25,7 @@ class Cart extends BaseResource
      */
     public function getProduct(int $productId): array
     {
-        return $this->http->get('/api/order/' . $productId);
+        return $this->http->get('/order/' . $productId);
     }
 
     /**
@@ -33,7 +33,7 @@ class Cart extends BaseResource
      */
     public function configureProduct(int $productId, array $data): array
     {
-        return $this->http->post('/api/order/' . $productId, $data);
+        return $this->http->post('/order/' . $productId, $data);
     }
 
     /**
@@ -41,7 +41,7 @@ class Cart extends BaseResource
      */
     public function checkout(array $data): array
     {
-        return $this->http->post('/api/order', $data);
+        return $this->http->post('/order', $data);
     }
 
     /**
@@ -49,7 +49,7 @@ class Cart extends BaseResource
      */
     public function getQuote(array $data): array
     {
-        return $this->http->post('/api/quote', $data);
+        return $this->http->post('/quote', $data);
     }
 
 }

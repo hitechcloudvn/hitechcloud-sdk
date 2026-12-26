@@ -9,31 +9,31 @@ public class Affiliate : BaseResource
 
     public async Task<Dictionary<string, object?>> SummaryAsync()
     {
-        return await Http.GetAsync("/api/affiliates/summary");
+        return await Http.GetAsync("/affiliates/summary");
     }
 
     public async Task<Dictionary<string, object?>> CampaignsAsync()
     {
-        return await Http.GetAsync("/api/affiliates/campaigns");
+        return await Http.GetAsync("/affiliates/campaigns");
     }
 
     public async Task<Dictionary<string, object?>> CommissionsAsync()
     {
-        return await Http.GetAsync("/api/affiliates/commissions");
+        return await Http.GetAsync("/affiliates/commissions");
     }
 
     public async Task<Dictionary<string, object?>> PayoutsAsync()
     {
-        return await Http.GetAsync("/api/affiliates/payouts");
+        return await Http.GetAsync("/affiliates/payouts");
     }
 
     public async Task<Dictionary<string, object?>> VouchersAsync()
     {
-        return await Http.GetAsync("/api/affiliates/vouchers");
+        return await Http.GetAsync("/affiliates/vouchers");
     }
 
     public async Task<Dictionary<string, object?>> CommissionPlansAsync()
     {
-        return await Http.GetAsync("/api/affiliates/commissionplans");
+        return await Http.GetAsync("/affiliates/commissionplans");
     }
 }

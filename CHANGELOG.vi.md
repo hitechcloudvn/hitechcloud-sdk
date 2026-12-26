@@ -7,6 +7,32 @@ Mọi thay đổi đáng chú ý của HiTechCloud SDK sẽ được ghi lại t
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 và dự án tuân theo [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] - 2026-12-27
+
+### Thay đổi phá vỡ tương thích
+- Đường dẫn endpoint không còn tiền tố `/api` trong SDK TypeScript/JavaScript, Python, Go, PHP, Java, C# và Ruby. Base URL quyết định: preset `production` (`https://api.hitechcloud.vn`, mặc định), `ote` (`https://ote.hitechcloud.vn`) và `legacy`/`my` (`https://my.hitechcloud.vn/api`). Nếu trước đây bạn truyền base URL tuỳ chỉnh như `https://my.hitechcloud.vn`, nay hãy truyền `https://my.hitechcloud.vn/api` (hoặc `legacy`).
+- SDK Node.js viết lại bằng TypeScript strict; phát hành `dist/` kèm khai báo kiểu, dùng `fetch` có sẵn (Node.js 18+) và bỏ phụ thuộc `axios`. Hàm khởi tạo không còn gửi yêu cầu: đăng nhập bằng mật khẩu diễn ra ở lần gọi đầu tiên.
+- Lớp lỗi có `status` và `body` (giữ `statusCode`/`data` làm bí danh nếu trước đây có); 400 nay là lỗi dữ liệu không hợp lệ; lỗi giới hạn chỉ báo `retryAfter` khi máy chủ gửi.
+- Python yêu cầu 3.10+ (3.9 hết vòng đời từ 10/2025), PHP 8.1+, Ruby 3.0+; gói Node.js yêu cầu 18+.
+- `auth.login` gửi `username` (không phải `email`) đúng như API; `auth.refreshToken` gửi refresh token.
+
+### Thêm mới
+- Preset base URL và biến môi trường chung cho mọi SDK v2: `HITECHCLOUD_API_URL`, `HITECHCLOUD_TOKEN`, `HITECHCLOUD_REFRESH_TOKEN`, `HITECHCLOUD_USERNAME`, `HITECHCLOUD_PASSWORD`.
+- Token cá nhân (`hbuat_...`) là cách xác thực khuyên dùng; đăng nhập JWT tự làm mới khi gặp `401` (một lần, rồi gửi lại yêu cầu một lần); bước xác thực hai lớp tổng quát theo phản hồi của máy chủ (gửi mã trong `code`/`mfa`), có lỗi *TwoFactorRequired* riêng; đăng xuất xoá token đã lưu.
+- Thử lại có giới hạn: `429` cho mọi phương thức, `502`/`503`/`504` và lỗi mạng chỉ cho GET/HEAD; theo `Retry-After`, nếu không có thì backoff mũ kèm jitter; không chờ quá mức trần (30 giây).
+- `User-Agent: hitechcloud-sdk-<ngôn ngữ>/<phiên bản>`, timeout từng yêu cầu, lỗi mạng/timeout có kiểu.
+- Hàm phân trang (TS, Python, Go, PHP) cho danh sách `?page=N&perpage=M` (trang đếm từ 0, dừng theo `page.total`).
+- Hàm gọi tổng quát `request`/`Do` cho mọi endpoint; test đơn vị (HTTP giả lập) cho base URL, thử lại, làm mới token và 2FA ở cả bảy SDK; test thật chỉ đọc, tuỳ chọn, chạy khi có biến môi trường.
+- CI: kiểm tra lint/kiểu (eslint + tsc, ruff + mypy, go vet), job phát hành npm, PyPI, Packagist, NuGet, RubyGems, Maven Central chỉ chạy khi có secret tương ứng.
+- Ghi chú trỏ `skills/` và `agents/` sang `hitechcloudvn/hitechcloud-skills`, và `mcp/` sang MCP chính thức `https://mcp.hitechcloud.vn/mcp`.
+
+### Sửa lỗi
+- Resource Node.js bỏ qua tham số đường dẫn (gửi nguyên chữ `{id}`), tham số truy vấn và một số body; toàn bộ 345 phương thức được sinh lại.
+- Định dạng đường dẫn Java (`String.format("%id")`) và C# (`string.Format("{id}")`) ném lỗi khi chạy ở mọi phương thức có tham số đường dẫn.
+- Resource Ruby truyền body theo vị trí vào hàm HTTP chỉ nhận keyword (`ArgumentError`).
+- Các phương thức `auth` của PHP không gửi body; đăng nhập Go gửi `email` thay vì `username`.
+- Ví dụ README dùng mật khẩu demo OTE cũ; nay dùng biến môi trường hoặc tài khoản demo công khai `demo@ote.hitechcloud.vn` / `ote-demo-2026`. Liên kết tài liệu trỏ về developers.hitechcloud.vn.
+
 ## [1.3.0] - 2026-11-16
 
 ### Thêm

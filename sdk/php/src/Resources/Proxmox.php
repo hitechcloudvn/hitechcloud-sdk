@@ -9,7 +9,7 @@ class Proxmox extends BaseResource
      */
     public function getStatus(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/htcpve/status');
+        return $this->http->get('/service/' . $serviceId . '/htcpve/status');
     }
 
     /**
@@ -17,7 +17,7 @@ class Proxmox extends BaseResource
      */
     public function powerAction(int $serviceId, array $data): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/htcpve/power', $data);
+        return $this->http->post('/service/' . $serviceId . '/htcpve/power', $data);
     }
 
     /**
@@ -25,7 +25,7 @@ class Proxmox extends BaseResource
      */
     public function listVms(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/htcpve/vms');
+        return $this->http->get('/service/' . $serviceId . '/htcpve/vms');
     }
 
     /**
@@ -33,7 +33,7 @@ class Proxmox extends BaseResource
      */
     public function listIps(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/htcpve/ips');
+        return $this->http->get('/service/' . $serviceId . '/htcpve/ips');
     }
 
     /**
@@ -41,7 +41,7 @@ class Proxmox extends BaseResource
      */
     public function setRdns(int $serviceId, array $data): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/htcpve/rdns', $data);
+        return $this->http->post('/service/' . $serviceId . '/htcpve/rdns', $data);
     }
 
     /**
@@ -49,7 +49,7 @@ class Proxmox extends BaseResource
      */
     public function listBackups(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/htcpve/backups');
+        return $this->http->get('/service/' . $serviceId . '/htcpve/backups');
     }
 
     /**
@@ -57,7 +57,7 @@ class Proxmox extends BaseResource
      */
     public function createBackup(int $serviceId, array $data): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/htcpve/backups', $data);
+        return $this->http->post('/service/' . $serviceId . '/htcpve/backups', $data);
     }
 
     /**
@@ -65,7 +65,7 @@ class Proxmox extends BaseResource
      */
     public function listSnapshots(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/htcpve/snapshots');
+        return $this->http->get('/service/' . $serviceId . '/htcpve/snapshots');
     }
 
     /**
@@ -73,7 +73,7 @@ class Proxmox extends BaseResource
      */
     public function createSnapshot(int $serviceId, array $data): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/htcpve/snapshots', $data);
+        return $this->http->post('/service/' . $serviceId . '/htcpve/snapshots', $data);
     }
 
     /**
@@ -81,7 +81,7 @@ class Proxmox extends BaseResource
      */
     public function getBandwidthUsage(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/htcpve/usage');
+        return $this->http->get('/service/' . $serviceId . '/htcpve/usage');
     }
 
 }

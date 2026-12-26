@@ -4,7 +4,39 @@ public class HiTechCloudClient
 {
     public const string ProductionUrl = "https://api.hitechcloud.vn";
     public const string OteUrl = "https://ote.hitechcloud.vn";
-    public const string VERSION = "1.0.0";
+    public const string LegacyUrl = "https://my.hitechcloud.vn/api";
+    public const string VERSION = "2.0.0";
+    public const string UserAgent = "hitechcloud-sdk-csharp/" + VERSION;
+    public const string EnvApiUrl = "HITECHCLOUD_API_URL";
+    public const string EnvToken = "HITECHCLOUD_TOKEN";
+    public const string EnvRefreshToken = "HITECHCLOUD_REFRESH_TOKEN";
+    public const string EnvUsername = "HITECHCLOUD_USERNAME";
+    public const string EnvPassword = "HITECHCLOUD_PASSWORD";
+
+    /// <summary>
+    /// Resolve a preset (production, ote, legacy, my) or URL. Null or empty reads
+    /// HITECHCLOUD_API_URL, then production. Endpoint paths carry no /api prefix.
+    /// </summary>
+    public static string ResolveBaseUrl(string? value)
+    {
+        var raw = string.IsNullOrWhiteSpace(value) ? Env(EnvApiUrl) ?? "production" : value.Trim();
+        switch (raw.ToLowerInvariant())
+        {
+            case "production": return ProductionUrl;
+            case "ote": return OteUrl;
+            case "legacy":
+            case "my": return LegacyUrl;
+        }
+        if (!raw.StartsWith("http://", StringComparison.OrdinalIgnoreCase) && !raw.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
+            throw new ArgumentException($"Invalid HiTechCloud base URL \"{raw}\": use production, ote, legacy or an http(s) URL");
+        return raw.TrimEnd('/');
+    }
+
+    private static string? Env(string name)
+    {
+        var v = Environment.GetEnvironmentVariable(name);
+        return string.IsNullOrWhiteSpace(v) ? null : v.Trim();
+    }
 
     private readonly HttpClientWrapper _http;
 
@@ -47,13 +79,23 @@ public class HiTechCloudClient
     public Resources.Ipam Ipam { get; }
     public Resources.Partner Partner { get; }
 
+    /// <param name="token">Personal access token hbuat_... (recommended) or JWT; null reads HITECHCLOUD_TOKEN.</param>
+    /// <param name="baseUrl">Preset or URL; null reads HITECHCLOUD_API_URL, then production.</param>
     public HiTechCloudClient(string? token = null, string? baseUrl = null,
-        bool sandbox = false, int timeout = 30, int maxRetries = 3)
+        bool sandbox = false, int timeout = 30, int maxRetries = 3, HttpMessageHandler? handler = null)
     {
-        var url = sandbox ? OteUrl : (baseUrl ?? ProductionUrl);
-        _http = new HttpClientWrapper(url, timeout, maxRetries);
+        var url = sandbox ? OteUrl : ResolveBaseUrl(baseUrl);
+        _http = new HttpClientWrapper(url, timeout, maxRetries, handler);
 
-        if (token != null) _http.SetToken(token);
+        token ??= Env(EnvToken);
+        _http.SetToken(token);
+        _http.RefreshToken = Env(EnvRefreshToken);
+        if (token == null)
+        {
+            _http.Username = Env(EnvUsername);
+            var pw = Environment.GetEnvironmentVariable(EnvPassword);
+            _http.Password = string.IsNullOrEmpty(pw) ? null : pw;
+        }
 
         Auth = new Resources.Auth(_http);
         Users = new Resources.Users(_http);
@@ -95,18 +137,32 @@ public class HiTechCloudClient
         Partner = new Resources.Partner(_http);
     }
 
-    public async Task<Dictionary<string, object?>> LoginAsync(string email, string password)
-    {
-        var result = await Auth.LoginAsync(email, password);
-        if (result.ContainsKey("token"))
-            _http.SetToken(result["token"]?.ToString() ?? "");
-        return result;
-    }
+    /// <summary>Underlying transport (token, refresh token, two-factor handler, retry settings).</summary>
+    public HttpClientWrapper Http => _http;
 
+    /// <summary>POST /login (with an optional second-factor code) and store the token pair.</summary>
+    public Task<Dictionary<string, object?>> LoginAsync(string email, string password, string? code = null)
+        => _http.LoginAsync(email, password, code);
+
+    /// <summary>POST /token now (done automatically on 401).</summary>
+    public Task<Dictionary<string, object?>> RefreshAsync() => _http.RefreshAsync();
+
+    /// <summary>POST /logout and clear stored tokens, even on error.</summary>
     public async Task<Dictionary<string, object?>> LogoutAsync()
     {
-        var result = await Auth.LogoutAsync();
-        _http.ClearToken();
-        return result;
+        try
+        {
+            return await _http.PostAsync("/logout");
+        }
+        finally
+        {
+            _http.ClearToken();
+            _http.Username = null;
+            _http.Password = null;
+        }
     }
+
+    /// <summary>Call any endpoint; path has no /api prefix.</summary>
+    public Task<Dictionary<string, object?>> RequestAsync(string method, string path, object? body = null, Dictionary<string, string>? query = null)
+        => _http.RequestAsync(method, path, body, query);
 }

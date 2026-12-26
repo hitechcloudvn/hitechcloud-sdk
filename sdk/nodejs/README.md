@@ -1,11 +1,10 @@
 > **English** | [Tiếng Việt](README.vi.md)
 
-# HiTechCloud Node.js SDK
+# HiTechCloud SDK for TypeScript / JavaScript
 
-[![npm version](https://img.shields.io/npm/v/hitechcloud-sdk)](https://www.npmjs.com/package/hitechcloud-sdk)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+Official TypeScript / JavaScript SDK for the [HiTechCloud User API](https://developers.hitechcloud.vn/user-api). Docs: <https://developers.hitechcloud.vn/sdk>
 
-Official Node.js SDK for [HiTechCloud UserAPI](https://docs.hitechcloud.vn).
+Written in strict TypeScript, ships type declarations, no runtime dependencies (uses the built-in `fetch`, Node.js 18+). Resource classes are generated from `scripts/endpoints.json` by `scripts/generate-resources.py`.
 
 ## Installation
 
@@ -13,194 +12,80 @@ Official Node.js SDK for [HiTechCloud UserAPI](https://docs.hitechcloud.vn).
 npm install hitechcloud-sdk
 ```
 
-## Quick Start
+## Base URL
 
-```javascript
-const { HiTechCloud } = require("hitechcloud-sdk");
+| Preset | URL |
+|--------|-----|
+| `production` (default) | `https://api.hitechcloud.vn` |
+| `ote` | `https://ote.hitechcloud.vn` (sandbox, demo `demo@ote.hitechcloud.vn` / `ote-demo-2026`) |
+| `legacy` / `my` | `https://my.hitechcloud.vn/api` |
 
-// Using credentials
-const client = new HiTechCloud({
-  baseUrl: "https://api.hitechcloud.vn",
-  username: "your@email.com",
-  password: "your_password",
-});
+Paths have no `/api` prefix. **Until `api.hitechcloud.vn` opens, set `HITECHCLOUD_API_URL=https://my.hitechcloud.vn/api`.**
+Environment: `HITECHCLOUD_API_URL`, `HITECHCLOUD_TOKEN`, `HITECHCLOUD_REFRESH_TOKEN`, `HITECHCLOUD_USERNAME`, `HITECHCLOUD_PASSWORD`.
 
-// Or using existing token
-const client = new HiTechCloud({
-  token: "your_api_token",
-});
+## Quick start
 
-// All methods return Promises
-async function main() {
-  const services = await client.services.list();
-  const domains = await client.domains.list();
-  const balance = await client.billing.getBalance();
-  console.log(services, domains, balance);
+Create a personal access token at my.hitechcloud.vn → **API & MCP**.
+
+```ts
+import { HiTechCloud, RateLimitError, TwoFactorRequiredError } from "hitechcloud-sdk";
+
+// 1. Personal access token (recommended): reads HITECHCLOUD_API_URL and HITECHCLOUD_TOKEN
+const client = new HiTechCloud();
+
+// or explicitly
+const legacy = new HiTechCloud({ baseUrl: "legacy", token: process.env.HITECHCLOUD_TOKEN });
+
+const details = await client.users.getDetails();
+const { invoices } = await client.billing.listInvoices();
+const raw = await client.request("GET", "/balance"); // any endpoint, no /api prefix
+
+for await (const ticket of client.paginate("/tickets", { itemsKey: "tickets", perPage: 50 })) {
+  console.log(ticket);
 }
-
-main();
 ```
 
-## Environments
+## Authentication
 
-| Environment | Base URL |
-|-------------|----------|
-| Production  | `https://api.hitechcloud.vn` |
-| Sandbox (OTE) | `https://ote.hitechcloud.vn` |
+```ts
+// 2. Email + password (lazy login, refresh once on 401)
+const ote = new HiTechCloud({ baseUrl: "ote", username: "demo@ote.hitechcloud.vn", password: "ote-demo-2026" });
 
-## API Groups
-
-### Account & Authentication
-```javascript
-await client.auth.login("email", "password");
-await client.auth.logout();
-await client.auth.refreshToken();
-await client.auth.revokeToken();
-await client.auth.passwordReset("email");
-await client.auth.signup("email", "password", "firstName", "lastName");
+// 3. Two-factor: supply a code or a handler
+await client.login("you@example.com", "secret", { onTwoFactor: async (challenge) => promptForCode(challenge) });
 ```
 
-### User Profile
-```javascript
-await client.users.getDetails();
-await client.users.updateDetails({ first_name: "New Name" });
-await client.users.getLogs();
-```
+Personal access tokens (`hbuat_...`) are never refreshed. JWTs from `/login` are refreshed once on `401` via `POST /token`, then the request is retried once.
 
-### Services
-```javascript
-await client.services.list();
-await client.services.get(serviceId);
-await client.services.cancel(serviceId, "No longer needed");
-await client.services.renew(serviceId);
-```
+## Errors and retries
 
-### Domains
-```javascript
-await client.domains.list();
-await client.domains.get(domainId);
-await client.domains.whois("example.com");
-await client.domains.checkAvailability("example.com");
-await client.domains.getNameservers(domainId);
-await client.domains.updateNameservers(domainId, { ns1: "ns1.example.com", ns2: "ns2.example.com" });
-await client.domains.getEppCode(domainId);
-```
-
-### DNS Management
-```javascript
-// Domain DNS records
-await client.dnsManage.getRecords(domainId);
-await client.dnsManage.createRecord(domainId, { name: "www", type: "A", content: "1.2.3.4" });
-
-// Service DNS zones
-await client.dns.list();
-await client.dns.addZone(serviceId, "example.com");
-await client.dns.addRecord(serviceId, zoneId, { name: "@", type: "A", content: "1.2.3.4" });
-```
-
-### SSL Certificates
-```javascript
-await client.ssl.list();
-await client.ssl.get(certificateId);
-await client.ssl.download(certificateId);
-await client.ssl.order({ product_id: 1, csr: "-----BEGIN CERTIFICATE REQUEST-----..." });
-```
-
-### Billing
-```javascript
-await client.billing.getBalance();
-await client.billing.listInvoices();
-await client.billing.getInvoice(invoiceId);
-await client.billing.applyCredit(invoiceId);
-await client.billing.getPaymentMethods();
-```
-
-### Support
-```javascript
-await client.support.listTickets();
-await client.support.createTicket({ subject: "Help", message: "...", department_id: 1 });
-await client.support.getTicket("TKT-001");
-await client.support.reply("TKT-001", "Additional info");
-await client.support.close("TKT-001");
-```
-
-### Contacts
-```javascript
-await client.contacts.list();
-await client.contacts.create({ first_name: "John", last_name: "Doe", email: "john@example.com" });
-await client.contacts.update(contactId, { phone: "+84901234567" });
-await client.contacts.delete(contactId);
-```
-
-### Cart
-```javascript
-await client.cart.get();
-await client.cart.add(1, { billing_cycle: "monthly" });
-await client.cart.applyPromo("DISCOUNT20");
-await client.cart.checkout({ payment_method: "sepay" });
-```
-
-### Notifications
-```javascript
-await client.notifications.list();
-await client.notifications.getPreferences();
-await client.notifications.updatePreferences({ email: true, sms: false });
-```
-
-### Affiliate
-```javascript
-await client.affiliate.getDetails();
-await client.affiliate.getBalance();
-await client.affiliate.listReferrals();
-await client.affiliate.listTransactions();
-```
-
-### Cloud GPU
-```javascript
-await client.cloudGpu.list();
-await client.cloudGpu.get(gpuId);
-await client.cloudGpu.start(gpuId);
-await client.cloudGpu.stop(gpuId);
-await client.cloudGpu.restart(gpuId);
-```
-
-### Virtualizor
-```javascript
-await client.virtualizor.list();
-await client.virtualizor.get(vpsId);
-await client.virtualizor.start(vpsId);
-await client.virtualizor.stop(vpsId);
-```
-
-## Error Handling
-
-```javascript
-const {
-  HiTechCloudError,
-  AuthenticationError,
-  NotFoundError,
-  RateLimitError,
-  ValidationError,
-  ServerError,
-} = require("hitechcloud-sdk");
-
+```ts
 try {
-  await client.domains.get(99999);
-} catch (error) {
-  if (error instanceof AuthenticationError) {
-    console.log("Invalid credentials or expired token");
-  } else if (error instanceof NotFoundError) {
-    console.log("Resource not found");
-  } else if (error instanceof RateLimitError) {
-    console.log(`Rate limited. Retry after ${error.retryAfter} seconds`);
-  } else if (error instanceof ValidationError) {
-    console.log("Validation error:", error.data);
-  } else if (error instanceof ServerError) {
-    console.log("Server error, please try again later");
-  }
+  await client.services.get(123);
+} catch (e) {
+  if (e instanceof RateLimitError) console.log("retry after", e.retryAfter);
+  else if (e instanceof TwoFactorRequiredError) console.log("2FA needed", e.body);
+  else throw e; // HiTechCloudError has .status and .body
 }
 ```
+
+`429` is retried for every method and `502`/`503`/`504`/network errors only for `GET`/`HEAD`, honouring `Retry-After` (else exponential backoff with jitter), at most `maxRetries` times and never waiting longer than the retry-delay cap.
+
+## Options
+
+`baseUrl`, `token`, `refreshToken`, `username`, `password`, `twoFactorCode`, `onTwoFactor`, `timeout` (ms, 30000), `maxRetries` (3), `maxRetryDelay` (ms, 30000), `userAgent`, `headers`, `fetch`
+
+## Development
+
+```bash
+npm install
+npm run lint
+npm test
+npm run build
+```
+
+The live read-only test runs only when `HITECHCLOUD_TOKEN` or `HITECHCLOUD_USERNAME`/`HITECHCLOUD_PASSWORD` is set.
 
 ## License
 
-MIT License - see [LICENSE](../../LICENSE) for details.
+MIT

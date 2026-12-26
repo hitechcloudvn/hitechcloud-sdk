@@ -11,32 +11,32 @@ public class Billing extends BaseResource {
 
     /** Get balance */
     public Map<String, Object> balance() throws Exception {
-        return http.get("/api/balance");
+        return http.get("/balance");
     }
 
     /** List invoices */
     public Map<String, Object> invoices() throws Exception {
-        return http.get("/api/invoice");
+        return http.get("/invoice");
     }
 
     /** Get invoice */
     public Map<String, Object> invoice(int id) throws Exception {
-        return http.get(String.format("/api/invoice/%id", id));
+        return http.get(String.format("/invoice/%s", id));
     }
 
     /** Credit invoice */
     public Map<String, Object> invoiceCredit(int id, Map<String, Object> data) throws Exception {
-        return http.post(String.format("/api/invoice/%id/credit", id), data);
+        return http.post(String.format("/invoice/%s/credit", id), data);
     }
 
     /** List payments */
     public Map<String, Object> payments() throws Exception {
-        return http.get("/api/payment");
+        return http.get("/payment");
     }
 
     /** Get payment fees */
     public Map<String, Object> paymentFees() throws Exception {
-        return http.get("/api/payment/fees");
+        return http.get("/payment/fees");
     }
 
 }

@@ -9,7 +9,7 @@ class EmailMfaV2 extends BaseResource
      */
     public function getMfaStatus(string $userType, int $userId): array
     {
-        return $this->http->get('/api/email_mfa_v2/status/' . $userType . '/' . $userId);
+        return $this->http->get('/email_mfa_v2/status/' . $userType . '/' . $userId);
     }
 
     /**
@@ -17,7 +17,7 @@ class EmailMfaV2 extends BaseResource
      */
     public function sendCode(array $data): array
     {
-        return $this->http->post('/api/email_mfa_v2/send', $data);
+        return $this->http->post('/email_mfa_v2/send', $data);
     }
 
     /**
@@ -25,7 +25,7 @@ class EmailMfaV2 extends BaseResource
      */
     public function verifyCode(array $data): array
     {
-        return $this->http->post('/api/email_mfa_v2/verify', $data);
+        return $this->http->post('/email_mfa_v2/verify', $data);
     }
 
     /**
@@ -33,7 +33,7 @@ class EmailMfaV2 extends BaseResource
      */
     public function listActiveCodes(string $userType, int $userId): array
     {
-        return $this->http->get('/api/email_mfa_v2/list/' . $userType . '/' . $userId);
+        return $this->http->get('/email_mfa_v2/list/' . $userType . '/' . $userId);
     }
 
     /**
@@ -41,7 +41,7 @@ class EmailMfaV2 extends BaseResource
      */
     public function revokeAllCodes(array $data): array
     {
-        return $this->http->post('/api/email_mfa_v2/revokeall', $data);
+        return $this->http->post('/email_mfa_v2/revokeall', $data);
     }
 
     /**
@@ -49,7 +49,7 @@ class EmailMfaV2 extends BaseResource
      */
     public function disableMfa(): array
     {
-        return $this->http->post('/api/email_mfa_v2/disable');
+        return $this->http->post('/email_mfa_v2/disable');
     }
 
 }

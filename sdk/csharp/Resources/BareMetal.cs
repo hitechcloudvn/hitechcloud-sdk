@@ -9,106 +9,106 @@ public class BareMetal : BaseResource
 
     public async Task<Dictionary<string, object?>> ReinstallTemplatesAsync(int id)
     {
-        return await Http.GetAsync(string.Format("/api/service/{id}/reinstall/templates", id));
+        return await Http.GetAsync(string.Format("/service/{0}/reinstall/templates", id));
     }
 
     public async Task<Dictionary<string, object?>> CancelDiagAsync(int id)
     {
-        return await Http.PostAsync(string.Format("/api/service/{id}/diag/cancel", id), null);
+        return await Http.PostAsync(string.Format("/service/{0}/diag/cancel", id), null);
     }
 
     public async Task<Dictionary<string, object?>> DiagTemplatesAsync(int id)
     {
-        return await Http.GetAsync(string.Format("/api/service/{id}/diag/templates", id));
+        return await Http.GetAsync(string.Format("/service/{0}/diag/templates", id));
     }
 
     public async Task<Dictionary<string, object?>> DiagAsync(int id)
     {
-        return await Http.GetAsync(string.Format("/api/service/{id}/diag", id));
+        return await Http.GetAsync(string.Format("/service/{0}/diag", id));
     }
 
     public async Task<Dictionary<string, object?>> RunDiagAsync(int id, Dictionary<string, object> data)
     {
-        return await Http.PostAsync(string.Format("/api/service/{id}/diag", id), data);
+        return await Http.PostAsync(string.Format("/service/{0}/diag", id), data);
     }
 
     public async Task<Dictionary<string, object?>> RescueTemplatesAsync(int id)
     {
-        return await Http.GetAsync(string.Format("/api/service/{id}/rescue/templates", id));
+        return await Http.GetAsync(string.Format("/service/{0}/rescue/templates", id));
     }
 
     public async Task<Dictionary<string, object?>> RescueAsync(int id)
     {
-        return await Http.GetAsync(string.Format("/api/service/{id}/rescue", id));
+        return await Http.GetAsync(string.Format("/service/{0}/rescue", id));
     }
 
     public async Task<Dictionary<string, object?>> EnterRescueAsync(int id, Dictionary<string, object> data)
     {
-        return await Http.PostAsync(string.Format("/api/service/{id}/rescue", id), data);
+        return await Http.PostAsync(string.Format("/service/{0}/rescue", id), data);
     }
 
     public async Task<Dictionary<string, object?>> CancelRescueAsync(int id)
     {
-        return await Http.PostAsync(string.Format("/api/service/{id}/rescue/cancel", id), null);
+        return await Http.PostAsync(string.Format("/service/{0}/rescue/cancel", id), null);
     }
 
     public async Task<Dictionary<string, object?>> InfoAsync(int id)
     {
-        return await Http.GetAsync(string.Format("/api/service/{id}/info", id));
+        return await Http.GetAsync(string.Format("/service/{0}/info", id));
     }
 
     public async Task<Dictionary<string, object?>> SetHostnameAsync(int id, Dictionary<string, object> data)
     {
-        return await Http.PostAsync(string.Format("/api/service/{id}/hostname", id), data);
+        return await Http.PostAsync(string.Format("/service/{0}/hostname", id), data);
     }
 
     public async Task<Dictionary<string, object?>> IpsAsync(int id)
     {
-        return await Http.GetAsync(string.Format("/api/service/{id}/ips", id));
+        return await Http.GetAsync(string.Format("/service/{0}/ips", id));
     }
 
     public async Task<Dictionary<string, object?>> AddIpAsync(int id, Dictionary<string, object> data)
     {
-        return await Http.PostAsync(string.Format("/api/service/{id}/ips", id), data);
+        return await Http.PostAsync(string.Format("/service/{0}/ips", id), data);
     }
 
     public async Task<Dictionary<string, object?>> VlansAsync(int id)
     {
-        return await Http.GetAsync(string.Format("/api/service/{id}/vlans", id));
+        return await Http.GetAsync(string.Format("/service/{0}/vlans", id));
     }
 
     public async Task<Dictionary<string, object?>> IpAsync(int id, string ip)
     {
-        return await Http.GetAsync(string.Format("/api/service/{id}/ips/{ip}", id, ip));
+        return await Http.GetAsync(string.Format("/service/{0}/ips/{1}", id, ip));
     }
 
     public async Task<Dictionary<string, object?>> UpdateIpAsync(int id, string ip, Dictionary<string, object> data)
     {
-        return await Http.PutAsync(string.Format("/api/service/{id}/ips/{ip}", id, ip), data);
+        return await Http.PutAsync(string.Format("/service/{0}/ips/{1}", id, ip), data);
     }
 
     public async Task<Dictionary<string, object?>> ReinstallAsync(int id)
     {
-        return await Http.GetAsync(string.Format("/api/service/{id}/reinstall", id));
+        return await Http.GetAsync(string.Format("/service/{0}/reinstall", id));
     }
 
     public async Task<Dictionary<string, object?>> DoReinstallAsync(int id, Dictionary<string, object> data)
     {
-        return await Http.PostAsync(string.Format("/api/service/{id}/reinstall", id), data);
+        return await Http.PostAsync(string.Format("/service/{0}/reinstall", id), data);
     }
 
     public async Task<Dictionary<string, object?>> StatusAsync(int id)
     {
-        return await Http.GetAsync(string.Format("/api/service/{id}/status", id));
+        return await Http.GetAsync(string.Format("/service/{0}/status", id));
     }
 
     public async Task<Dictionary<string, object?>> PowerAsync(int id, string action, Dictionary<string, object> data)
     {
-        return await Http.PostAsync(string.Format("/api/service/{id}/power/{action}", id, action), data);
+        return await Http.PostAsync(string.Format("/service/{0}/power/{1}", id, action), data);
     }
 
     public async Task<Dictionary<string, object?>> ServerStockAsync()
     {
-        return await Http.GetAsync("/api/serverstock");
+        return await Http.GetAsync("/serverstock");
     }
 }

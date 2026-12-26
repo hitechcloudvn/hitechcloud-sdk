@@ -9,7 +9,7 @@ class Support extends BaseResource
      */
     public function listTickets(array $params = []): array
     {
-        return $this->http->get('/api/tickets', $params);
+        return $this->http->get('/tickets', $params);
     }
 
     /**
@@ -17,7 +17,7 @@ class Support extends BaseResource
      */
     public function createTicket(array $data): array
     {
-        return $this->http->post('/api/tickets', $data);
+        return $this->http->post('/tickets', $data);
     }
 
     /**
@@ -25,7 +25,7 @@ class Support extends BaseResource
      */
     public function getTicket(string $ticketNumber): array
     {
-        return $this->http->get('/api/tickets/' . $ticketNumber);
+        return $this->http->get('/tickets/' . $ticketNumber);
     }
 
     /**
@@ -33,7 +33,7 @@ class Support extends BaseResource
      */
     public function replyTicket(string $ticketNumber, array $data): array
     {
-        return $this->http->post('/api/tickets/' . $ticketNumber, $data);
+        return $this->http->post('/tickets/' . $ticketNumber, $data);
     }
 
     /**
@@ -41,7 +41,7 @@ class Support extends BaseResource
      */
     public function getAttachment(string $file): array
     {
-        return $this->http->get('/api/ticket/attachment/' . $file);
+        return $this->http->get('/ticket/attachment/' . $file);
     }
 
     /**
@@ -49,7 +49,7 @@ class Support extends BaseResource
      */
     public function openTicket(string $ticketNumber): array
     {
-        return $this->http->put('/api/tickets/' . $ticketNumber . '/open');
+        return $this->http->put('/tickets/' . $ticketNumber . '/open');
     }
 
     /**
@@ -57,7 +57,7 @@ class Support extends BaseResource
      */
     public function closeTicket(string $ticketNumber): array
     {
-        return $this->http->put('/api/tickets/' . $ticketNumber . '/close');
+        return $this->http->put('/tickets/' . $ticketNumber . '/close');
     }
 
     /**
@@ -65,7 +65,7 @@ class Support extends BaseResource
      */
     public function getDepartments(): array
     {
-        return $this->http->get('/api/ticket/departments');
+        return $this->http->get('/ticket/departments');
     }
 
     /**
@@ -73,7 +73,7 @@ class Support extends BaseResource
      */
     public function listNews(array $params = []): array
     {
-        return $this->http->get('/api/news', $params);
+        return $this->http->get('/news', $params);
     }
 
     /**
@@ -81,7 +81,7 @@ class Support extends BaseResource
      */
     public function getNews(int $newsId): array
     {
-        return $this->http->get('/api/news/' . $newsId);
+        return $this->http->get('/news/' . $newsId);
     }
 
     /**
@@ -89,7 +89,7 @@ class Support extends BaseResource
      */
     public function listKnowledgebase(array $params = []): array
     {
-        return $this->http->get('/api/knowledgebase', $params);
+        return $this->http->get('/knowledgebase', $params);
     }
 
     /**
@@ -97,7 +97,7 @@ class Support extends BaseResource
      */
     public function getKnowledgebaseCategory(int $categoryId): array
     {
-        return $this->http->get('/api/knowledgebase/' . $categoryId);
+        return $this->http->get('/knowledgebase/' . $categoryId);
     }
 
     /**
@@ -105,7 +105,7 @@ class Support extends BaseResource
      */
     public function getKnowledgebaseArticle(int $articleId): array
     {
-        return $this->http->get('/api/knowledgebase/article/' . $articleId);
+        return $this->http->get('/knowledgebase/article/' . $articleId);
     }
 
 }

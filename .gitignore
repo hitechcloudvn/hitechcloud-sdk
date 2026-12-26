@@ -45,3 +45,11 @@ bin/
 obj/
 *.dll
 *.class
+
+# PHP library: no lock file committed
+sdk/php/composer.lock
+sdk/nodejs/dist/
+sdk/nodejs/build/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/

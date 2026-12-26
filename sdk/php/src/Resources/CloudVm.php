@@ -9,7 +9,7 @@ class CloudVm extends BaseResource
      */
     public function getUpgrade(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/upgrade');
+        return $this->http->get('/service/' . $serviceId . '/upgrade');
     }
 
     /**
@@ -17,7 +17,7 @@ class CloudVm extends BaseResource
      */
     public function upgrade(int $serviceId, array $data): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/upgrade', $data);
+        return $this->http->post('/service/' . $serviceId . '/upgrade', $data);
     }
 
     /**
@@ -25,7 +25,7 @@ class CloudVm extends BaseResource
      */
     public function getResources(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/resources');
+        return $this->http->get('/service/' . $serviceId . '/resources');
     }
 
     /**
@@ -33,7 +33,7 @@ class CloudVm extends BaseResource
      */
     public function getTemplates(int $serviceId, int $vmId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/templates/' . $vmId);
+        return $this->http->get('/service/' . $serviceId . '/templates/' . $vmId);
     }
 
     /**
@@ -41,7 +41,7 @@ class CloudVm extends BaseResource
      */
     public function getMemoryUsage(int $serviceId, int $vmId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/vms/' . $vmId . '/usage/memory');
+        return $this->http->get('/service/' . $serviceId . '/vms/' . $vmId . '/usage/memory');
     }
 
     /**
@@ -49,7 +49,7 @@ class CloudVm extends BaseResource
      */
     public function listVmImages(int $serviceId, int $vmId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/vms/' . $vmId . '/images');
+        return $this->http->get('/service/' . $serviceId . '/vms/' . $vmId . '/images');
     }
 
     /**
@@ -57,7 +57,7 @@ class CloudVm extends BaseResource
      */
     public function createVmImage(int $serviceId, int $vmId, array $data): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/vms/' . $vmId . '/images', $data);
+        return $this->http->post('/service/' . $serviceId . '/vms/' . $vmId . '/images', $data);
     }
 
     /**
@@ -65,7 +65,7 @@ class CloudVm extends BaseResource
      */
     public function setBootOrder(int $serviceId, int $vmId, array $data): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/vms/' . $vmId . '/boot', $data);
+        return $this->http->post('/service/' . $serviceId . '/vms/' . $vmId . '/boot', $data);
     }
 
     /**
@@ -73,7 +73,7 @@ class CloudVm extends BaseResource
      */
     public function toggleTunTap(int $serviceId, int $vmId, array $data): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/vms/' . $vmId . '/tuntap', $data);
+        return $this->http->post('/service/' . $serviceId . '/vms/' . $vmId . '/tuntap', $data);
     }
 
 }

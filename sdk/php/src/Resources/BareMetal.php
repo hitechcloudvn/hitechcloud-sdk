@@ -9,7 +9,7 @@ class BareMetal extends BaseResource
      */
     public function getReinstallTemplates(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/reinstall/templates');
+        return $this->http->get('/service/' . $serviceId . '/reinstall/templates');
     }
 
     /**
@@ -17,7 +17,7 @@ class BareMetal extends BaseResource
      */
     public function cancelDiag(int $serviceId): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/diag/cancel');
+        return $this->http->post('/service/' . $serviceId . '/diag/cancel');
     }
 
     /**
@@ -25,7 +25,7 @@ class BareMetal extends BaseResource
      */
     public function getDiagTemplates(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/diag/templates');
+        return $this->http->get('/service/' . $serviceId . '/diag/templates');
     }
 
     /**
@@ -33,7 +33,7 @@ class BareMetal extends BaseResource
      */
     public function getDiag(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/diag');
+        return $this->http->get('/service/' . $serviceId . '/diag');
     }
 
     /**
@@ -41,7 +41,7 @@ class BareMetal extends BaseResource
      */
     public function runDiag(int $serviceId, array $data): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/diag', $data);
+        return $this->http->post('/service/' . $serviceId . '/diag', $data);
     }
 
     /**
@@ -49,7 +49,7 @@ class BareMetal extends BaseResource
      */
     public function getRescueTemplates(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/rescue/templates');
+        return $this->http->get('/service/' . $serviceId . '/rescue/templates');
     }
 
     /**
@@ -57,7 +57,7 @@ class BareMetal extends BaseResource
      */
     public function getRescue(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/rescue');
+        return $this->http->get('/service/' . $serviceId . '/rescue');
     }
 
     /**
@@ -65,7 +65,7 @@ class BareMetal extends BaseResource
      */
     public function startRescue(int $serviceId, array $data): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/rescue', $data);
+        return $this->http->post('/service/' . $serviceId . '/rescue', $data);
     }
 
     /**
@@ -73,7 +73,7 @@ class BareMetal extends BaseResource
      */
     public function cancelRescue(int $serviceId): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/rescue/cancel');
+        return $this->http->post('/service/' . $serviceId . '/rescue/cancel');
     }
 
     /**
@@ -81,7 +81,7 @@ class BareMetal extends BaseResource
      */
     public function getInfo(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/info');
+        return $this->http->get('/service/' . $serviceId . '/info');
     }
 
     /**
@@ -89,7 +89,7 @@ class BareMetal extends BaseResource
      */
     public function setHostname(int $serviceId, array $data): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/hostname', $data);
+        return $this->http->post('/service/' . $serviceId . '/hostname', $data);
     }
 
     /**
@@ -97,7 +97,7 @@ class BareMetal extends BaseResource
      */
     public function listIps(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/ips');
+        return $this->http->get('/service/' . $serviceId . '/ips');
     }
 
     /**
@@ -105,7 +105,7 @@ class BareMetal extends BaseResource
      */
     public function addIp(int $serviceId, array $data): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/ips', $data);
+        return $this->http->post('/service/' . $serviceId . '/ips', $data);
     }
 
     /**
@@ -113,7 +113,7 @@ class BareMetal extends BaseResource
      */
     public function listVlans(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/vlans');
+        return $this->http->get('/service/' . $serviceId . '/vlans');
     }
 
     /**
@@ -121,7 +121,7 @@ class BareMetal extends BaseResource
      */
     public function getIp(int $serviceId, string $ip): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/ips/' . $ip);
+        return $this->http->get('/service/' . $serviceId . '/ips/' . $ip);
     }
 
     /**
@@ -129,7 +129,7 @@ class BareMetal extends BaseResource
      */
     public function updateIp(int $serviceId, string $ip, array $data): array
     {
-        return $this->http->put('/api/service/' . $serviceId . '/ips/' . $ip, $data);
+        return $this->http->put('/service/' . $serviceId . '/ips/' . $ip, $data);
     }
 
     /**
@@ -137,7 +137,7 @@ class BareMetal extends BaseResource
      */
     public function getReinstall(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/reinstall');
+        return $this->http->get('/service/' . $serviceId . '/reinstall');
     }
 
     /**
@@ -145,7 +145,7 @@ class BareMetal extends BaseResource
      */
     public function reinstall(int $serviceId, array $data): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/reinstall', $data);
+        return $this->http->post('/service/' . $serviceId . '/reinstall', $data);
     }
 
     /**
@@ -153,7 +153,7 @@ class BareMetal extends BaseResource
      */
     public function getStatus(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/status');
+        return $this->http->get('/service/' . $serviceId . '/status');
     }
 
     /**
@@ -161,7 +161,7 @@ class BareMetal extends BaseResource
      */
     public function powerAction(int $serviceId, string $action): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/power/' . $action);
+        return $this->http->post('/service/' . $serviceId . '/power/' . $action);
     }
 
     /**
@@ -169,7 +169,7 @@ class BareMetal extends BaseResource
      */
     public function getServerStock(array $params = []): array
     {
-        return $this->http->get('/api/serverstock', $params);
+        return $this->http->get('/serverstock', $params);
     }
 
 }

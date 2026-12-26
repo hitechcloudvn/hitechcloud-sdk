@@ -2,6 +2,8 @@
 
 # Agent của HiTechCloud SDK
 
+> **Đã chuyển.** Định nghĩa agent nay được duy trì ở [hitechcloudvn/hitechcloud-skills](https://github.com/hitechcloudvn/hitechcloud-skills). Các tệp dưới đây chỉ giữ để tham khảo.
+
 Các cấu hình AI agent để sử dụng HiTechCloud SDK.
 
 ## Các agent sẵn có

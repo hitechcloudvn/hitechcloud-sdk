@@ -9,7 +9,7 @@ class Partner extends BaseResource
      */
     public function getPartnerInfo(): array
     {
-        return $this->http->get('/api/partner');
+        return $this->http->get('/partner');
     }
 
     /**
@@ -17,7 +17,7 @@ class Partner extends BaseResource
      */
     public function apply(array $data): array
     {
-        return $this->http->post('/api/partner/apply', $data);
+        return $this->http->post('/partner/apply', $data);
     }
 
     /**
@@ -25,7 +25,7 @@ class Partner extends BaseResource
      */
     public function listTiers(): array
     {
-        return $this->http->get('/api/partner/tiers');
+        return $this->http->get('/partner/tiers');
     }
 
     /**
@@ -33,7 +33,7 @@ class Partner extends BaseResource
      */
     public function getPricing(): array
     {
-        return $this->http->get('/api/partner/pricing');
+        return $this->http->get('/partner/pricing');
     }
 
     /**
@@ -41,7 +41,7 @@ class Partner extends BaseResource
      */
     public function listCustomers(): array
     {
-        return $this->http->get('/api/partner/customers');
+        return $this->http->get('/partner/customers');
     }
 
     /**
@@ -49,7 +49,7 @@ class Partner extends BaseResource
      */
     public function getEarnings(): array
     {
-        return $this->http->get('/api/partner/earnings');
+        return $this->http->get('/partner/earnings');
     }
 
     /**
@@ -57,7 +57,7 @@ class Partner extends BaseResource
      */
     public function getWallet(): array
     {
-        return $this->http->get('/api/partner/wallet');
+        return $this->http->get('/partner/wallet');
     }
 
     /**
@@ -65,7 +65,7 @@ class Partner extends BaseResource
      */
     public function listPayouts(): array
     {
-        return $this->http->get('/api/partner/payouts');
+        return $this->http->get('/partner/payouts');
     }
 
     /**
@@ -73,7 +73,7 @@ class Partner extends BaseResource
      */
     public function requestPayout(array $data): array
     {
-        return $this->http->post('/api/partner/payouts', $data);
+        return $this->http->post('/partner/payouts', $data);
     }
 
     /**
@@ -81,7 +81,7 @@ class Partner extends BaseResource
      */
     public function listLeads(): array
     {
-        return $this->http->get('/api/partner/leads');
+        return $this->http->get('/partner/leads');
     }
 
     /**
@@ -89,7 +89,7 @@ class Partner extends BaseResource
      */
     public function createLead(array $data): array
     {
-        return $this->http->post('/api/partner/leads', $data);
+        return $this->http->post('/partner/leads', $data);
     }
 
     /**
@@ -97,7 +97,7 @@ class Partner extends BaseResource
      */
     public function getReferral(): array
     {
-        return $this->http->get('/api/partner/referral');
+        return $this->http->get('/partner/referral');
     }
 
     /**
@@ -105,7 +105,7 @@ class Partner extends BaseResource
      */
     public function getRates(): array
     {
-        return $this->http->get('/api/partner/rates');
+        return $this->http->get('/partner/rates');
     }
 
 }

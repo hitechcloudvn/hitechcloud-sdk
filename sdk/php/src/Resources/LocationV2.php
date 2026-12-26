@@ -9,7 +9,7 @@ class LocationV2 extends BaseResource
      */
     public function listCountries(): array
     {
-        return $this->http->get('/api/location_v2/countries');
+        return $this->http->get('/location_v2/countries');
     }
 
     /**
@@ -17,7 +17,7 @@ class LocationV2 extends BaseResource
      */
     public function listStates(string $code): array
     {
-        return $this->http->get('/api/location_v2/' . $code . '/state');
+        return $this->http->get('/location_v2/' . $code . '/state');
     }
 
     /**
@@ -25,7 +25,7 @@ class LocationV2 extends BaseResource
      */
     public function listCities(int $stateId): array
     {
-        return $this->http->get('/api/location_v2/state/' . $serviceId . '/city');
+        return $this->http->get('/location_v2/state/' . $serviceId . '/city');
     }
 
     /**
@@ -33,7 +33,7 @@ class LocationV2 extends BaseResource
      */
     public function getCity(string $name): array
     {
-        return $this->http->get('/api/location_v2/state/city/' . $name);
+        return $this->http->get('/location_v2/state/city/' . $name);
     }
 
 }
