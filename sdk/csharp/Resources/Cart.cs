@@ -9,31 +9,31 @@ public class Cart : BaseResource
 
     public async Task<Dictionary<string, object?>> CategoriesAsync()
     {
-        return await Http.GetAsync("/api/category");
+        return await Http.GetAsync("/category");
     }
 
     public async Task<Dictionary<string, object?>> ProductsAsync(int categoryId)
     {
-        return await Http.GetAsync(string.Format("/api/category/{categoryId}/product", categoryId));
+        return await Http.GetAsync(string.Format("/category/{0}/product", categoryId));
     }
 
     public async Task<Dictionary<string, object?>> OrderInfoAsync(int productId)
     {
-        return await Http.GetAsync(string.Format("/api/order/{productId}", productId));
+        return await Http.GetAsync(string.Format("/order/{0}", productId));
     }
 
     public async Task<Dictionary<string, object?>> CreateOrderAsync(int productId, Dictionary<string, object> data)
     {
-        return await Http.PostAsync(string.Format("/api/order/{productId}", productId), data);
+        return await Http.PostAsync(string.Format("/order/{0}", productId), data);
     }
 
     public async Task<Dictionary<string, object?>> CheckoutAsync(Dictionary<string, object> data)
     {
-        return await Http.PostAsync("/api/order", data);
+        return await Http.PostAsync("/order", data);
     }
 
     public async Task<Dictionary<string, object?>> QuoteAsync(Dictionary<string, object> data)
     {
-        return await Http.PostAsync("/api/quote", data);
+        return await Http.PostAsync("/quote", data);
     }
 }

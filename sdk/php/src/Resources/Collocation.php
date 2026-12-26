@@ -9,7 +9,7 @@ class Collocation extends BaseResource
      */
     public function listPdu(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/pdu');
+        return $this->http->get('/service/' . $serviceId . '/pdu');
     }
 
     /**
@@ -17,7 +17,7 @@ class Collocation extends BaseResource
      */
     public function getPduPort(int $serviceId, int $port): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/pdu/' . $port);
+        return $this->http->get('/service/' . $serviceId . '/pdu/' . $port);
     }
 
     /**
@@ -25,7 +25,7 @@ class Collocation extends BaseResource
      */
     public function setPduPort(int $serviceId, int $port, array $data): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/pdu/' . $port, $data);
+        return $this->http->post('/service/' . $serviceId . '/pdu/' . $port, $data);
     }
 
 }

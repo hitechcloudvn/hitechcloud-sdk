@@ -9,7 +9,7 @@ class CloudInstance extends BaseResource
      */
     public function list(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/vms');
+        return $this->http->get('/service/' . $serviceId . '/vms');
     }
 
     /**
@@ -17,7 +17,7 @@ class CloudInstance extends BaseResource
      */
     public function create(int $serviceId, array $data): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/vms', $data);
+        return $this->http->post('/service/' . $serviceId . '/vms', $data);
     }
 
     /**
@@ -25,7 +25,7 @@ class CloudInstance extends BaseResource
      */
     public function get(int $serviceId, int $vmId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/vms/' . $vmId);
+        return $this->http->get('/service/' . $serviceId . '/vms/' . $vmId);
     }
 
     /**
@@ -33,7 +33,7 @@ class CloudInstance extends BaseResource
      */
     public function delete(int $serviceId, int $vmId): array
     {
-        return $this->http->delete('/api/service/' . $serviceId . '/vms/' . $vmId);
+        return $this->http->delete('/service/' . $serviceId . '/vms/' . $vmId);
     }
 
     /**
@@ -41,7 +41,7 @@ class CloudInstance extends BaseResource
      */
     public function update(int $serviceId, int $vmId, array $data): array
     {
-        return $this->http->put('/api/service/' . $serviceId . '/vms/' . $vmId, $data);
+        return $this->http->put('/service/' . $serviceId . '/vms/' . $vmId, $data);
     }
 
     /**
@@ -49,7 +49,7 @@ class CloudInstance extends BaseResource
      */
     public function stop(int $serviceId, int $vmId): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/vms/' . $vmId . '/stop');
+        return $this->http->post('/service/' . $serviceId . '/vms/' . $vmId . '/stop');
     }
 
     /**
@@ -57,7 +57,7 @@ class CloudInstance extends BaseResource
      */
     public function start(int $serviceId, int $vmId): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/vms/' . $vmId . '/start');
+        return $this->http->post('/service/' . $serviceId . '/vms/' . $vmId . '/start');
     }
 
     /**
@@ -65,7 +65,7 @@ class CloudInstance extends BaseResource
      */
     public function reboot(int $serviceId, int $vmId): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/vms/' . $vmId . '/reboot');
+        return $this->http->post('/service/' . $serviceId . '/vms/' . $vmId . '/reboot');
     }
 
     /**
@@ -73,7 +73,7 @@ class CloudInstance extends BaseResource
      */
     public function resetPassword(int $serviceId, int $vmId, array $data): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/vms/' . $vmId . '/resetpwd', $data);
+        return $this->http->post('/service/' . $serviceId . '/vms/' . $vmId . '/resetpwd', $data);
     }
 
     /**
@@ -81,7 +81,7 @@ class CloudInstance extends BaseResource
      */
     public function rebuild(int $serviceId, int $vmId, array $data): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/vms/' . $vmId . '/rebuild', $data);
+        return $this->http->post('/service/' . $serviceId . '/vms/' . $vmId . '/rebuild', $data);
     }
 
     /**
@@ -89,7 +89,7 @@ class CloudInstance extends BaseResource
      */
     public function listIps(int $serviceId, int $vmId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/vms/' . $vmId . '/ips');
+        return $this->http->get('/service/' . $serviceId . '/vms/' . $vmId . '/ips');
     }
 
     /**
@@ -97,7 +97,7 @@ class CloudInstance extends BaseResource
      */
     public function addIp(int $serviceId, int $vmId, array $data): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/vms/' . $vmId . '/ips', $data);
+        return $this->http->post('/service/' . $serviceId . '/vms/' . $vmId . '/ips', $data);
     }
 
     /**
@@ -105,7 +105,7 @@ class CloudInstance extends BaseResource
      */
     public function listInterfaces(int $serviceId, int $vmId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/vms/' . $vmId . '/interfaces');
+        return $this->http->get('/service/' . $serviceId . '/vms/' . $vmId . '/interfaces');
     }
 
     /**
@@ -113,7 +113,7 @@ class CloudInstance extends BaseResource
      */
     public function getCpuUsage(int $serviceId, int $vmId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/vms/' . $vmId . '/usage/cpu');
+        return $this->http->get('/service/' . $serviceId . '/vms/' . $vmId . '/usage/cpu');
     }
 
     /**
@@ -121,7 +121,7 @@ class CloudInstance extends BaseResource
      */
     public function getNetUsage(int $serviceId, int $vmId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/vms/' . $vmId . '/usage/net');
+        return $this->http->get('/service/' . $serviceId . '/vms/' . $vmId . '/usage/net');
     }
 
     /**
@@ -129,7 +129,7 @@ class CloudInstance extends BaseResource
      */
     public function getDiskUsage(int $serviceId, int $vmId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/vms/' . $vmId . '/usage/disk');
+        return $this->http->get('/service/' . $serviceId . '/vms/' . $vmId . '/usage/disk');
     }
 
     /**
@@ -137,7 +137,7 @@ class CloudInstance extends BaseResource
      */
     public function listStorage(int $serviceId, int $vmId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/vms/' . $vmId . '/storage');
+        return $this->http->get('/service/' . $serviceId . '/vms/' . $vmId . '/storage');
     }
 
     /**
@@ -145,7 +145,7 @@ class CloudInstance extends BaseResource
      */
     public function resizeStorage(int $serviceId, int $vmId, int $diskId, array $data): array
     {
-        return $this->http->put('/api/service/' . $serviceId . '/vms/' . $vmId . '/storage/' . $diskId, $data);
+        return $this->http->put('/service/' . $serviceId . '/vms/' . $vmId . '/storage/' . $diskId, $data);
     }
 
     /**
@@ -153,7 +153,7 @@ class CloudInstance extends BaseResource
      */
     public function listImages(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/images');
+        return $this->http->get('/service/' . $serviceId . '/images');
     }
 
     /**
@@ -161,7 +161,7 @@ class CloudInstance extends BaseResource
      */
     public function createImage(int $serviceId, array $data): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/images', $data);
+        return $this->http->post('/service/' . $serviceId . '/images', $data);
     }
 
     /**
@@ -169,7 +169,7 @@ class CloudInstance extends BaseResource
      */
     public function getInterfaceIps(int $serviceId, int $vmId, string $iface): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/vms/' . $vmId . '/interfaces/' . $iface . '/ips');
+        return $this->http->get('/service/' . $serviceId . '/vms/' . $vmId . '/interfaces/' . $iface . '/ips');
     }
 
     /**
@@ -177,7 +177,7 @@ class CloudInstance extends BaseResource
      */
     public function deleteIp(int $serviceId, int $vmId, int $ipId): array
     {
-        return $this->http->delete('/api/service/' . $serviceId . '/vms/' . $vmId . '/ips/' . $ipId);
+        return $this->http->delete('/service/' . $serviceId . '/vms/' . $vmId . '/ips/' . $ipId);
     }
 
     /**
@@ -185,7 +185,7 @@ class CloudInstance extends BaseResource
      */
     public function getRdns(int $serviceId, int $vmId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/vms/' . $vmId . '/rdns');
+        return $this->http->get('/service/' . $serviceId . '/vms/' . $vmId . '/rdns');
     }
 
     /**
@@ -193,7 +193,7 @@ class CloudInstance extends BaseResource
      */
     public function setRdns(int $serviceId, int $vmId, array $data): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/vms/' . $vmId . '/rdns', $data);
+        return $this->http->post('/service/' . $serviceId . '/vms/' . $vmId . '/rdns', $data);
     }
 
     /**
@@ -201,7 +201,7 @@ class CloudInstance extends BaseResource
      */
     public function rebuildNetwork(int $serviceId, int $vmId): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/vms/' . $vmId . '/rebuild_network');
+        return $this->http->post('/service/' . $serviceId . '/vms/' . $vmId . '/rebuild_network');
     }
 
 }

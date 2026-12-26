@@ -9,7 +9,7 @@ class AffiliatesAdvanced extends BaseResource
      */
     public function getInfo(int $clientId): array
     {
-        return $this->http->get('/api/affiliates_adv/' . $clientId . '/info');
+        return $this->http->get('/affiliates_adv/' . $clientId . '/info');
     }
 
     /**
@@ -17,7 +17,7 @@ class AffiliatesAdvanced extends BaseResource
      */
     public function getStats(int $clientId): array
     {
-        return $this->http->get('/api/affiliates_adv/' . $clientId . '/stats');
+        return $this->http->get('/affiliates_adv/' . $clientId . '/stats');
     }
 
     /**
@@ -25,7 +25,7 @@ class AffiliatesAdvanced extends BaseResource
      */
     public function getCommissionPlans(int $clientId): array
     {
-        return $this->http->get('/api/affiliates_adv/' . $clientId . '/commission-plans');
+        return $this->http->get('/affiliates_adv/' . $clientId . '/commission-plans');
     }
 
     /**
@@ -33,7 +33,7 @@ class AffiliatesAdvanced extends BaseResource
      */
     public function getVouchers(int $clientId): array
     {
-        return $this->http->get('/api/affiliates_adv/' . $clientId . '/vouchers');
+        return $this->http->get('/affiliates_adv/' . $clientId . '/vouchers');
     }
 
     /**
@@ -41,7 +41,7 @@ class AffiliatesAdvanced extends BaseResource
      */
     public function getCommissions(int $clientId): array
     {
-        return $this->http->get('/api/affiliates_adv/' . $clientId . '/commissions');
+        return $this->http->get('/affiliates_adv/' . $clientId . '/commissions');
     }
 
     /**
@@ -49,7 +49,7 @@ class AffiliatesAdvanced extends BaseResource
      */
     public function getReferrals(int $clientId): array
     {
-        return $this->http->get('/api/affiliates_adv/' . $clientId . '/referrals');
+        return $this->http->get('/affiliates_adv/' . $clientId . '/referrals');
     }
 
     /**
@@ -57,7 +57,7 @@ class AffiliatesAdvanced extends BaseResource
      */
     public function getPayouts(int $clientId): array
     {
-        return $this->http->get('/api/affiliates_adv/' . $clientId . '/payouts');
+        return $this->http->get('/affiliates_adv/' . $clientId . '/payouts');
     }
 
     /**
@@ -65,7 +65,7 @@ class AffiliatesAdvanced extends BaseResource
      */
     public function getCampaigns(int $clientId): array
     {
-        return $this->http->get('/api/affiliates_adv/' . $clientId . '/campaigns');
+        return $this->http->get('/affiliates_adv/' . $clientId . '/campaigns');
     }
 
     /**
@@ -73,7 +73,7 @@ class AffiliatesAdvanced extends BaseResource
      */
     public function getAudit(int $clientId): array
     {
-        return $this->http->get('/api/affiliates_adv/' . $clientId . '/audit');
+        return $this->http->get('/affiliates_adv/' . $clientId . '/audit');
     }
 
     /**
@@ -81,7 +81,7 @@ class AffiliatesAdvanced extends BaseResource
      */
     public function activate(int $clientId): array
     {
-        return $this->http->post('/api/affiliates_adv/' . $clientId . '/activate');
+        return $this->http->post('/affiliates_adv/' . $clientId . '/activate');
     }
 
     /**
@@ -89,7 +89,7 @@ class AffiliatesAdvanced extends BaseResource
      */
     public function setCommissionPlan(int $clientId, int $commissionId): array
     {
-        return $this->http->post('/api/affiliates_adv/' . $clientId . '/commission-plan/' . $commissionId);
+        return $this->http->post('/affiliates_adv/' . $clientId . '/commission-plan/' . $commissionId);
     }
 
     /**
@@ -97,7 +97,7 @@ class AffiliatesAdvanced extends BaseResource
      */
     public function generateVoucher(int $clientId, int $planId): array
     {
-        return $this->http->post('/api/affiliates_adv/' . $clientId . '/vouchers/' . $planId);
+        return $this->http->post('/affiliates_adv/' . $clientId . '/vouchers/' . $planId);
     }
 
     /**
@@ -105,7 +105,7 @@ class AffiliatesAdvanced extends BaseResource
      */
     public function deleteVoucher(int $clientId, int $voucherId): array
     {
-        return $this->http->delete('/api/affiliates_adv/' . $clientId . '/vouchers/' . $voucherId);
+        return $this->http->delete('/affiliates_adv/' . $clientId . '/vouchers/' . $voucherId);
     }
 
     /**
@@ -113,7 +113,7 @@ class AffiliatesAdvanced extends BaseResource
      */
     public function setLandingPage(int $clientId, array $data): array
     {
-        return $this->http->post('/api/affiliates_adv/' . $clientId . '/landing-page', $data);
+        return $this->http->post('/affiliates_adv/' . $clientId . '/landing-page', $data);
     }
 
 }

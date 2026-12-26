@@ -24,4 +24,4 @@ Welcome to the HiTechCloud SDK documentation.
 - [OpenAPI Specification](../openapi.json)
 - [GitHub Repository](https://github.com/hitechcloudvn/hitechcloud-sdk)
 - [GitLab Mirror](https://gitlab.com/hitechcloudvn/hitechcloud-sdk)
-- [API Documentation](https://docs.hitechcloud.vn)
+- [API Documentation](https://developers.hitechcloud.vn)

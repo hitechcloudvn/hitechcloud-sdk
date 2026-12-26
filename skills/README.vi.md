@@ -2,6 +2,8 @@
 
 # Skill của HiTechCloud SDK
 
+> **Đã chuyển.** Agent Skills và plugin Claude Code nay được duy trì ở [hitechcloudvn/hitechcloud-skills](https://github.com/hitechcloudvn/hitechcloud-skills) (cài: `/plugin marketplace add hitechcloudvn/hitechcloud-skills`, rồi `/plugin install hitechcloud@hitechcloud`). Các tệp dưới đây chỉ giữ để tham khảo. Tài liệu: <https://developers.hitechcloud.vn/claude-plugin>
+
 Các skill cho trợ lý lập trình AI (GitHub Copilot, Claude, v.v.).
 
 ## Các skill sẵn có

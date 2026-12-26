@@ -9,7 +9,7 @@ class UrlShortener extends BaseResource
      */
     public function shorten(array $data): array
     {
-        return $this->http->post('/api/url-shortener/shorten', $data);
+        return $this->http->post('/url-shortener/shorten', $data);
     }
 
     /**
@@ -17,7 +17,7 @@ class UrlShortener extends BaseResource
      */
     public function listLinks(): array
     {
-        return $this->http->get('/api/url-shortener/links');
+        return $this->http->get('/url-shortener/links');
     }
 
     /**
@@ -25,7 +25,7 @@ class UrlShortener extends BaseResource
      */
     public function getConfig(): array
     {
-        return $this->http->get('/api/url-shortener/config');
+        return $this->http->get('/url-shortener/config');
     }
 
     /**
@@ -33,7 +33,7 @@ class UrlShortener extends BaseResource
      */
     public function getStats(): array
     {
-        return $this->http->get('/api/url-shortener/stats');
+        return $this->http->get('/url-shortener/stats');
     }
 
     /**
@@ -41,7 +41,7 @@ class UrlShortener extends BaseResource
      */
     public function getLink(int $linkId): array
     {
-        return $this->http->get('/api/url-shortener/links/' . $serviceId);
+        return $this->http->get('/url-shortener/links/' . $serviceId);
     }
 
     /**
@@ -49,7 +49,7 @@ class UrlShortener extends BaseResource
      */
     public function deleteLink(int $linkId): array
     {
-        return $this->http->delete('/api/url-shortener/links/' . $serviceId);
+        return $this->http->delete('/url-shortener/links/' . $serviceId);
     }
 
 }

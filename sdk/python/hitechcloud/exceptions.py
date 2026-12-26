@@ -1,61 +1,106 @@
-"""HiTechCloud SDK Exceptions"""
+"""HiTechCloud SDK exceptions."""
+
+from __future__ import annotations
+
+from typing import Any, Mapping, Optional
+
+
+def _message_from(body: Any, status: int) -> str:
+    if isinstance(body, dict):
+        candidate = body.get("error") or body.get("message") or body.get("errors")
+        if isinstance(candidate, str) and candidate:
+            return candidate
+        if isinstance(candidate, list) and candidate:
+            return "; ".join(str(item) for item in candidate)
+    return f"HTTP {status}" if status else "Request failed"
 
 
 class HiTechCloudError(Exception):
-    """Base exception for HiTechCloud SDK"""
+    """Base exception. ``status`` is 0 when no response was received."""
 
-    def __init__(self, message: str, status_code: int = None, errors: list = None):
-        self.message = message
-        self.status_code = status_code
-        self.errors = errors or []
+    def __init__(
+        self,
+        message: Optional[str] = None,
+        status_code: Optional[int] = None,
+        errors: Optional[list[Any]] = None,
+        body: Any = None,
+        headers: Optional[Mapping[str, str]] = None,
+    ) -> None:
+        self.status_code: int = status_code or 0
+        self.body: Any = body
+        self.headers: dict[str, str] = dict(headers or {})
+        if errors is None:
+            raw = body.get("error") if isinstance(body, dict) else None
+            errors = raw if isinstance(raw, list) else ([raw] if isinstance(raw, str) else [])
+        self.errors: list[Any] = errors
+        self.message: str = message or _message_from(body, self.status_code)
         super().__init__(self.message)
+
+    @property
+    def status(self) -> int:
+        return self.status_code
 
 
 class AuthenticationError(HiTechCloudError):
-    """Raised when authentication fails (401)"""
-    pass
+    """401 Unauthorized."""
 
 
 class AuthorizationError(HiTechCloudError):
-    """Raised when access is forbidden (403)"""
-    pass
+    """403 Forbidden."""
 
 
 class NotFoundError(HiTechCloudError):
-    """Raised when resource is not found (404)"""
-    pass
+    """404 Not Found."""
+
+
+class ValidationError(HiTechCloudError):
+    """400 / 422 validation error."""
+
+
+class ServerError(HiTechCloudError):
+    """5xx server error."""
 
 
 class RateLimitError(HiTechCloudError):
-    """Raised when rate limit is exceeded (429)"""
+    """429 Too Many Requests. ``retry_after`` is in seconds when known."""
 
-    def __init__(self, message: str, retry_after: int = None, **kwargs):
+    def __init__(self, message: Optional[str] = None, retry_after: Optional[float] = None, **kwargs: Any) -> None:
         super().__init__(message, **kwargs)
         self.retry_after = retry_after
 
 
-class ValidationError(HiTechCloudError):
-    """Raised when request validation fails (422)"""
-    pass
+class NetworkError(HiTechCloudError):
+    """Connection failed before a response was received."""
 
 
-class ServerError(HiTechCloudError):
-    """Raised when server returns 5xx error"""
-    pass
+class TimeoutError(NetworkError):  # noqa: A001 - public SDK name
+    """The request exceeded the configured timeout."""
 
 
-class NotImplementedError(HiTechCloudError):
-    """Raised when endpoint is not implemented in OTE (501)"""
-    pass
+class TwoFactorRequiredError(AuthenticationError):
+    """The server asked for a second factor and no code was supplied. ``body`` holds the challenge."""
 
 
-ERROR_MAP = {
+class NotImplementedError(HiTechCloudError):  # noqa: A001 - kept for v1 compatibility
+    """501 Not Implemented (e.g. endpoint not available in OTE)."""
+
+
+ERROR_MAP: dict[int, type[HiTechCloudError]] = {
+    400: ValidationError,
     401: AuthenticationError,
     403: AuthorizationError,
     404: NotFoundError,
     422: ValidationError,
     429: RateLimitError,
-    500: ServerError,
     501: NotImplementedError,
-    503: ServerError,
 }
+
+
+def error_for_response(
+    status: int, body: Any, headers: Mapping[str, str], retry_after: Optional[float]
+) -> HiTechCloudError:
+    cls = ERROR_MAP.get(status) or (ServerError if status >= 500 else HiTechCloudError)
+    message = _message_from(body, status)
+    if cls is RateLimitError:
+        return RateLimitError(message, retry_after=retry_after, status_code=status, body=body, headers=headers)
+    return cls(message, status_code=status, body=body, headers=headers)

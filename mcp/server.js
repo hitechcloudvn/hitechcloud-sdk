@@ -1,4 +1,8 @@
 #!/usr/bin/env node
+// LEGACY EXAMPLE - not maintained.
+// Use the official HiTechCloud MCP server: https://mcp.hitechcloud.vn/mcp
+// (OAuth 2.1 or personal access token). Setup: https://developers.hitechcloud.vn/ket-noi-mcp
+// VÍ DỤ CŨ - không còn duy trì. Hãy dùng MCP chính thức: https://mcp.hitechcloud.vn/mcp
 /**
  * HiTechCloud MCP Server
  * Model Context Protocol server for HiTechCloud User API
@@ -6,7 +10,7 @@
 const { Server } = require('@modelcontextprotocol/sdk/server/index.js');
 const { StdioServerTransport } = require('@modelcontextprotocol/sdk/server/stdio.js');
 
-const API_BASE = process.env.HITECHCLOUD_BASE_URL || 'https://docs.hitechcloud.vn';
+const API_BASE = process.env.HITECHCLOUD_BASE_URL || 'https://developers.hitechcloud.vn';
 const API_KEY = process.env.HITECHCLOUD_API_KEY;
 
 async function apiCall(method, path, body = null) {

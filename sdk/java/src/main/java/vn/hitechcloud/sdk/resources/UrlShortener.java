@@ -11,32 +11,32 @@ public class UrlShortener extends BaseResource {
 
     /** Shorten URL */
     public Map<String, Object> shorten(Map<String, Object> data) throws Exception {
-        return http.post("/api/url-shortener/shorten", data);
+        return http.post("/url-shortener/shorten", data);
     }
 
     /** List links */
     public Map<String, Object> links() throws Exception {
-        return http.get("/api/url-shortener/links");
+        return http.get("/url-shortener/links");
     }
 
     /** Get config */
     public Map<String, Object> config() throws Exception {
-        return http.get("/api/url-shortener/config");
+        return http.get("/url-shortener/config");
     }
 
     /** Get stats */
     public Map<String, Object> stats() throws Exception {
-        return http.get("/api/url-shortener/stats");
+        return http.get("/url-shortener/stats");
     }
 
     /** Get link */
     public Map<String, Object> link(int id) throws Exception {
-        return http.get(String.format("/api/url-shortener/links/%id", id));
+        return http.get(String.format("/url-shortener/links/%s", id));
     }
 
     /** Delete link */
     public Map<String, Object> deleteLink(int id) throws Exception {
-        return http.delete(String.format("/api/url-shortener/links/%id", id));
+        return http.delete(String.format("/url-shortener/links/%s", id));
     }
 
 }

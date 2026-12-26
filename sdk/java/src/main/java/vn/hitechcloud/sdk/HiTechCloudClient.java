@@ -7,7 +7,14 @@ import java.util.Map;
 public class HiTechCloudClient {
     public static final String PRODUCTION_URL = "https://api.hitechcloud.vn";
     public static final String OTE_URL = "https://ote.hitechcloud.vn";
-    public static final String VERSION = "1.0.0";
+    public static final String LEGACY_URL = "https://my.hitechcloud.vn/api";
+    public static final String VERSION = "2.0.0";
+    public static final String USER_AGENT = "hitechcloud-sdk-java/" + VERSION;
+    public static final String ENV_API_URL = "HITECHCLOUD_API_URL";
+    public static final String ENV_TOKEN = "HITECHCLOUD_TOKEN";
+    public static final String ENV_REFRESH_TOKEN = "HITECHCLOUD_REFRESH_TOKEN";
+    public static final String ENV_USERNAME = "HITECHCLOUD_USERNAME";
+    public static final String ENV_PASSWORD = "HITECHCLOUD_PASSWORD";
 
     private final HttpClient httpClient;
     private final Auth auth;
@@ -49,13 +56,56 @@ public class HiTechCloudClient {
     private final Ipam ipam;
     private final Partner partner;
 
-    public HiTechCloudClient(String token) {
-        this(token, PRODUCTION_URL, 30, 3);
+    /**
+     * Resolve a preset name (production, ote, legacy, my) or URL. Null or empty reads
+     * HITECHCLOUD_API_URL, then production. Endpoint paths carry no /api prefix.
+     */
+    public static String resolveBaseUrl(String value) {
+        String raw = value;
+        if (raw == null || raw.trim().isEmpty()) raw = System.getenv(ENV_API_URL);
+        if (raw == null || raw.trim().isEmpty()) raw = "production";
+        raw = raw.trim();
+        switch (raw.toLowerCase(java.util.Locale.ROOT)) {
+            case "production": return PRODUCTION_URL;
+            case "ote": return OTE_URL;
+            case "legacy":
+            case "my": return LEGACY_URL;
+            default:
+                if (!raw.matches("(?i)^https?://.*")) {
+                    throw new IllegalArgumentException("Invalid HiTechCloud base URL: " + raw + " (use production, ote, legacy or an http(s) URL)");
+                }
+                return raw.replaceAll("/+$", "");
+        }
     }
 
+    private static String env(String name) {
+        String v = System.getenv(name);
+        return v == null || v.trim().isEmpty() ? null : v.trim();
+    }
+
+    /** Configure everything from HITECHCLOUD_API_URL / HITECHCLOUD_TOKEN (or USERNAME/PASSWORD). */
+    public HiTechCloudClient() {
+        this(null, null, 30, 3);
+    }
+
+    /** @param token personal access token hbuat_... (recommended) or JWT; null reads HITECHCLOUD_TOKEN */
+    public HiTechCloudClient(String token) {
+        this(token, null, 30, 3);
+    }
+
+    /**
+     * @param token personal access token or JWT; null reads HITECHCLOUD_TOKEN
+     * @param baseUrl preset or URL; null reads HITECHCLOUD_API_URL, then production
+     */
     public HiTechCloudClient(String token, String baseUrl, int timeout, int maxRetries) {
-        this.httpClient = new HttpClient(baseUrl, timeout, maxRetries);
-        if (token != null) this.httpClient.setToken(token);
+        this.httpClient = new HttpClient(resolveBaseUrl(baseUrl), timeout, maxRetries);
+        String resolved = token != null ? token : env(ENV_TOKEN);
+        this.httpClient.setToken(resolved);
+        this.httpClient.setRefreshToken(env(ENV_REFRESH_TOKEN));
+        if (resolved == null) {
+            String pw = System.getenv(ENV_PASSWORD);
+            this.httpClient.setCredentials(env(ENV_USERNAME), pw == null || pw.isEmpty() ? null : pw);
+        }
 
         this.auth = new Auth(httpClient);
         this.users = new Users(httpClient);
@@ -97,18 +147,43 @@ public class HiTechCloudClient {
         this.partner = new Partner(httpClient);
     }
 
-    public Map<String, Object> login(String email, String password) throws Exception {
-        Map<String, Object> result = auth.login(email, password);
-        if (result != null && result.containsKey("token")) {
-            httpClient.setToken(result.get("token").toString());
-        }
-        return result;
+    /** POST /login and store the token pair. */
+    public Map<String, Object> login(String email, String password) {
+        return httpClient.login(email, password, null);
     }
 
-    public Map<String, Object> logout() throws Exception {
-        Map<String, Object> result = auth.logout();
-        httpClient.clearToken();
-        return result;
+    /** POST /login with a second-factor code (if the server asks for one). */
+    public Map<String, Object> login(String email, String password, String code) {
+        return httpClient.login(email, password, code);
+    }
+
+    /** Handler asked for a second-factor code when the server requires one. */
+    public void setTwoFactorHandler(HttpClient.TwoFactorHandler handler) {
+        httpClient.setTwoFactorHandler(handler);
+    }
+
+    /** POST /token now (done automatically on 401). */
+    public Map<String, Object> refresh() {
+        return httpClient.refresh();
+    }
+
+    /** POST /logout and clear stored tokens, even on error. */
+    public Map<String, Object> logout() {
+        try {
+            return httpClient.post("/logout", null);
+        } finally {
+            httpClient.clearToken();
+            httpClient.setCredentials(null, null);
+        }
+    }
+
+    public String getBaseUrl() { return httpClient.getBaseUrl(); }
+    public String getToken() { return httpClient.getToken(); }
+    public String getRefreshToken() { return httpClient.getRefreshToken(); }
+
+    /** Call any endpoint; path has no /api prefix, e.g. request("GET", "/details", null, null). */
+    public Map<String, Object> request(String method, String path, Object body, Map<String, String> params) {
+        return httpClient.request(method, path, body, params);
     }
 
     public Auth auth() { return auth; }

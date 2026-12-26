@@ -9,7 +9,7 @@ class Ssl extends BaseResource
      */
     public function list(array $params = []): array
     {
-        return $this->http->get('/api/certificate', $params);
+        return $this->http->get('/certificate', $params);
     }
 
     /**
@@ -17,7 +17,7 @@ class Ssl extends BaseResource
      */
     public function get(int $certId): array
     {
-        return $this->http->get('/api/certificate/' . $serviceId);
+        return $this->http->get('/certificate/' . $serviceId);
     }
 
     /**
@@ -25,7 +25,7 @@ class Ssl extends BaseResource
      */
     public function getCrt(int $certId): array
     {
-        return $this->http->get('/api/certificate/' . $serviceId . '/crt');
+        return $this->http->get('/certificate/' . $serviceId . '/crt');
     }
 
     /**
@@ -33,7 +33,7 @@ class Ssl extends BaseResource
      */
     public function listOrders(array $params = []): array
     {
-        return $this->http->get('/api/certificate/order', $params);
+        return $this->http->get('/certificate/order', $params);
     }
 
     /**
@@ -41,7 +41,7 @@ class Ssl extends BaseResource
      */
     public function createOrder(array $data): array
     {
-        return $this->http->post('/api/certificate/order', $data);
+        return $this->http->post('/certificate/order', $data);
     }
 
     /**
@@ -49,7 +49,7 @@ class Ssl extends BaseResource
      */
     public function getOrderSoftware(int $productId): array
     {
-        return $this->http->get('/api/certificate/order/' . $productId . '/software');
+        return $this->http->get('/certificate/order/' . $productId . '/software');
     }
 
 }

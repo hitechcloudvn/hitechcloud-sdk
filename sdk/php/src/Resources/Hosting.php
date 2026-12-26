@@ -9,7 +9,7 @@ class Hosting extends BaseResource
      */
     public function getReinstall(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/reinstall');
+        return $this->http->get('/service/' . $serviceId . '/reinstall');
     }
 
     /**
@@ -17,7 +17,7 @@ class Hosting extends BaseResource
      */
     public function reinstall(int $serviceId, array $data): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/reinstall', $data);
+        return $this->http->post('/service/' . $serviceId . '/reinstall', $data);
     }
 
     /**
@@ -25,7 +25,7 @@ class Hosting extends BaseResource
      */
     public function getStatus(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/status');
+        return $this->http->get('/service/' . $serviceId . '/status');
     }
 
     /**
@@ -33,7 +33,7 @@ class Hosting extends BaseResource
      */
     public function getBandwidthGraphs(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/bandwidth-graphs');
+        return $this->http->get('/service/' . $serviceId . '/bandwidth-graphs');
     }
 
     /**
@@ -41,7 +41,7 @@ class Hosting extends BaseResource
      */
     public function getBandwidth(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/bandwidth');
+        return $this->http->get('/service/' . $serviceId . '/bandwidth');
     }
 
     /**
@@ -49,7 +49,7 @@ class Hosting extends BaseResource
      */
     public function resetPassword(int $serviceId): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/reset');
+        return $this->http->post('/service/' . $serviceId . '/reset');
     }
 
 }

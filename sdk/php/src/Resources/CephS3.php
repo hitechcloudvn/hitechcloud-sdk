@@ -9,7 +9,7 @@ class CephS3 extends BaseResource
      */
     public function getConnectionInfo(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/s3');
+        return $this->http->get('/service/' . $serviceId . '/s3');
     }
 
     /**
@@ -17,7 +17,7 @@ class CephS3 extends BaseResource
      */
     public function getCredentials(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/s3/credentials');
+        return $this->http->get('/service/' . $serviceId . '/s3/credentials');
     }
 
     /**
@@ -25,7 +25,7 @@ class CephS3 extends BaseResource
      */
     public function getUsage(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/s3/usage');
+        return $this->http->get('/service/' . $serviceId . '/s3/usage');
     }
 
     /**
@@ -33,7 +33,7 @@ class CephS3 extends BaseResource
      */
     public function getMetrics(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/s3/metrics');
+        return $this->http->get('/service/' . $serviceId . '/s3/metrics');
     }
 
     /**
@@ -41,7 +41,7 @@ class CephS3 extends BaseResource
      */
     public function listBuckets(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/s3/buckets');
+        return $this->http->get('/service/' . $serviceId . '/s3/buckets');
     }
 
     /**
@@ -49,7 +49,7 @@ class CephS3 extends BaseResource
      */
     public function createBucket(int $serviceId, array $data): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/s3/buckets', $data);
+        return $this->http->post('/service/' . $serviceId . '/s3/buckets', $data);
     }
 
     /**
@@ -57,7 +57,7 @@ class CephS3 extends BaseResource
      */
     public function deleteBucket(int $serviceId, string $bucket): array
     {
-        return $this->http->delete('/api/service/' . $serviceId . '/s3/buckets/' . $bucket);
+        return $this->http->delete('/service/' . $serviceId . '/s3/buckets/' . $bucket);
     }
 
     /**
@@ -65,7 +65,7 @@ class CephS3 extends BaseResource
      */
     public function listSubusers(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/s3/subusers');
+        return $this->http->get('/service/' . $serviceId . '/s3/subusers');
     }
 
     /**
@@ -73,7 +73,7 @@ class CephS3 extends BaseResource
      */
     public function createSubuser(int $serviceId, array $data): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/s3/subusers', $data);
+        return $this->http->post('/service/' . $serviceId . '/s3/subusers', $data);
     }
 
     /**
@@ -81,7 +81,7 @@ class CephS3 extends BaseResource
      */
     public function deleteSubuser(int $serviceId, string $subuser): array
     {
-        return $this->http->delete('/api/service/' . $serviceId . '/s3/subusers/' . $subuser);
+        return $this->http->delete('/service/' . $serviceId . '/s3/subusers/' . $subuser);
     }
 
     /**
@@ -89,7 +89,7 @@ class CephS3 extends BaseResource
      */
     public function rotateSecretKey(int $serviceId): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/s3/key');
+        return $this->http->post('/service/' . $serviceId . '/s3/key');
     }
 
 }

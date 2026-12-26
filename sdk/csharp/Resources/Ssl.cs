@@ -9,31 +9,31 @@ public class Ssl : BaseResource
 
     public async Task<Dictionary<string, object?>> CertificatesAsync()
     {
-        return await Http.GetAsync("/api/certificate");
+        return await Http.GetAsync("/certificate");
     }
 
     public async Task<Dictionary<string, object?>> CertificateAsync(int id)
     {
-        return await Http.GetAsync(string.Format("/api/certificate/{id}", id));
+        return await Http.GetAsync(string.Format("/certificate/{0}", id));
     }
 
     public async Task<Dictionary<string, object?>> CertificateCrtAsync(int id)
     {
-        return await Http.GetAsync(string.Format("/api/certificate/{id}/crt", id));
+        return await Http.GetAsync(string.Format("/certificate/{0}/crt", id));
     }
 
     public async Task<Dictionary<string, object?>> OrdersAsync()
     {
-        return await Http.GetAsync("/api/certificate/order");
+        return await Http.GetAsync("/certificate/order");
     }
 
     public async Task<Dictionary<string, object?>> CreateOrderAsync(Dictionary<string, object> data)
     {
-        return await Http.PostAsync("/api/certificate/order", data);
+        return await Http.PostAsync("/certificate/order", data);
     }
 
     public async Task<Dictionary<string, object?>> OrderSoftwareAsync(int productId)
     {
-        return await Http.GetAsync(string.Format("/api/certificate/order/{productId}/software", productId));
+        return await Http.GetAsync(string.Format("/certificate/order/{0}/software", productId));
     }
 }

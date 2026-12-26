@@ -1,0 +1,4956 @@
+[
+ {
+  "file": "affiliate",
+  "cls": "AffiliateResource",
+  "methods": [
+   {
+    "name": "getSummary",
+    "http": "GET",
+    "path": "/affiliates/summary",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get affiliate summary"
+   },
+   {
+    "name": "listCampaigns",
+    "http": "GET",
+    "path": "/affiliates/campaigns",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List campaigns"
+   },
+   {
+    "name": "listCommissions",
+    "http": "GET",
+    "path": "/affiliates/commissions",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": true,
+    "summary": "List commissions"
+   },
+   {
+    "name": "listPayouts",
+    "http": "GET",
+    "path": "/affiliates/payouts",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List payouts"
+   },
+   {
+    "name": "listVouchers",
+    "http": "GET",
+    "path": "/affiliates/vouchers",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List vouchers"
+   },
+   {
+    "name": "listCommissionPlans",
+    "http": "GET",
+    "path": "/affiliates/commissionplans",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List commission plans"
+   }
+  ]
+ },
+ {
+  "file": "affiliates_advanced",
+  "cls": "AffiliatesAdvancedResource",
+  "methods": [
+   {
+    "name": "getInfo",
+    "http": "GET",
+    "path": "/affiliates_adv/{client_id}/info",
+    "placeholders": [
+     "client_id"
+    ],
+    "pathArgs": [
+     "clientId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get affiliate info"
+   },
+   {
+    "name": "getStats",
+    "http": "GET",
+    "path": "/affiliates_adv/{client_id}/stats",
+    "placeholders": [
+     "client_id"
+    ],
+    "pathArgs": [
+     "clientId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get stats"
+   },
+   {
+    "name": "getCommissionPlans",
+    "http": "GET",
+    "path": "/affiliates_adv/{client_id}/commission-plans",
+    "placeholders": [
+     "client_id"
+    ],
+    "pathArgs": [
+     "clientId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get commission plans"
+   },
+   {
+    "name": "getVouchers",
+    "http": "GET",
+    "path": "/affiliates_adv/{client_id}/vouchers",
+    "placeholders": [
+     "client_id"
+    ],
+    "pathArgs": [
+     "clientId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get vouchers"
+   },
+   {
+    "name": "getCommissions",
+    "http": "GET",
+    "path": "/affiliates_adv/{client_id}/commissions",
+    "placeholders": [
+     "client_id"
+    ],
+    "pathArgs": [
+     "clientId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get commissions"
+   },
+   {
+    "name": "getReferrals",
+    "http": "GET",
+    "path": "/affiliates_adv/{client_id}/referrals",
+    "placeholders": [
+     "client_id"
+    ],
+    "pathArgs": [
+     "clientId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get referrals"
+   },
+   {
+    "name": "getPayouts",
+    "http": "GET",
+    "path": "/affiliates_adv/{client_id}/payouts",
+    "placeholders": [
+     "client_id"
+    ],
+    "pathArgs": [
+     "clientId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get payouts"
+   },
+   {
+    "name": "getCampaigns",
+    "http": "GET",
+    "path": "/affiliates_adv/{client_id}/campaigns",
+    "placeholders": [
+     "client_id"
+    ],
+    "pathArgs": [
+     "clientId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get campaigns"
+   },
+   {
+    "name": "getAudit",
+    "http": "GET",
+    "path": "/affiliates_adv/{client_id}/audit",
+    "placeholders": [
+     "client_id"
+    ],
+    "pathArgs": [
+     "clientId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get audit log"
+   },
+   {
+    "name": "activate",
+    "http": "POST",
+    "path": "/affiliates_adv/{client_id}/activate",
+    "placeholders": [
+     "client_id"
+    ],
+    "pathArgs": [
+     "clientId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Activate affiliate"
+   },
+   {
+    "name": "setCommissionPlan",
+    "http": "POST",
+    "path": "/affiliates_adv/{client_id}/commission-plan/{commission_id}",
+    "placeholders": [
+     "client_id",
+     "commission_id"
+    ],
+    "pathArgs": [
+     "clientId",
+     "commissionId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Set commission plan"
+   },
+   {
+    "name": "generateVoucher",
+    "http": "POST",
+    "path": "/affiliates_adv/{client_id}/vouchers/{plan_id}",
+    "placeholders": [
+     "client_id",
+     "plan_id"
+    ],
+    "pathArgs": [
+     "clientId",
+     "planId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Generate voucher"
+   },
+   {
+    "name": "deleteVoucher",
+    "http": "DELETE",
+    "path": "/affiliates_adv/{client_id}/vouchers/{voucher_id}",
+    "placeholders": [
+     "client_id",
+     "voucher_id"
+    ],
+    "pathArgs": [
+     "clientId",
+     "voucherId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Delete voucher"
+   },
+   {
+    "name": "setLandingPage",
+    "http": "POST",
+    "path": "/affiliates_adv/{client_id}/landing-page",
+    "placeholders": [
+     "client_id"
+    ],
+    "pathArgs": [
+     "clientId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Set landing page"
+   }
+  ]
+ },
+ {
+  "file": "ai_factory",
+  "cls": "AiFactoryResource",
+  "methods": [
+   {
+    "name": "listTemplates",
+    "http": "GET",
+    "path": "/service/{id}/templates",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List templates"
+   },
+   {
+    "name": "saveTemplate",
+    "http": "POST",
+    "path": "/service/{id}/templates",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Save template"
+   },
+   {
+    "name": "getProvisioningMode",
+    "http": "GET",
+    "path": "/service/{id}/hitechcloud/mode",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get provisioning mode"
+   },
+   {
+    "name": "getJsonExamples",
+    "http": "GET",
+    "path": "/service/{id}/hitechcloud/examples",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get JSON examples"
+   },
+   {
+    "name": "getApiSchema",
+    "http": "GET",
+    "path": "/service/{id}/hitechcloud/schema",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get API schema"
+   },
+   {
+    "name": "listFeaturedTemplates",
+    "http": "GET",
+    "path": "/service/{id}/templates/featured",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List featured templates"
+   },
+   {
+    "name": "getTemplate",
+    "http": "GET",
+    "path": "/service/{id}/templates/{template_id}",
+    "placeholders": [
+     "id",
+     "template_id"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "templateId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get template"
+   },
+   {
+    "name": "updateTemplate",
+    "http": "POST",
+    "path": "/service/{id}/templates/{template_id}/update",
+    "placeholders": [
+     "id",
+     "template_id"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "templateId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Update template"
+   },
+   {
+    "name": "deleteTemplate",
+    "http": "POST",
+    "path": "/service/{id}/templates/{template_id}/delete",
+    "placeholders": [
+     "id",
+     "template_id"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "templateId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Delete template"
+   },
+   {
+    "name": "listInstances",
+    "http": "GET",
+    "path": "/service/{id}/instances",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List instances"
+   },
+   {
+    "name": "createInstance",
+    "http": "POST",
+    "path": "/service/{id}/instances",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Create instance"
+   },
+   {
+    "name": "listInstanceTypes",
+    "http": "GET",
+    "path": "/service/{id}/instances/types",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List instance types"
+   },
+   {
+    "name": "getInstance",
+    "http": "GET",
+    "path": "/service/{id}/instances/{instance_id}",
+    "placeholders": [
+     "id",
+     "instance_id"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "instanceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get instance"
+   },
+   {
+    "name": "updateInstance",
+    "http": "POST",
+    "path": "/service/{id}/instances/{instance_id}/update",
+    "placeholders": [
+     "id",
+     "instance_id"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "instanceId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Update instance"
+   },
+   {
+    "name": "restartInstance",
+    "http": "POST",
+    "path": "/service/{id}/instances/{instance_id}/restart",
+    "placeholders": [
+     "id",
+     "instance_id"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "instanceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Restart instance"
+   },
+   {
+    "name": "deleteInstance",
+    "http": "POST",
+    "path": "/service/{id}/instances/{instance_id}/delete",
+    "placeholders": [
+     "id",
+     "instance_id"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "instanceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Delete instance"
+   },
+   {
+    "name": "getServiceInstance",
+    "http": "GET",
+    "path": "/service/{id}/instance",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get service instance"
+   },
+   {
+    "name": "syncServiceInstance",
+    "http": "POST",
+    "path": "/service/{id}/instance/sync",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Sync service instance"
+   },
+   {
+    "name": "restartServiceInstance",
+    "http": "POST",
+    "path": "/service/{id}/instance/restart",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Restart service instance"
+   },
+   {
+    "name": "updateServiceInstance",
+    "http": "POST",
+    "path": "/service/{id}/instance/update",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Update service instance"
+   },
+   {
+    "name": "listSshKeys",
+    "http": "GET",
+    "path": "/service/{id}/sshkeys",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List SSH keys"
+   },
+   {
+    "name": "addSshKey",
+    "http": "POST",
+    "path": "/service/{id}/sshkeys",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Add SSH key"
+   },
+   {
+    "name": "getSshKey",
+    "http": "GET",
+    "path": "/service/{id}/sshkeys/{key_id}",
+    "placeholders": [
+     "id",
+     "key_id"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "keyId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get SSH key"
+   },
+   {
+    "name": "deleteSshKey",
+    "http": "POST",
+    "path": "/service/{id}/sshkeys/{key_id}/delete",
+    "placeholders": [
+     "id",
+     "key_id"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "keyId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Delete SSH key"
+   },
+   {
+    "name": "setDefaultSshKey",
+    "http": "POST",
+    "path": "/service/{id}/sshkeys/{key_id}/setdefault",
+    "placeholders": [
+     "id",
+     "key_id"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "keyId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Set default SSH key"
+   },
+   {
+    "name": "listVolumes",
+    "http": "GET",
+    "path": "/service/{id}/volumes",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List volumes"
+   },
+   {
+    "name": "createVolume",
+    "http": "POST",
+    "path": "/service/{id}/volumes",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Create volume"
+   },
+   {
+    "name": "listVolumeTypes",
+    "http": "GET",
+    "path": "/service/{id}/volumes/types",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List volume types"
+   },
+   {
+    "name": "getVolume",
+    "http": "GET",
+    "path": "/service/{id}/volumes/{volume_id}",
+    "placeholders": [
+     "id",
+     "volume_id"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "volumeId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get volume"
+   },
+   {
+    "name": "deleteVolume",
+    "http": "POST",
+    "path": "/service/{id}/volumes/{volume_id}/delete",
+    "placeholders": [
+     "id",
+     "volume_id"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "volumeId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Delete volume"
+   },
+   {
+    "name": "listClusters",
+    "http": "GET",
+    "path": "/service/{id}/clusters",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List clusters"
+   },
+   {
+    "name": "createCluster",
+    "http": "POST",
+    "path": "/service/{id}/clusters",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Create cluster"
+   },
+   {
+    "name": "listClusterTypes",
+    "http": "GET",
+    "path": "/service/{id}/clusters/types",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List cluster types"
+   },
+   {
+    "name": "getServiceCluster",
+    "http": "GET",
+    "path": "/service/{id}/cluster",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get service cluster"
+   },
+   {
+    "name": "getCluster",
+    "http": "GET",
+    "path": "/service/{id}/clusters/{cluster_id}",
+    "placeholders": [
+     "id",
+     "cluster_id"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "clusterId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get cluster"
+   },
+   {
+    "name": "deleteCluster",
+    "http": "POST",
+    "path": "/service/{id}/clusters/{cluster_id}/delete",
+    "placeholders": [
+     "id",
+     "cluster_id"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "clusterId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Delete cluster"
+   }
+  ]
+ },
+ {
+  "file": "auth",
+  "cls": "AuthResource",
+  "methods": [
+   {
+    "name": "login",
+    "http": "POST",
+    "path": "/login",
+    "placeholders": [],
+    "pathArgs": [
+     "email",
+     "password"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Login"
+   },
+   {
+    "name": "logout",
+    "http": "POST",
+    "path": "/logout",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Logout"
+   },
+   {
+    "name": "refreshToken",
+    "http": "POST",
+    "path": "/token",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Refresh token"
+   },
+   {
+    "name": "revokeToken",
+    "http": "POST",
+    "path": "/revoke",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Revoke token"
+   },
+   {
+    "name": "passwordReset",
+    "http": "POST",
+    "path": "/passwordreset",
+    "placeholders": [],
+    "pathArgs": [
+     "email"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Password reset"
+   },
+   {
+    "name": "signup",
+    "http": "POST",
+    "path": "/signup",
+    "placeholders": [],
+    "pathArgs": [
+     "email",
+     "password",
+     "firstName",
+     "lastName"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Signup"
+   }
+  ]
+ },
+ {
+  "file": "bare_metal",
+  "cls": "BareMetalResource",
+  "methods": [
+   {
+    "name": "getReinstallTemplates",
+    "http": "GET",
+    "path": "/service/{id}/reinstall/templates",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get reinstall templates"
+   },
+   {
+    "name": "cancelDiag",
+    "http": "POST",
+    "path": "/service/{id}/diag/cancel",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Cancel diagnostics"
+   },
+   {
+    "name": "getDiagTemplates",
+    "http": "GET",
+    "path": "/service/{id}/diag/templates",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get diag templates"
+   },
+   {
+    "name": "getDiag",
+    "http": "GET",
+    "path": "/service/{id}/diag",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get diagnostics"
+   },
+   {
+    "name": "runDiag",
+    "http": "POST",
+    "path": "/service/{id}/diag",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Run diagnostics"
+   },
+   {
+    "name": "getRescueTemplates",
+    "http": "GET",
+    "path": "/service/{id}/rescue/templates",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get rescue templates"
+   },
+   {
+    "name": "getRescue",
+    "http": "GET",
+    "path": "/service/{id}/rescue",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get rescue mode"
+   },
+   {
+    "name": "startRescue",
+    "http": "POST",
+    "path": "/service/{id}/rescue",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Start rescue mode"
+   },
+   {
+    "name": "cancelRescue",
+    "http": "POST",
+    "path": "/service/{id}/rescue/cancel",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Cancel rescue mode"
+   },
+   {
+    "name": "getInfo",
+    "http": "GET",
+    "path": "/service/{id}/info",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get server info"
+   },
+   {
+    "name": "setHostname",
+    "http": "POST",
+    "path": "/service/{id}/hostname",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Set hostname"
+   },
+   {
+    "name": "listIps",
+    "http": "GET",
+    "path": "/service/{id}/ips",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List IPs"
+   },
+   {
+    "name": "addIp",
+    "http": "POST",
+    "path": "/service/{id}/ips",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Add IP"
+   },
+   {
+    "name": "listVlans",
+    "http": "GET",
+    "path": "/service/{id}/vlans",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List VLANs"
+   },
+   {
+    "name": "getIp",
+    "http": "GET",
+    "path": "/service/{id}/ips/{ip}",
+    "placeholders": [
+     "id",
+     "ip"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "ip"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get IP details"
+   },
+   {
+    "name": "updateIp",
+    "http": "PUT",
+    "path": "/service/{id}/ips/{ip}",
+    "placeholders": [
+     "id",
+     "ip"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "ip"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Update IP"
+   },
+   {
+    "name": "getReinstall",
+    "http": "GET",
+    "path": "/service/{id}/reinstall",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get reinstall info"
+   },
+   {
+    "name": "reinstall",
+    "http": "POST",
+    "path": "/service/{id}/reinstall",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Reinstall"
+   },
+   {
+    "name": "getStatus",
+    "http": "GET",
+    "path": "/service/{id}/status",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get status"
+   },
+   {
+    "name": "powerAction",
+    "http": "POST",
+    "path": "/service/{id}/power/{action}",
+    "placeholders": [
+     "id",
+     "action"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "action"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Power action"
+   },
+   {
+    "name": "getServerStock",
+    "http": "GET",
+    "path": "/serverstock",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": true,
+    "summary": "Get server stock"
+   }
+  ]
+ },
+ {
+  "file": "billing",
+  "cls": "BillingResource",
+  "methods": [
+   {
+    "name": "getBalance",
+    "http": "GET",
+    "path": "/balance",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get balance"
+   },
+   {
+    "name": "listInvoices",
+    "http": "GET",
+    "path": "/invoice",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": true,
+    "summary": "List invoices"
+   },
+   {
+    "name": "getInvoice",
+    "http": "GET",
+    "path": "/invoice/{id}",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "invoiceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get invoice"
+   },
+   {
+    "name": "applyCredit",
+    "http": "POST",
+    "path": "/invoice/{id}/credit",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "invoiceId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Apply credit"
+   },
+   {
+    "name": "listPayments",
+    "http": "GET",
+    "path": "/payment",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": true,
+    "summary": "List payments"
+   },
+   {
+    "name": "getPaymentFees",
+    "http": "GET",
+    "path": "/payment/fees",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get payment fees"
+   }
+  ]
+ },
+ {
+  "file": "cart",
+  "cls": "CartResource",
+  "methods": [
+   {
+    "name": "listCategories",
+    "http": "GET",
+    "path": "/category",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List categories"
+   },
+   {
+    "name": "listProducts",
+    "http": "GET",
+    "path": "/category/{category_id}/product",
+    "placeholders": [
+     "category_id"
+    ],
+    "pathArgs": [
+     "categoryId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List products"
+   },
+   {
+    "name": "getProduct",
+    "http": "GET",
+    "path": "/order/{product_id}",
+    "placeholders": [
+     "product_id"
+    ],
+    "pathArgs": [
+     "productId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get product"
+   },
+   {
+    "name": "configureProduct",
+    "http": "POST",
+    "path": "/order/{product_id}",
+    "placeholders": [
+     "product_id"
+    ],
+    "pathArgs": [
+     "productId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Configure product"
+   },
+   {
+    "name": "checkout",
+    "http": "POST",
+    "path": "/order",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Checkout"
+   },
+   {
+    "name": "getQuote",
+    "http": "POST",
+    "path": "/quote",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Get quote"
+   }
+  ]
+ },
+ {
+  "file": "ceph_s3",
+  "cls": "CephS3Resource",
+  "methods": [
+   {
+    "name": "getConnectionInfo",
+    "http": "GET",
+    "path": "/service/{id}/s3",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get connection info"
+   },
+   {
+    "name": "getCredentials",
+    "http": "GET",
+    "path": "/service/{id}/s3/credentials",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get credentials"
+   },
+   {
+    "name": "getUsage",
+    "http": "GET",
+    "path": "/service/{id}/s3/usage",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get usage"
+   },
+   {
+    "name": "getMetrics",
+    "http": "GET",
+    "path": "/service/{id}/s3/metrics",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get metrics"
+   },
+   {
+    "name": "listBuckets",
+    "http": "GET",
+    "path": "/service/{id}/s3/buckets",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List buckets"
+   },
+   {
+    "name": "createBucket",
+    "http": "POST",
+    "path": "/service/{id}/s3/buckets",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Create bucket"
+   },
+   {
+    "name": "deleteBucket",
+    "http": "DELETE",
+    "path": "/service/{id}/s3/buckets/{bucket}",
+    "placeholders": [
+     "id",
+     "bucket"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "bucket"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Delete bucket"
+   },
+   {
+    "name": "listSubusers",
+    "http": "GET",
+    "path": "/service/{id}/s3/subusers",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List sub-users"
+   },
+   {
+    "name": "createSubuser",
+    "http": "POST",
+    "path": "/service/{id}/s3/subusers",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Create sub-user"
+   },
+   {
+    "name": "deleteSubuser",
+    "http": "DELETE",
+    "path": "/service/{id}/s3/subusers/{subuser}",
+    "placeholders": [
+     "id",
+     "subuser"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "subuser"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Delete sub-user"
+   },
+   {
+    "name": "rotateSecretKey",
+    "http": "POST",
+    "path": "/service/{id}/s3/key",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Rotate secret key"
+   }
+  ]
+ },
+ {
+  "file": "cloud_gpu",
+  "cls": "CloudGpuResource",
+  "methods": [
+   {
+    "name": "reboot",
+    "http": "PUT",
+    "path": "/service/{id}/vms/reboot",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Reboot VM"
+   },
+   {
+    "name": "stop",
+    "http": "PUT",
+    "path": "/service/{id}/vms/stop",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Stop VM"
+   },
+   {
+    "name": "start",
+    "http": "PUT",
+    "path": "/service/{id}/vms/start",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Start VM"
+   },
+   {
+    "name": "getFirewall",
+    "http": "GET",
+    "path": "/service/{id}/vms/firewall",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get firewall rules"
+   },
+   {
+    "name": "createFirewallRule",
+    "http": "POST",
+    "path": "/service/{id}/vms/firewall",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Create firewall rule"
+   },
+   {
+    "name": "deleteFirewallRule",
+    "http": "DELETE",
+    "path": "/service/{id}/vms/firewall/{position}",
+    "placeholders": [
+     "id",
+     "position"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "position"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Delete firewall rule"
+   }
+  ]
+ },
+ {
+  "file": "cloud_instance",
+  "cls": "CloudInstanceResource",
+  "methods": [
+   {
+    "name": "list",
+    "http": "GET",
+    "path": "/service/{id}/vms",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List VMs"
+   },
+   {
+    "name": "create",
+    "http": "POST",
+    "path": "/service/{id}/vms",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Create VM"
+   },
+   {
+    "name": "get",
+    "http": "GET",
+    "path": "/service/{id}/vms/{vmid}",
+    "placeholders": [
+     "id",
+     "vmid"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "vmId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get VM"
+   },
+   {
+    "name": "delete",
+    "http": "DELETE",
+    "path": "/service/{id}/vms/{vmid}",
+    "placeholders": [
+     "id",
+     "vmid"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "vmId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Delete VM"
+   },
+   {
+    "name": "update",
+    "http": "PUT",
+    "path": "/service/{id}/vms/{vmid}",
+    "placeholders": [
+     "id",
+     "vmid"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "vmId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Update VM"
+   },
+   {
+    "name": "stop",
+    "http": "POST",
+    "path": "/service/{id}/vms/{vmid}/stop",
+    "placeholders": [
+     "id",
+     "vmid"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "vmId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Stop VM"
+   },
+   {
+    "name": "start",
+    "http": "POST",
+    "path": "/service/{id}/vms/{vmid}/start",
+    "placeholders": [
+     "id",
+     "vmid"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "vmId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Start VM"
+   },
+   {
+    "name": "reboot",
+    "http": "POST",
+    "path": "/service/{id}/vms/{vmid}/reboot",
+    "placeholders": [
+     "id",
+     "vmid"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "vmId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Reboot VM"
+   },
+   {
+    "name": "resetPassword",
+    "http": "POST",
+    "path": "/service/{id}/vms/{vmid}/resetpwd",
+    "placeholders": [
+     "id",
+     "vmid"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "vmId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Reset password"
+   },
+   {
+    "name": "rebuild",
+    "http": "POST",
+    "path": "/service/{id}/vms/{vmid}/rebuild",
+    "placeholders": [
+     "id",
+     "vmid"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "vmId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Rebuild VM"
+   },
+   {
+    "name": "listIps",
+    "http": "GET",
+    "path": "/service/{id}/vms/{vmid}/ips",
+    "placeholders": [
+     "id",
+     "vmid"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "vmId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List VM IPs"
+   },
+   {
+    "name": "addIp",
+    "http": "POST",
+    "path": "/service/{id}/vms/{vmid}/ips",
+    "placeholders": [
+     "id",
+     "vmid"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "vmId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Add IP"
+   },
+   {
+    "name": "listInterfaces",
+    "http": "GET",
+    "path": "/service/{id}/vms/{vmid}/interfaces",
+    "placeholders": [
+     "id",
+     "vmid"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "vmId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List interfaces"
+   },
+   {
+    "name": "getCpuUsage",
+    "http": "GET",
+    "path": "/service/{id}/vms/{vmid}/usage/cpu",
+    "placeholders": [
+     "id",
+     "vmid"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "vmId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get CPU usage"
+   },
+   {
+    "name": "getNetUsage",
+    "http": "GET",
+    "path": "/service/{id}/vms/{vmid}/usage/net",
+    "placeholders": [
+     "id",
+     "vmid"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "vmId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get network usage"
+   },
+   {
+    "name": "getDiskUsage",
+    "http": "GET",
+    "path": "/service/{id}/vms/{vmid}/usage/disk",
+    "placeholders": [
+     "id",
+     "vmid"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "vmId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get disk usage"
+   },
+   {
+    "name": "listStorage",
+    "http": "GET",
+    "path": "/service/{id}/vms/{vmid}/storage",
+    "placeholders": [
+     "id",
+     "vmid"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "vmId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List storage"
+   },
+   {
+    "name": "resizeStorage",
+    "http": "PUT",
+    "path": "/service/{id}/vms/{vmid}/storage/{diskid}",
+    "placeholders": [
+     "id",
+     "vmid",
+     "diskid"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "vmId",
+     "diskId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Resize storage"
+   },
+   {
+    "name": "listImages",
+    "http": "GET",
+    "path": "/service/{id}/images",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List images"
+   },
+   {
+    "name": "createImage",
+    "http": "POST",
+    "path": "/service/{id}/images",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Create image"
+   },
+   {
+    "name": "getInterfaceIps",
+    "http": "GET",
+    "path": "/service/{id}/vms/{vmid}/interfaces/{iface}/ips",
+    "placeholders": [
+     "id",
+     "vmid",
+     "iface"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "vmId",
+     "iface"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get interface IPs"
+   },
+   {
+    "name": "deleteIp",
+    "http": "DELETE",
+    "path": "/service/{id}/vms/{vmid}/ips/{ipid}",
+    "placeholders": [
+     "id",
+     "vmid",
+     "ipid"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "vmId",
+     "ipId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Delete IP"
+   },
+   {
+    "name": "getRdns",
+    "http": "GET",
+    "path": "/service/{id}/vms/{vmid}/rdns",
+    "placeholders": [
+     "id",
+     "vmid"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "vmId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get rDNS"
+   },
+   {
+    "name": "setRdns",
+    "http": "POST",
+    "path": "/service/{id}/vms/{vmid}/rdns",
+    "placeholders": [
+     "id",
+     "vmid"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "vmId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Set rDNS"
+   },
+   {
+    "name": "rebuildNetwork",
+    "http": "POST",
+    "path": "/service/{id}/vms/{vmid}/rebuild_network",
+    "placeholders": [
+     "id",
+     "vmid"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "vmId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Rebuild network"
+   }
+  ]
+ },
+ {
+  "file": "cloud_service",
+  "cls": "CloudServiceResource",
+  "methods": [
+   {
+    "name": "shutdown",
+    "http": "POST",
+    "path": "/service/{id}/vms/{vmid}/shutdown",
+    "placeholders": [
+     "id",
+     "vmid"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "vmId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Shutdown VM"
+   },
+   {
+    "name": "reset",
+    "http": "POST",
+    "path": "/service/{id}/vms/{vmid}/reset",
+    "placeholders": [
+     "id",
+     "vmid"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "vmId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Reset VM"
+   },
+   {
+    "name": "setHostname",
+    "http": "POST",
+    "path": "/service/{id}/vms/{vmid}/hostname",
+    "placeholders": [
+     "id",
+     "vmid"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "vmId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Set hostname"
+   },
+   {
+    "name": "getIpPool",
+    "http": "GET",
+    "path": "/service/{id}/vms/{vmid}/ippool",
+    "placeholders": [
+     "id",
+     "vmid"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "vmId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get IP pool"
+   },
+   {
+    "name": "assignIp",
+    "http": "POST",
+    "path": "/service/{id}/vms/{vmid}/ippool/{pool}",
+    "placeholders": [
+     "id",
+     "vmid",
+     "pool"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "vmId",
+     "pool"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Assign IP"
+   },
+   {
+    "name": "listNetworks",
+    "http": "GET",
+    "path": "/service/{id}/networks",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List networks"
+   },
+   {
+    "name": "createInterface",
+    "http": "POST",
+    "path": "/service/{id}/vms/{vmid}/interfaces",
+    "placeholders": [
+     "id",
+     "vmid"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "vmId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Create interface"
+   },
+   {
+    "name": "getInterface",
+    "http": "GET",
+    "path": "/service/{id}/vms/{vmid}/interfaces/{iface}",
+    "placeholders": [
+     "id",
+     "vmid",
+     "iface"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "vmId",
+     "iface"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get interface"
+   },
+   {
+    "name": "updateInterface",
+    "http": "PUT",
+    "path": "/service/{id}/vms/{vmid}/interfaces/{iface}",
+    "placeholders": [
+     "id",
+     "vmid",
+     "iface"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "vmId",
+     "iface"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Update interface"
+   },
+   {
+    "name": "deleteInterface",
+    "http": "DELETE",
+    "path": "/service/{id}/vms/{vmid}/interfaces/{iface}",
+    "placeholders": [
+     "id",
+     "vmid",
+     "iface"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "vmId",
+     "iface"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Delete interface"
+   }
+  ]
+ },
+ {
+  "file": "cloud_vm",
+  "cls": "CloudVmResource",
+  "methods": [
+   {
+    "name": "getUpgrade",
+    "http": "GET",
+    "path": "/service/{id}/upgrade",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get upgrade options"
+   },
+   {
+    "name": "upgrade",
+    "http": "POST",
+    "path": "/service/{id}/upgrade",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Upgrade VM"
+   },
+   {
+    "name": "getResources",
+    "http": "GET",
+    "path": "/service/{id}/resources",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get resources"
+   },
+   {
+    "name": "getTemplates",
+    "http": "GET",
+    "path": "/service/{id}/templates/{vmid}",
+    "placeholders": [
+     "id",
+     "vmid"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "vmId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get VM templates"
+   },
+   {
+    "name": "getMemoryUsage",
+    "http": "GET",
+    "path": "/service/{id}/vms/{vmid}/usage/memory",
+    "placeholders": [
+     "id",
+     "vmid"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "vmId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get memory usage"
+   },
+   {
+    "name": "listVmImages",
+    "http": "GET",
+    "path": "/service/{id}/vms/{vmid}/images",
+    "placeholders": [
+     "id",
+     "vmid"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "vmId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List VM images"
+   },
+   {
+    "name": "createVmImage",
+    "http": "POST",
+    "path": "/service/{id}/vms/{vmid}/images",
+    "placeholders": [
+     "id",
+     "vmid"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "vmId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Create VM image"
+   },
+   {
+    "name": "setBootOrder",
+    "http": "POST",
+    "path": "/service/{id}/vms/{vmid}/boot",
+    "placeholders": [
+     "id",
+     "vmid"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "vmId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Set boot order"
+   },
+   {
+    "name": "toggleTunTap",
+    "http": "POST",
+    "path": "/service/{id}/vms/{vmid}/tuntap",
+    "placeholders": [
+     "id",
+     "vmid"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "vmId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Toggle TUN/TAP"
+   }
+  ]
+ },
+ {
+  "file": "collocation",
+  "cls": "CollocationResource",
+  "methods": [
+   {
+    "name": "listPdu",
+    "http": "GET",
+    "path": "/service/{id}/pdu",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List PDU ports"
+   },
+   {
+    "name": "getPduPort",
+    "http": "GET",
+    "path": "/service/{id}/pdu/{port}",
+    "placeholders": [
+     "id",
+     "port"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "port"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get PDU port"
+   },
+   {
+    "name": "setPduPort",
+    "http": "POST",
+    "path": "/service/{id}/pdu/{port}",
+    "placeholders": [
+     "id",
+     "port"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "port"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Set PDU port state"
+   }
+  ]
+ },
+ {
+  "file": "contacts",
+  "cls": "ContactsResource",
+  "methods": [
+   {
+    "name": "list",
+    "http": "GET",
+    "path": "/contact",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": true,
+    "summary": "List contacts"
+   },
+   {
+    "name": "create",
+    "http": "POST",
+    "path": "/contact",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Create contact"
+   },
+   {
+    "name": "getPrivileges",
+    "http": "GET",
+    "path": "/contact/privileges",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get contact privileges"
+   },
+   {
+    "name": "get",
+    "http": "GET",
+    "path": "/contact/{id}",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "contactId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get contact"
+   },
+   {
+    "name": "update",
+    "http": "PUT",
+    "path": "/contact/{id}",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "contactId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Update contact"
+   }
+  ]
+ },
+ {
+  "file": "dns",
+  "cls": "DnsResource",
+  "methods": [
+   {
+    "name": "listZones",
+    "http": "GET",
+    "path": "/dns",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": true,
+    "summary": "List DNS zones"
+   },
+   {
+    "name": "createZone",
+    "http": "POST",
+    "path": "/service/{service_id}/dns",
+    "placeholders": [
+     "service_id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Create DNS zone"
+   },
+   {
+    "name": "getZones",
+    "http": "GET",
+    "path": "/service/{service_id}/dns",
+    "placeholders": [
+     "service_id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get service DNS zones"
+   },
+   {
+    "name": "getZone",
+    "http": "GET",
+    "path": "/service/{service_id}/dns/{zone_id}",
+    "placeholders": [
+     "service_id",
+     "zone_id"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "zoneId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get DNS zone"
+   },
+   {
+    "name": "deleteZone",
+    "http": "DELETE",
+    "path": "/service/{service_id}/dns/{zone_id}",
+    "placeholders": [
+     "service_id",
+     "zone_id"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "zoneId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Delete DNS zone"
+   },
+   {
+    "name": "createRecord",
+    "http": "POST",
+    "path": "/service/{service_id}/dns/{zone_id}/records",
+    "placeholders": [
+     "service_id",
+     "zone_id"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "zoneId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Create record"
+   },
+   {
+    "name": "updateRecord",
+    "http": "PUT",
+    "path": "/service/{service_id}/dns/{zone_id}/records/{record_id}",
+    "placeholders": [
+     "service_id",
+     "zone_id",
+     "record_id"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "zoneId",
+     "recordId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Update record"
+   },
+   {
+    "name": "deleteRecord",
+    "http": "DELETE",
+    "path": "/service/{service_id}/dns/{zone_id}/records/{record_id}",
+    "placeholders": [
+     "service_id",
+     "zone_id",
+     "record_id"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "zoneId",
+     "recordId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Delete record"
+   }
+  ]
+ },
+ {
+  "file": "dns_manage",
+  "cls": "DnsManageResource",
+  "methods": [
+   {
+    "name": "registerNameservers",
+    "http": "POST",
+    "path": "/domain/{id}/reg",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "domainId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Register nameservers"
+   },
+   {
+    "name": "getRecords",
+    "http": "GET",
+    "path": "/domain/{id}/dns",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "domainId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get DNS records"
+   },
+   {
+    "name": "createRecord",
+    "http": "POST",
+    "path": "/domain/{id}/dns",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "domainId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Create DNS record"
+   },
+   {
+    "name": "updateRecord",
+    "http": "PUT",
+    "path": "/domain/{id}/dns/{index}",
+    "placeholders": [
+     "id",
+     "index"
+    ],
+    "pathArgs": [
+     "domainId",
+     "index"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Update DNS record"
+   },
+   {
+    "name": "deleteRecord",
+    "http": "DELETE",
+    "path": "/domain/{id}/dns/{index}",
+    "placeholders": [
+     "id",
+     "index"
+    ],
+    "pathArgs": [
+     "domainId",
+     "index"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Delete DNS record"
+   },
+   {
+    "name": "getRecordTypes",
+    "http": "GET",
+    "path": "/domain/{id}/dns/types",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "domainId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get record types"
+   },
+   {
+    "name": "getDnssecFlags",
+    "http": "GET",
+    "path": "/domain/{id}/dnssec/flags",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "domainId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get DNSSEC flags"
+   },
+   {
+    "name": "getDnssec",
+    "http": "GET",
+    "path": "/domain/{id}/dnssec",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "domainId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get DNSSEC records"
+   },
+   {
+    "name": "createDnssec",
+    "http": "POST",
+    "path": "/domain/{id}/dnssec",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "domainId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Create DNSSEC record"
+   },
+   {
+    "name": "deleteDnssec",
+    "http": "DELETE",
+    "path": "/domain/{id}/dnssec",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "domainId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Delete DNSSEC record"
+   }
+  ]
+ },
+ {
+  "file": "domains",
+  "cls": "DomainsResource",
+  "methods": [
+   {
+    "name": "whois",
+    "http": "GET",
+    "path": "/whois/{domain}",
+    "placeholders": [
+     "domain"
+    ],
+    "pathArgs": [
+     "domain"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "WHOIS lookup"
+   },
+   {
+    "name": "list",
+    "http": "GET",
+    "path": "/domain",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": true,
+    "summary": "List domains"
+   },
+   {
+    "name": "get",
+    "http": "GET",
+    "path": "/domain/{id}",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "domainId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get domain"
+   },
+   {
+    "name": "getByName",
+    "http": "GET",
+    "path": "/domain/name/{name}",
+    "placeholders": [
+     "name"
+    ],
+    "pathArgs": [
+     "name"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get domain by name"
+   },
+   {
+    "name": "getNameservers",
+    "http": "GET",
+    "path": "/domain/{id}/ns",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "domainId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get nameservers"
+   },
+   {
+    "name": "setNameservers",
+    "http": "PUT",
+    "path": "/domain/{id}/ns",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "domainId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Set nameservers"
+   },
+   {
+    "name": "getEppCode",
+    "http": "GET",
+    "path": "/domain/{id}/epp",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "domainId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get EPP code"
+   },
+   {
+    "name": "sync",
+    "http": "GET",
+    "path": "/domain/{id}/sync",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "domainId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Sync domain"
+   },
+   {
+    "name": "getRegLock",
+    "http": "GET",
+    "path": "/domain/{id}/reglock",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "domainId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get registrar lock"
+   },
+   {
+    "name": "setRegLock",
+    "http": "PUT",
+    "path": "/domain/{id}/reglock",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "domainId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Set registrar lock"
+   },
+   {
+    "name": "toggleIdProtection",
+    "http": "PUT",
+    "path": "/domain/{id}/idprotection",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "domainId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Toggle ID protection"
+   },
+   {
+    "name": "getContacts",
+    "http": "GET",
+    "path": "/domain/{id}/contact",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "domainId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get domain contacts"
+   },
+   {
+    "name": "setContacts",
+    "http": "PUT",
+    "path": "/domain/{id}/contact",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "domainId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Set domain contacts"
+   },
+   {
+    "name": "getEmailForwarding",
+    "http": "GET",
+    "path": "/domain/{id}/email/forwarding",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "domainId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get email forwarding"
+   },
+   {
+    "name": "setEmailForwarding",
+    "http": "PUT",
+    "path": "/domain/{id}/email/forwarding",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "domainId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Set email forwarding"
+   },
+   {
+    "name": "checkAvailability",
+    "http": "GET",
+    "path": "/domain/availability/{domain}",
+    "placeholders": [
+     "domain"
+    ],
+    "pathArgs": [
+     "domain"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Check availability"
+   },
+   {
+    "name": "listOrders",
+    "http": "GET",
+    "path": "/domain/order",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": true,
+    "summary": "List domain orders"
+   },
+   {
+    "name": "createOrder",
+    "http": "POST",
+    "path": "/domain/order",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Create domain order"
+   },
+   {
+    "name": "getOrderForm",
+    "http": "GET",
+    "path": "/domain/order/{id}/form",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "orderId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get order form"
+   },
+   {
+    "name": "renew",
+    "http": "POST",
+    "path": "/domain/{id}/renew",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "domainId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Renew domain"
+   },
+   {
+    "name": "whoisLookup",
+    "http": "GET",
+    "path": "/whoislookup/{domain}",
+    "placeholders": [
+     "domain"
+    ],
+    "pathArgs": [
+     "domain"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "WHOIS lookup v2"
+   },
+   {
+    "name": "getDocuments",
+    "http": "GET",
+    "path": "/domain/{id}/documents",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "domainId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get domain documents"
+   }
+  ]
+ },
+ {
+  "file": "email_mfa_v2",
+  "cls": "EmailMfaV2Resource",
+  "methods": [
+   {
+    "name": "getMfaStatus",
+    "http": "GET",
+    "path": "/email_mfa_v2/status/{user_type}/{user_id}",
+    "placeholders": [
+     "user_type",
+     "user_id"
+    ],
+    "pathArgs": [
+     "userType",
+     "userId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get MFA status"
+   },
+   {
+    "name": "sendCode",
+    "http": "POST",
+    "path": "/email_mfa_v2/send",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Send code"
+   },
+   {
+    "name": "verifyCode",
+    "http": "POST",
+    "path": "/email_mfa_v2/verify",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Verify code"
+   },
+   {
+    "name": "listActiveCodes",
+    "http": "GET",
+    "path": "/email_mfa_v2/list/{user_type}/{user_id}",
+    "placeholders": [
+     "user_type",
+     "user_id"
+    ],
+    "pathArgs": [
+     "userType",
+     "userId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List active codes"
+   },
+   {
+    "name": "revokeAllCodes",
+    "http": "POST",
+    "path": "/email_mfa_v2/revokeall",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Revoke all codes"
+   },
+   {
+    "name": "disableMfa",
+    "http": "POST",
+    "path": "/email_mfa_v2/disable",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Disable MFA"
+   }
+  ]
+ },
+ {
+  "file": "hosting",
+  "cls": "HostingResource",
+  "methods": [
+   {
+    "name": "getReinstall",
+    "http": "GET",
+    "path": "/service/{id}/reinstall",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get reinstall info"
+   },
+   {
+    "name": "reinstall",
+    "http": "POST",
+    "path": "/service/{id}/reinstall",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Reinstall"
+   },
+   {
+    "name": "getStatus",
+    "http": "GET",
+    "path": "/service/{id}/status",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get status"
+   },
+   {
+    "name": "getBandwidthGraphs",
+    "http": "GET",
+    "path": "/service/{id}/bandwidth-graphs",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get bandwidth graphs"
+   },
+   {
+    "name": "getBandwidth",
+    "http": "GET",
+    "path": "/service/{id}/bandwidth",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get bandwidth"
+   },
+   {
+    "name": "resetPassword",
+    "http": "POST",
+    "path": "/service/{id}/reset",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Reset password"
+   }
+  ]
+ },
+ {
+  "file": "ipam",
+  "cls": "IpamResource",
+  "methods": [
+   {
+    "name": "listIps",
+    "http": "GET",
+    "path": "/service/{id}/htcipam/ips",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List IPs"
+   },
+   {
+    "name": "listSubnets",
+    "http": "GET",
+    "path": "/service/{id}/htcipam/subnets",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List subnets"
+   },
+   {
+    "name": "listRdns",
+    "http": "GET",
+    "path": "/service/{id}/htcipam/rdns",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List rDNS"
+   },
+   {
+    "name": "setRdns",
+    "http": "POST",
+    "path": "/service/{id}/htcipam/rdns",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Set rDNS"
+   }
+  ]
+ },
+ {
+  "file": "location_v2",
+  "cls": "LocationV2Resource",
+  "methods": [
+   {
+    "name": "listCountries",
+    "http": "GET",
+    "path": "/location_v2/countries",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List countries"
+   },
+   {
+    "name": "listStates",
+    "http": "GET",
+    "path": "/location_v2/{code}/state",
+    "placeholders": [
+     "code"
+    ],
+    "pathArgs": [
+     "code"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List states"
+   },
+   {
+    "name": "listCities",
+    "http": "GET",
+    "path": "/location_v2/state/{id}/city",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "stateId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List cities"
+   },
+   {
+    "name": "getCity",
+    "http": "GET",
+    "path": "/location_v2/state/city/{name}",
+    "placeholders": [
+     "name"
+    ],
+    "pathArgs": [
+     "name"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get city"
+   }
+  ]
+ },
+ {
+  "file": "network_services",
+  "cls": "NetworkServicesResource",
+  "methods": [
+   {
+    "name": "getIps",
+    "http": "GET",
+    "path": "/service/{id}/ip",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get IPs"
+   },
+   {
+    "name": "getRdns",
+    "http": "GET",
+    "path": "/service/{id}/rdns",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get rDNS"
+   },
+   {
+    "name": "setRdns",
+    "http": "POST",
+    "path": "/service/{id}/rdns",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Set rDNS"
+   }
+  ]
+ },
+ {
+  "file": "notifications",
+  "cls": "NotificationsResource",
+  "methods": [
+   {
+    "name": "list",
+    "http": "GET",
+    "path": "/notifications",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": true,
+    "summary": "List notifications"
+   },
+   {
+    "name": "getNew",
+    "http": "GET",
+    "path": "/notifications/new",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get new notifications"
+   },
+   {
+    "name": "acknowledge",
+    "http": "PUT",
+    "path": "/notifications/{id}/ack",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "notificationId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Acknowledge notification"
+   }
+  ]
+ },
+ {
+  "file": "partner",
+  "cls": "PartnerResource",
+  "methods": [
+   {
+    "name": "getPartnerInfo",
+    "http": "GET",
+    "path": "/partner",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get partner info"
+   },
+   {
+    "name": "apply",
+    "http": "POST",
+    "path": "/partner/apply",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Apply"
+   },
+   {
+    "name": "listTiers",
+    "http": "GET",
+    "path": "/partner/tiers",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List tiers"
+   },
+   {
+    "name": "getPricing",
+    "http": "GET",
+    "path": "/partner/pricing",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get pricing"
+   },
+   {
+    "name": "listCustomers",
+    "http": "GET",
+    "path": "/partner/customers",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List customers"
+   },
+   {
+    "name": "getEarnings",
+    "http": "GET",
+    "path": "/partner/earnings",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get earnings"
+   },
+   {
+    "name": "getWallet",
+    "http": "GET",
+    "path": "/partner/wallet",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get wallet"
+   },
+   {
+    "name": "listPayouts",
+    "http": "GET",
+    "path": "/partner/payouts",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List payouts"
+   },
+   {
+    "name": "requestPayout",
+    "http": "POST",
+    "path": "/partner/payouts",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Request payout"
+   },
+   {
+    "name": "listLeads",
+    "http": "GET",
+    "path": "/partner/leads",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List leads"
+   },
+   {
+    "name": "createLead",
+    "http": "POST",
+    "path": "/partner/leads",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Create lead"
+   },
+   {
+    "name": "getReferral",
+    "http": "GET",
+    "path": "/partner/referral",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get referral"
+   },
+   {
+    "name": "getRates",
+    "http": "GET",
+    "path": "/partner/rates",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get rates"
+   }
+  ]
+ },
+ {
+  "file": "passkey_v2",
+  "cls": "PasskeyV2Resource",
+  "methods": [
+   {
+    "name": "getMfaStatus",
+    "http": "GET",
+    "path": "/passkeyv2/status/{user_type}/{user_id}",
+    "placeholders": [
+     "user_type",
+     "user_id"
+    ],
+    "pathArgs": [
+     "userType",
+     "userId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get MFA status"
+   },
+   {
+    "name": "listCredentials",
+    "http": "GET",
+    "path": "/passkeyv2/credentials/{user_type}/{user_id}",
+    "placeholders": [
+     "user_type",
+     "user_id"
+    ],
+    "pathArgs": [
+     "userType",
+     "userId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List credentials"
+   },
+   {
+    "name": "deleteCredential",
+    "http": "POST",
+    "path": "/passkeyv2/credentials/{user_type}/{user_id}/delete",
+    "placeholders": [
+     "user_type",
+     "user_id"
+    ],
+    "pathArgs": [
+     "userType",
+     "userId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Delete credential"
+   },
+   {
+    "name": "sendEmailOtp",
+    "http": "POST",
+    "path": "/passkeyv2/email_otp/send",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Send email OTP"
+   },
+   {
+    "name": "verifyEmailOtp",
+    "http": "POST",
+    "path": "/passkeyv2/email_otp/verify",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Verify email OTP"
+   },
+   {
+    "name": "disableMfa",
+    "http": "POST",
+    "path": "/passkeyv2/disable/{user_type}/{user_id}",
+    "placeholders": [
+     "user_type",
+     "user_id"
+    ],
+    "pathArgs": [
+     "userType",
+     "userId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Disable MFA"
+   }
+  ]
+ },
+ {
+  "file": "pmg",
+  "cls": "PmgResource",
+  "methods": [
+   {
+    "name": "getConfig",
+    "http": "GET",
+    "path": "/service/{id}/htcpmg/config",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get config"
+   },
+   {
+    "name": "addDomain",
+    "http": "POST",
+    "path": "/service/{id}/htcpmg/domains",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Add domain"
+   },
+   {
+    "name": "setTransport",
+    "http": "POST",
+    "path": "/service/{id}/htcpmg/transport",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Set transport"
+   },
+   {
+    "name": "getStats",
+    "http": "GET",
+    "path": "/service/{id}/htcpmg/stats",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get stats"
+   }
+  ]
+ },
+ {
+  "file": "proxmox",
+  "cls": "ProxmoxResource",
+  "methods": [
+   {
+    "name": "getStatus",
+    "http": "GET",
+    "path": "/service/{id}/htcpve/status",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get status"
+   },
+   {
+    "name": "powerAction",
+    "http": "POST",
+    "path": "/service/{id}/htcpve/power",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Power action"
+   },
+   {
+    "name": "listVms",
+    "http": "GET",
+    "path": "/service/{id}/htcpve/vms",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List VMs"
+   },
+   {
+    "name": "listIps",
+    "http": "GET",
+    "path": "/service/{id}/htcpve/ips",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List IPs"
+   },
+   {
+    "name": "setRdns",
+    "http": "POST",
+    "path": "/service/{id}/htcpve/rdns",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Set rDNS"
+   },
+   {
+    "name": "listBackups",
+    "http": "GET",
+    "path": "/service/{id}/htcpve/backups",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List backups"
+   },
+   {
+    "name": "createBackup",
+    "http": "POST",
+    "path": "/service/{id}/htcpve/backups",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Create backup"
+   },
+   {
+    "name": "listSnapshots",
+    "http": "GET",
+    "path": "/service/{id}/htcpve/snapshots",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List snapshots"
+   },
+   {
+    "name": "createSnapshot",
+    "http": "POST",
+    "path": "/service/{id}/htcpve/snapshots",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Create snapshot"
+   },
+   {
+    "name": "getBandwidthUsage",
+    "http": "GET",
+    "path": "/service/{id}/htcpve/usage",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get bandwidth usage"
+   }
+  ]
+ },
+ {
+  "file": "proxmox_backup",
+  "cls": "ProxmoxBackupResource",
+  "methods": [
+   {
+    "name": "getConnectionInfo",
+    "http": "GET",
+    "path": "/service/{id}/pbs",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get connection info"
+   },
+   {
+    "name": "getCredentials",
+    "http": "GET",
+    "path": "/service/{id}/pbs/credentials",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get credentials"
+   },
+   {
+    "name": "getUsage",
+    "http": "GET",
+    "path": "/service/{id}/pbs/usage",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get usage"
+   },
+   {
+    "name": "getMetrics",
+    "http": "GET",
+    "path": "/service/{id}/pbs/metrics",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get metrics"
+   },
+   {
+    "name": "listSnapshots",
+    "http": "GET",
+    "path": "/service/{id}/pbs/snapshots",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List snapshots"
+   },
+   {
+    "name": "listGroups",
+    "http": "GET",
+    "path": "/service/{id}/pbs/groups",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List groups"
+   },
+   {
+    "name": "changePassword",
+    "http": "POST",
+    "path": "/service/{id}/pbs/password",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Change password"
+   },
+   {
+    "name": "rotateToken",
+    "http": "POST",
+    "path": "/service/{id}/pbs/token",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Rotate token"
+   },
+   {
+    "name": "revokeToken",
+    "http": "DELETE",
+    "path": "/service/{id}/pbs/token",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Revoke token"
+   }
+  ]
+ },
+ {
+  "file": "service_status",
+  "cls": "ServiceStatusResource",
+  "methods": [
+   {
+    "name": "list",
+    "http": "GET",
+    "path": "/statuses",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": true,
+    "summary": "List statuses"
+   },
+   {
+    "name": "update",
+    "http": "PUT",
+    "path": "/statuses/{id}",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "statusId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Update status"
+   }
+  ]
+ },
+ {
+  "file": "services",
+  "cls": "ServicesResource",
+  "methods": [
+   {
+    "name": "list",
+    "http": "GET",
+    "path": "/service",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": true,
+    "summary": "List services"
+   },
+   {
+    "name": "get",
+    "http": "GET",
+    "path": "/service/{id}",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get service"
+   },
+   {
+    "name": "getMethods",
+    "http": "GET",
+    "path": "/service/{id}/methods",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get service methods"
+   },
+   {
+    "name": "cancel",
+    "http": "POST",
+    "path": "/service/{id}/cancel",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Cancel service"
+   },
+   {
+    "name": "getLabel",
+    "http": "GET",
+    "path": "/service/{id}/label",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get service label"
+   },
+   {
+    "name": "setLabel",
+    "http": "POST",
+    "path": "/service/{id}/label",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Set service label"
+   },
+   {
+    "name": "renew",
+    "http": "POST",
+    "path": "/service/{id}/renew",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Renew service"
+   },
+   {
+    "name": "getCycle",
+    "http": "GET",
+    "path": "/service/{id}/cycle",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get service cycle"
+   },
+   {
+    "name": "setCycle",
+    "http": "POST",
+    "path": "/service/{id}/cycle",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "serviceId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Set service cycle"
+   }
+  ]
+ },
+ {
+  "file": "ssl",
+  "cls": "SSLResource",
+  "methods": [
+   {
+    "name": "list",
+    "http": "GET",
+    "path": "/certificate",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": true,
+    "summary": "List certificates"
+   },
+   {
+    "name": "get",
+    "http": "GET",
+    "path": "/certificate/{id}",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "certId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get certificate"
+   },
+   {
+    "name": "getCrt",
+    "http": "GET",
+    "path": "/certificate/{id}/crt",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "certId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get certificate CRT"
+   },
+   {
+    "name": "listOrders",
+    "http": "GET",
+    "path": "/certificate/order",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": true,
+    "summary": "List SSL orders"
+   },
+   {
+    "name": "createOrder",
+    "http": "POST",
+    "path": "/certificate/order",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Create SSL order"
+   },
+   {
+    "name": "getOrderSoftware",
+    "http": "GET",
+    "path": "/certificate/order/{product_id}/software",
+    "placeholders": [
+     "product_id"
+    ],
+    "pathArgs": [
+     "productId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get order software"
+   }
+  ]
+ },
+ {
+  "file": "support",
+  "cls": "SupportResource",
+  "methods": [
+   {
+    "name": "listTickets",
+    "http": "GET",
+    "path": "/tickets",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": true,
+    "summary": "List tickets"
+   },
+   {
+    "name": "createTicket",
+    "http": "POST",
+    "path": "/tickets",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Create ticket"
+   },
+   {
+    "name": "getTicket",
+    "http": "GET",
+    "path": "/tickets/{number}",
+    "placeholders": [
+     "number"
+    ],
+    "pathArgs": [
+     "ticketNumber"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get ticket"
+   },
+   {
+    "name": "replyTicket",
+    "http": "POST",
+    "path": "/tickets/{number}",
+    "placeholders": [
+     "number"
+    ],
+    "pathArgs": [
+     "ticketNumber"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Reply to ticket"
+   },
+   {
+    "name": "getAttachment",
+    "http": "GET",
+    "path": "/ticket/attachment/{file}",
+    "placeholders": [
+     "file"
+    ],
+    "pathArgs": [
+     "file"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get attachment"
+   },
+   {
+    "name": "openTicket",
+    "http": "PUT",
+    "path": "/tickets/{number}/open",
+    "placeholders": [
+     "number"
+    ],
+    "pathArgs": [
+     "ticketNumber"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Open ticket"
+   },
+   {
+    "name": "closeTicket",
+    "http": "PUT",
+    "path": "/tickets/{number}/close",
+    "placeholders": [
+     "number"
+    ],
+    "pathArgs": [
+     "ticketNumber"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Close ticket"
+   },
+   {
+    "name": "getDepartments",
+    "http": "GET",
+    "path": "/ticket/departments",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get departments"
+   },
+   {
+    "name": "listNews",
+    "http": "GET",
+    "path": "/news",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": true,
+    "summary": "List news"
+   },
+   {
+    "name": "getNews",
+    "http": "GET",
+    "path": "/news/{news_id}",
+    "placeholders": [
+     "news_id"
+    ],
+    "pathArgs": [
+     "newsId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get news article"
+   },
+   {
+    "name": "listKnowledgebase",
+    "http": "GET",
+    "path": "/knowledgebase",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": true,
+    "summary": "List knowledgebase"
+   },
+   {
+    "name": "getKnowledgebaseCategory",
+    "http": "GET",
+    "path": "/knowledgebase/{category_id}",
+    "placeholders": [
+     "category_id"
+    ],
+    "pathArgs": [
+     "categoryId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get KB category"
+   },
+   {
+    "name": "getKnowledgebaseArticle",
+    "http": "GET",
+    "path": "/knowledgebase/article/{article_id}",
+    "placeholders": [
+     "article_id"
+    ],
+    "pathArgs": [
+     "articleId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get KB article"
+   }
+  ]
+ },
+ {
+  "file": "url_shortener",
+  "cls": "UrlShortenerResource",
+  "methods": [
+   {
+    "name": "shorten",
+    "http": "POST",
+    "path": "/url-shortener/shorten",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Shorten URL"
+   },
+   {
+    "name": "listLinks",
+    "http": "GET",
+    "path": "/url-shortener/links",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List links"
+   },
+   {
+    "name": "getConfig",
+    "http": "GET",
+    "path": "/url-shortener/config",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get config"
+   },
+   {
+    "name": "getStats",
+    "http": "GET",
+    "path": "/url-shortener/stats",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get stats"
+   },
+   {
+    "name": "getLink",
+    "http": "GET",
+    "path": "/url-shortener/links/{id}",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "linkId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get link"
+   },
+   {
+    "name": "deleteLink",
+    "http": "DELETE",
+    "path": "/url-shortener/links/{id}",
+    "placeholders": [
+     "id"
+    ],
+    "pathArgs": [
+     "linkId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Delete link"
+   }
+  ]
+ },
+ {
+  "file": "users",
+  "cls": "UsersResource",
+  "methods": [
+   {
+    "name": "getDetails",
+    "http": "GET",
+    "path": "/details",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get user details"
+   },
+   {
+    "name": "updateDetails",
+    "http": "PUT",
+    "path": "/details",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Update user details"
+   },
+   {
+    "name": "getLogs",
+    "http": "GET",
+    "path": "/logs",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": true,
+    "summary": "Get user logs"
+   }
+  ]
+ },
+ {
+  "file": "vcloudstack",
+  "cls": "VCloudStackResource",
+  "methods": [
+   {
+    "name": "rescue",
+    "http": "POST",
+    "path": "/service/{id}/vms/{vmid}/rescue",
+    "placeholders": [
+     "id",
+     "vmid"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "vmId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Rescue VM"
+   },
+   {
+    "name": "unrescue",
+    "http": "POST",
+    "path": "/service/{id}/vms/{vmid}/unrescue",
+    "placeholders": [
+     "id",
+     "vmid"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "vmId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Unrescue VM"
+   },
+   {
+    "name": "getConsole",
+    "http": "GET",
+    "path": "/service/{id}/vms/{vmid}/console",
+    "placeholders": [
+     "id",
+     "vmid"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "vmId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get console URL"
+   },
+   {
+    "name": "getUsage",
+    "http": "GET",
+    "path": "/service/{id}/vms/{vmid}/usage",
+    "placeholders": [
+     "id",
+     "vmid"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "vmId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get VM usage"
+   }
+  ]
+ },
+ {
+  "file": "virtualizor",
+  "cls": "VirtualizorResource",
+  "methods": [
+   {
+    "name": "suspend",
+    "http": "POST",
+    "path": "/service/{id}/vms/{vmid}/suspend",
+    "placeholders": [
+     "id",
+     "vmid"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "vmId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Suspend VM"
+   },
+   {
+    "name": "unsuspend",
+    "http": "POST",
+    "path": "/service/{id}/vms/{vmid}/unsuspend",
+    "placeholders": [
+     "id",
+     "vmid"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "vmId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Unsuspend VM"
+   },
+   {
+    "name": "getRebuildInfo",
+    "http": "GET",
+    "path": "/service/{id}/vms/{vmid}/rebuild",
+    "placeholders": [
+     "id",
+     "vmid"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "vmId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get rebuild info"
+   },
+   {
+    "name": "addSshKey",
+    "http": "POST",
+    "path": "/service/{id}/vms/{vmid}/addsshkey",
+    "placeholders": [
+     "id",
+     "vmid"
+    ],
+    "pathArgs": [
+     "serviceId",
+     "vmId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Add SSH key"
+   }
+  ]
+ },
+ {
+  "file": "vneidekyc",
+  "cls": "VNeIdeKycResource",
+  "methods": [
+   {
+    "name": "startPersonalEkyc",
+    "http": "GET",
+    "path": "/vneidekyc/ekyc/session",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": true,
+    "summary": "Start personal eKYC"
+   },
+   {
+    "name": "getEkycSession",
+    "http": "GET",
+    "path": "/vneidekyc/ekyc/session/{session_hash}",
+    "placeholders": [
+     "session_hash"
+    ],
+    "pathArgs": [
+     "sessionHash"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get eKYC session"
+   },
+   {
+    "name": "listClientSessions",
+    "http": "GET",
+    "path": "/vneidekyc/ekyc/list/{client_id}",
+    "placeholders": [
+     "client_id"
+    ],
+    "pathArgs": [
+     "clientId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List client sessions"
+   },
+   {
+    "name": "uploadFile",
+    "http": "POST",
+    "path": "/vneidekyc/ekyc/{session_hash}/upload",
+    "placeholders": [
+     "session_hash"
+    ],
+    "pathArgs": [
+     "sessionHash"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Upload file"
+   },
+   {
+    "name": "submitEkyc",
+    "http": "POST",
+    "path": "/vneidekyc/ekyc/{session_hash}/submit",
+    "placeholders": [
+     "session_hash"
+    ],
+    "pathArgs": [
+     "sessionHash"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Submit eKYC"
+   },
+   {
+    "name": "cancelSession",
+    "http": "POST",
+    "path": "/vneidekyc/ekyc/{session_hash}/cancel",
+    "placeholders": [
+     "session_hash"
+    ],
+    "pathArgs": [
+     "sessionHash"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Cancel session"
+   },
+   {
+    "name": "acceptEkyc",
+    "http": "POST",
+    "path": "/vneidekyc/ekyc/{session_hash}/accept",
+    "placeholders": [
+     "session_hash"
+    ],
+    "pathArgs": [
+     "sessionHash"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Accept eKYC"
+   },
+   {
+    "name": "rejectEkyc",
+    "http": "POST",
+    "path": "/vneidekyc/ekyc/{session_hash}/reject",
+    "placeholders": [
+     "session_hash"
+    ],
+    "pathArgs": [
+     "sessionHash"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Reject eKYC"
+   },
+   {
+    "name": "lookupOrganization",
+    "http": "POST",
+    "path": "/vneidekyc/org/lookup",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Lookup organization"
+   },
+   {
+    "name": "startOrgVerification",
+    "http": "POST",
+    "path": "/vneidekyc/org/start",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Start org verification"
+   },
+   {
+    "name": "getOrganization",
+    "http": "GET",
+    "path": "/vneidekyc/org/{org_hash}",
+    "placeholders": [
+     "org_hash"
+    ],
+    "pathArgs": [
+     "orgHash"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get organization"
+   },
+   {
+    "name": "acceptOrganization",
+    "http": "POST",
+    "path": "/vneidekyc/org/{org_hash}/accept",
+    "placeholders": [
+     "org_hash"
+    ],
+    "pathArgs": [
+     "orgHash"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Accept organization"
+   },
+   {
+    "name": "rejectOrganization",
+    "http": "POST",
+    "path": "/vneidekyc/org/{org_hash}/reject",
+    "placeholders": [
+     "org_hash"
+    ],
+    "pathArgs": [
+     "orgHash"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Reject organization"
+   },
+   {
+    "name": "uploadSignedPdf",
+    "http": "POST",
+    "path": "/vneidekyc/pdf/upload",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Upload signed PDF"
+   },
+   {
+    "name": "getSignedPdf",
+    "http": "GET",
+    "path": "/vneidekyc/pdf/{pdf_hash}",
+    "placeholders": [
+     "pdf_hash"
+    ],
+    "pathArgs": [
+     "pdfHash"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get signed PDF"
+   },
+   {
+    "name": "getClientStatus",
+    "http": "GET",
+    "path": "/vneidekyc/client/{client_id}/status",
+    "placeholders": [
+     "client_id"
+    ],
+    "pathArgs": [
+     "clientId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get client status"
+   }
+  ]
+ },
+ {
+  "file": "will_expired",
+  "cls": "WillExpiredResource",
+  "methods": [
+   {
+    "name": "list",
+    "http": "GET",
+    "path": "/willexpired",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": true,
+    "summary": "List expiring items"
+   },
+   {
+    "name": "getSummary",
+    "http": "GET",
+    "path": "/willexpired/summary",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": true,
+    "summary": "Get summary"
+   },
+   {
+    "name": "getConfig",
+    "http": "GET",
+    "path": "/willexpired/config",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get config"
+   },
+   {
+    "name": "listInvoices",
+    "http": "GET",
+    "path": "/willexpired/invoices",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List invoices"
+   },
+   {
+    "name": "listRequests",
+    "http": "GET",
+    "path": "/willexpired/requests",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "List requests"
+   },
+   {
+    "name": "exportAll",
+    "http": "GET",
+    "path": "/willexpired/export",
+    "placeholders": [],
+    "pathArgs": [],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Export all"
+   },
+   {
+    "name": "getItem",
+    "http": "GET",
+    "path": "/willexpired/{type}/{id}",
+    "placeholders": [
+     "type",
+     "id"
+    ],
+    "pathArgs": [
+     "itemType",
+     "itemId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get item"
+   },
+   {
+    "name": "renew",
+    "http": "POST",
+    "path": "/willexpired/{type}/{id}/renew",
+    "placeholders": [
+     "type",
+     "id"
+    ],
+    "pathArgs": [
+     "itemType",
+     "itemId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Renew item"
+   },
+   {
+    "name": "getAutorenew",
+    "http": "GET",
+    "path": "/willexpired/{type}/{id}/autorenew",
+    "placeholders": [
+     "type",
+     "id"
+    ],
+    "pathArgs": [
+     "itemType",
+     "itemId"
+    ],
+    "hasData": false,
+    "hasParams": false,
+    "summary": "Get auto-renew"
+   },
+   {
+    "name": "setAutorenew",
+    "http": "PUT",
+    "path": "/willexpired/{type}/{id}/autorenew",
+    "placeholders": [
+     "type",
+     "id"
+    ],
+    "pathArgs": [
+     "itemType",
+     "itemId"
+    ],
+    "hasData": true,
+    "hasParams": false,
+    "summary": "Set auto-renew"
+   }
+  ]
+ }
+]

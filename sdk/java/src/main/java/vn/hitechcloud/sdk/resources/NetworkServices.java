@@ -11,17 +11,17 @@ public class NetworkServices extends BaseResource {
 
     /** Get IPs */
     public Map<String, Object> ips(int id) throws Exception {
-        return http.get(String.format("/api/service/%id/ip", id));
+        return http.get(String.format("/service/%s/ip", id));
     }
 
     /** Get rDNS */
     public Map<String, Object> rdns(int id) throws Exception {
-        return http.get(String.format("/api/service/%id/rdns", id));
+        return http.get(String.format("/service/%s/rdns", id));
     }
 
     /** Set rDNS */
     public Map<String, Object> setRdns(int id, Map<String, Object> data) throws Exception {
-        return http.post(String.format("/api/service/%id/rdns", id), data);
+        return http.post(String.format("/service/%s/rdns", id), data);
     }
 
 }

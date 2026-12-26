@@ -55,7 +55,7 @@ describe('HiTechCloud SDK', () => {
 | Variable | Description |
 |----------|-------------|
 | `HITECHCLOUD_API_KEY` | Your API key |
-| `HITECHCLOUD_BASE_URL` | Custom base URL (default: `https://docs.hitechcloud.vn`) |
+| `HITECHCLOUD_BASE_URL` | Custom base URL (default: `https://developers.hitechcloud.vn`) |
 
 ## More Examples
 

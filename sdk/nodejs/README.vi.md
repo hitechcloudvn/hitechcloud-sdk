@@ -1,11 +1,10 @@
 > [English](README.md) | **Tiếng Việt**
 
-# HiTechCloud Node.js SDK
+# HiTechCloud SDK cho TypeScript / JavaScript
 
-[![npm version](https://img.shields.io/npm/v/hitechcloud-sdk)](https://www.npmjs.com/package/hitechcloud-sdk)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+SDK TypeScript / JavaScript chính thức cho [HiTechCloud User API](https://developers.hitechcloud.vn/user-api). Tài liệu: <https://developers.hitechcloud.vn/sdk>
 
-Node.js SDK chính thức cho [HiTechCloud UserAPI](https://docs.hitechcloud.vn).
+Viết bằng TypeScript strict, kèm khai báo kiểu, không phụ thuộc runtime (dùng `fetch` có sẵn, Node.js 18+). Lớp resource sinh từ `scripts/endpoints.json` bằng `scripts/generate-resources.py`.
 
 ## Cài đặt
 
@@ -13,194 +12,80 @@ Node.js SDK chính thức cho [HiTechCloud UserAPI](https://docs.hitechcloud.vn)
 npm install hitechcloud-sdk
 ```
 
+## Base URL
+
+| Preset | URL |
+|--------|-----|
+| `production` (mặc định) | `https://api.hitechcloud.vn` |
+| `ote` | `https://ote.hitechcloud.vn` (sandbox, tài khoản demo `demo@ote.hitechcloud.vn` / `ote-demo-2026`) |
+| `legacy` / `my` | `https://my.hitechcloud.vn/api` |
+
+Đường dẫn không có tiền tố `/api`. **Tới khi `api.hitechcloud.vn` mở, đặt `HITECHCLOUD_API_URL=https://my.hitechcloud.vn/api`.**
+Biến môi trường: `HITECHCLOUD_API_URL`, `HITECHCLOUD_TOKEN`, `HITECHCLOUD_REFRESH_TOKEN`, `HITECHCLOUD_USERNAME`, `HITECHCLOUD_PASSWORD`.
+
 ## Bắt đầu nhanh
 
-```javascript
-const { HiTechCloud } = require("hitechcloud-sdk");
+Tạo token cá nhân tại my.hitechcloud.vn → **API & MCP**.
 
-// Sử dụng thông tin đăng nhập
-const client = new HiTechCloud({
-  baseUrl: "https://api.hitechcloud.vn",
-  username: "your@email.com",
-  password: "your_password",
-});
+```ts
+import { HiTechCloud, RateLimitError, TwoFactorRequiredError } from "hitechcloud-sdk";
 
-// Hoặc sử dụng token có sẵn
-const client = new HiTechCloud({
-  token: "your_api_token",
-});
+// 1. Personal access token (recommended): reads HITECHCLOUD_API_URL and HITECHCLOUD_TOKEN
+const client = new HiTechCloud();
 
-// Tất cả các phương thức đều trả về Promise
-async function main() {
-  const services = await client.services.list();
-  const domains = await client.domains.list();
-  const balance = await client.billing.getBalance();
-  console.log(services, domains, balance);
+// or explicitly
+const legacy = new HiTechCloud({ baseUrl: "legacy", token: process.env.HITECHCLOUD_TOKEN });
+
+const details = await client.users.getDetails();
+const { invoices } = await client.billing.listInvoices();
+const raw = await client.request("GET", "/balance"); // any endpoint, no /api prefix
+
+for await (const ticket of client.paginate("/tickets", { itemsKey: "tickets", perPage: 50 })) {
+  console.log(ticket);
 }
-
-main();
 ```
 
-## Môi trường
+## Xác thực
 
-| Môi trường | Base URL |
-|-------------|----------|
-| Production  | `https://api.hitechcloud.vn` |
-| Sandbox (OTE) | `https://ote.hitechcloud.vn` |
+```ts
+// 2. Email + password (lazy login, refresh once on 401)
+const ote = new HiTechCloud({ baseUrl: "ote", username: "demo@ote.hitechcloud.vn", password: "ote-demo-2026" });
 
-## Các nhóm API
-
-### Tài khoản & Xác thực
-```javascript
-await client.auth.login("email", "password");
-await client.auth.logout();
-await client.auth.refreshToken();
-await client.auth.revokeToken();
-await client.auth.passwordReset("email");
-await client.auth.signup("email", "password", "firstName", "lastName");
+// 3. Two-factor: supply a code or a handler
+await client.login("you@example.com", "secret", { onTwoFactor: async (challenge) => promptForCode(challenge) });
 ```
 
-### Hồ sơ người dùng
-```javascript
-await client.users.getDetails();
-await client.users.updateDetails({ first_name: "New Name" });
-await client.users.getLogs();
-```
+Token cá nhân (`hbuat_...`) không bao giờ được làm mới. JWT từ `/login` được làm mới một lần khi gặp `401` qua `POST /token`, rồi yêu cầu được gửi lại một lần. Bước 2FA được xử lý theo phản hồi của máy chủ (gửi lại mã trong `code`/`mfa`).
 
-### Dịch vụ
-```javascript
-await client.services.list();
-await client.services.get(serviceId);
-await client.services.cancel(serviceId, "No longer needed");
-await client.services.renew(serviceId);
-```
+## Lỗi và thử lại
 
-### Tên miền
-```javascript
-await client.domains.list();
-await client.domains.get(domainId);
-await client.domains.whois("example.com");
-await client.domains.checkAvailability("example.com");
-await client.domains.getNameservers(domainId);
-await client.domains.updateNameservers(domainId, { ns1: "ns1.example.com", ns2: "ns2.example.com" });
-await client.domains.getEppCode(domainId);
-```
-
-### Quản lý DNS
-```javascript
-// Bản ghi DNS của tên miền
-await client.dnsManage.getRecords(domainId);
-await client.dnsManage.createRecord(domainId, { name: "www", type: "A", content: "1.2.3.4" });
-
-// Zone DNS của dịch vụ
-await client.dns.list();
-await client.dns.addZone(serviceId, "example.com");
-await client.dns.addRecord(serviceId, zoneId, { name: "@", type: "A", content: "1.2.3.4" });
-```
-
-### Chứng chỉ SSL
-```javascript
-await client.ssl.list();
-await client.ssl.get(certificateId);
-await client.ssl.download(certificateId);
-await client.ssl.order({ product_id: 1, csr: "-----BEGIN CERTIFICATE REQUEST-----..." });
-```
-
-### Thanh toán
-```javascript
-await client.billing.getBalance();
-await client.billing.listInvoices();
-await client.billing.getInvoice(invoiceId);
-await client.billing.applyCredit(invoiceId);
-await client.billing.getPaymentMethods();
-```
-
-### Hỗ trợ
-```javascript
-await client.support.listTickets();
-await client.support.createTicket({ subject: "Help", message: "...", department_id: 1 });
-await client.support.getTicket("TKT-001");
-await client.support.reply("TKT-001", "Additional info");
-await client.support.close("TKT-001");
-```
-
-### Danh bạ
-```javascript
-await client.contacts.list();
-await client.contacts.create({ first_name: "John", last_name: "Doe", email: "john@example.com" });
-await client.contacts.update(contactId, { phone: "+84901234567" });
-await client.contacts.delete(contactId);
-```
-
-### Giỏ hàng
-```javascript
-await client.cart.get();
-await client.cart.add(1, { billing_cycle: "monthly" });
-await client.cart.applyPromo("DISCOUNT20");
-await client.cart.checkout({ payment_method: "sepay" });
-```
-
-### Thông báo
-```javascript
-await client.notifications.list();
-await client.notifications.getPreferences();
-await client.notifications.updatePreferences({ email: true, sms: false });
-```
-
-### Tiếp thị liên kết (Affiliate)
-```javascript
-await client.affiliate.getDetails();
-await client.affiliate.getBalance();
-await client.affiliate.listReferrals();
-await client.affiliate.listTransactions();
-```
-
-### Cloud GPU
-```javascript
-await client.cloudGpu.list();
-await client.cloudGpu.get(gpuId);
-await client.cloudGpu.start(gpuId);
-await client.cloudGpu.stop(gpuId);
-await client.cloudGpu.restart(gpuId);
-```
-
-### Virtualizor
-```javascript
-await client.virtualizor.list();
-await client.virtualizor.get(vpsId);
-await client.virtualizor.start(vpsId);
-await client.virtualizor.stop(vpsId);
-```
-
-## Xử lý lỗi
-
-```javascript
-const {
-  HiTechCloudError,
-  AuthenticationError,
-  NotFoundError,
-  RateLimitError,
-  ValidationError,
-  ServerError,
-} = require("hitechcloud-sdk");
-
+```ts
 try {
-  await client.domains.get(99999);
-} catch (error) {
-  if (error instanceof AuthenticationError) {
-    console.log("Thông tin đăng nhập không hợp lệ hoặc token đã hết hạn");
-  } else if (error instanceof NotFoundError) {
-    console.log("Không tìm thấy tài nguyên");
-  } else if (error instanceof RateLimitError) {
-    console.log(`Vượt giới hạn tần suất. Thử lại sau ${error.retryAfter} giây`);
-  } else if (error instanceof ValidationError) {
-    console.log("Lỗi xác thực dữ liệu:", error.data);
-  } else if (error instanceof ServerError) {
-    console.log("Lỗi máy chủ, vui lòng thử lại sau");
-  }
+  await client.services.get(123);
+} catch (e) {
+  if (e instanceof RateLimitError) console.log("retry after", e.retryAfter);
+  else if (e instanceof TwoFactorRequiredError) console.log("2FA needed", e.body);
+  else throw e; // HiTechCloudError has .status and .body
 }
 ```
+
+`429` được thử lại cho mọi phương thức, `502`/`503`/`504`/lỗi mạng chỉ cho `GET`/`HEAD`, theo `Retry-After` (nếu không có thì backoff mũ kèm jitter), tối đa `maxRetries` lần và không chờ quá mức trần.
+
+## Tuỳ chọn
+
+`baseUrl`, `token`, `refreshToken`, `username`, `password`, `twoFactorCode`, `onTwoFactor`, `timeout` (ms, 30000), `maxRetries` (3), `maxRetryDelay` (ms, 30000), `userAgent`, `headers`, `fetch`
+
+## Phát triển
+
+```bash
+npm install
+npm run lint
+npm test
+npm run build
+```
+
+Kiểm thử thật (chỉ đọc) chỉ chạy khi có `HITECHCLOUD_TOKEN` hoặc `HITECHCLOUD_USERNAME`/`HITECHCLOUD_PASSWORD`.
 
 ## Giấy phép
 
-Giấy phép MIT - xem [LICENSE](../../LICENSE) để biết chi tiết.
+MIT

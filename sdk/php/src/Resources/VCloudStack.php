@@ -9,7 +9,7 @@ class VCloudStack extends BaseResource
      */
     public function rescue(int $serviceId, int $vmId): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/vms/' . $vmId . '/rescue');
+        return $this->http->post('/service/' . $serviceId . '/vms/' . $vmId . '/rescue');
     }
 
     /**
@@ -17,7 +17,7 @@ class VCloudStack extends BaseResource
      */
     public function unrescue(int $serviceId, int $vmId): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/vms/' . $vmId . '/unrescue');
+        return $this->http->post('/service/' . $serviceId . '/vms/' . $vmId . '/unrescue');
     }
 
     /**
@@ -25,7 +25,7 @@ class VCloudStack extends BaseResource
      */
     public function getConsole(int $serviceId, int $vmId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/vms/' . $vmId . '/console');
+        return $this->http->get('/service/' . $serviceId . '/vms/' . $vmId . '/console');
     }
 
     /**
@@ -33,7 +33,7 @@ class VCloudStack extends BaseResource
      */
     public function getUsage(int $serviceId, int $vmId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/vms/' . $vmId . '/usage');
+        return $this->http->get('/service/' . $serviceId . '/vms/' . $vmId . '/usage');
     }
 
 }

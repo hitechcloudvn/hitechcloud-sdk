@@ -9,7 +9,7 @@ class AiFactory extends BaseResource
      */
     public function listTemplates(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/templates');
+        return $this->http->get('/service/' . $serviceId . '/templates');
     }
 
     /**
@@ -17,7 +17,7 @@ class AiFactory extends BaseResource
      */
     public function saveTemplate(int $serviceId, array $data): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/templates', $data);
+        return $this->http->post('/service/' . $serviceId . '/templates', $data);
     }
 
     /**
@@ -25,7 +25,7 @@ class AiFactory extends BaseResource
      */
     public function getProvisioningMode(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/hitechcloud/mode');
+        return $this->http->get('/service/' . $serviceId . '/hitechcloud/mode');
     }
 
     /**
@@ -33,7 +33,7 @@ class AiFactory extends BaseResource
      */
     public function getJsonExamples(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/hitechcloud/examples');
+        return $this->http->get('/service/' . $serviceId . '/hitechcloud/examples');
     }
 
     /**
@@ -41,7 +41,7 @@ class AiFactory extends BaseResource
      */
     public function getApiSchema(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/hitechcloud/schema');
+        return $this->http->get('/service/' . $serviceId . '/hitechcloud/schema');
     }
 
     /**
@@ -49,7 +49,7 @@ class AiFactory extends BaseResource
      */
     public function listFeaturedTemplates(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/templates/featured');
+        return $this->http->get('/service/' . $serviceId . '/templates/featured');
     }
 
     /**
@@ -57,7 +57,7 @@ class AiFactory extends BaseResource
      */
     public function getTemplate(int $serviceId, string $templateId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/templates/' . $templateId);
+        return $this->http->get('/service/' . $serviceId . '/templates/' . $templateId);
     }
 
     /**
@@ -65,7 +65,7 @@ class AiFactory extends BaseResource
      */
     public function updateTemplate(int $serviceId, string $templateId, array $data): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/templates/' . $templateId . '/update', $data);
+        return $this->http->post('/service/' . $serviceId . '/templates/' . $templateId . '/update', $data);
     }
 
     /**
@@ -73,7 +73,7 @@ class AiFactory extends BaseResource
      */
     public function deleteTemplate(int $serviceId, string $templateId): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/templates/' . $templateId . '/delete');
+        return $this->http->post('/service/' . $serviceId . '/templates/' . $templateId . '/delete');
     }
 
     /**
@@ -81,7 +81,7 @@ class AiFactory extends BaseResource
      */
     public function listInstances(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/instances');
+        return $this->http->get('/service/' . $serviceId . '/instances');
     }
 
     /**
@@ -89,7 +89,7 @@ class AiFactory extends BaseResource
      */
     public function createInstance(int $serviceId, array $data): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/instances', $data);
+        return $this->http->post('/service/' . $serviceId . '/instances', $data);
     }
 
     /**
@@ -97,7 +97,7 @@ class AiFactory extends BaseResource
      */
     public function listInstanceTypes(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/instances/types');
+        return $this->http->get('/service/' . $serviceId . '/instances/types');
     }
 
     /**
@@ -105,7 +105,7 @@ class AiFactory extends BaseResource
      */
     public function getInstance(int $serviceId, string $instanceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/instances/' . $instanceId);
+        return $this->http->get('/service/' . $serviceId . '/instances/' . $instanceId);
     }
 
     /**
@@ -113,7 +113,7 @@ class AiFactory extends BaseResource
      */
     public function updateInstance(int $serviceId, string $instanceId, array $data): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/instances/' . $instanceId . '/update', $data);
+        return $this->http->post('/service/' . $serviceId . '/instances/' . $instanceId . '/update', $data);
     }
 
     /**
@@ -121,7 +121,7 @@ class AiFactory extends BaseResource
      */
     public function restartInstance(int $serviceId, string $instanceId): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/instances/' . $instanceId . '/restart');
+        return $this->http->post('/service/' . $serviceId . '/instances/' . $instanceId . '/restart');
     }
 
     /**
@@ -129,7 +129,7 @@ class AiFactory extends BaseResource
      */
     public function deleteInstance(int $serviceId, string $instanceId): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/instances/' . $instanceId . '/delete');
+        return $this->http->post('/service/' . $serviceId . '/instances/' . $instanceId . '/delete');
     }
 
     /**
@@ -137,7 +137,7 @@ class AiFactory extends BaseResource
      */
     public function getServiceInstance(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/instance');
+        return $this->http->get('/service/' . $serviceId . '/instance');
     }
 
     /**
@@ -145,7 +145,7 @@ class AiFactory extends BaseResource
      */
     public function syncServiceInstance(int $serviceId): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/instance/sync');
+        return $this->http->post('/service/' . $serviceId . '/instance/sync');
     }
 
     /**
@@ -153,7 +153,7 @@ class AiFactory extends BaseResource
      */
     public function restartServiceInstance(int $serviceId): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/instance/restart');
+        return $this->http->post('/service/' . $serviceId . '/instance/restart');
     }
 
     /**
@@ -161,7 +161,7 @@ class AiFactory extends BaseResource
      */
     public function updateServiceInstance(int $serviceId, array $data): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/instance/update', $data);
+        return $this->http->post('/service/' . $serviceId . '/instance/update', $data);
     }
 
     /**
@@ -169,7 +169,7 @@ class AiFactory extends BaseResource
      */
     public function listSshKeys(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/sshkeys');
+        return $this->http->get('/service/' . $serviceId . '/sshkeys');
     }
 
     /**
@@ -177,7 +177,7 @@ class AiFactory extends BaseResource
      */
     public function addSshKey(int $serviceId, array $data): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/sshkeys', $data);
+        return $this->http->post('/service/' . $serviceId . '/sshkeys', $data);
     }
 
     /**
@@ -185,7 +185,7 @@ class AiFactory extends BaseResource
      */
     public function getSshKey(int $serviceId, string $keyId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/sshkeys/' . $keyId);
+        return $this->http->get('/service/' . $serviceId . '/sshkeys/' . $keyId);
     }
 
     /**
@@ -193,7 +193,7 @@ class AiFactory extends BaseResource
      */
     public function deleteSshKey(int $serviceId, string $keyId): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/sshkeys/' . $keyId . '/delete');
+        return $this->http->post('/service/' . $serviceId . '/sshkeys/' . $keyId . '/delete');
     }
 
     /**
@@ -201,7 +201,7 @@ class AiFactory extends BaseResource
      */
     public function setDefaultSshKey(int $serviceId, string $keyId): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/sshkeys/' . $keyId . '/setdefault');
+        return $this->http->post('/service/' . $serviceId . '/sshkeys/' . $keyId . '/setdefault');
     }
 
     /**
@@ -209,7 +209,7 @@ class AiFactory extends BaseResource
      */
     public function listVolumes(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/volumes');
+        return $this->http->get('/service/' . $serviceId . '/volumes');
     }
 
     /**
@@ -217,7 +217,7 @@ class AiFactory extends BaseResource
      */
     public function createVolume(int $serviceId, array $data): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/volumes', $data);
+        return $this->http->post('/service/' . $serviceId . '/volumes', $data);
     }
 
     /**
@@ -225,7 +225,7 @@ class AiFactory extends BaseResource
      */
     public function listVolumeTypes(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/volumes/types');
+        return $this->http->get('/service/' . $serviceId . '/volumes/types');
     }
 
     /**
@@ -233,7 +233,7 @@ class AiFactory extends BaseResource
      */
     public function getVolume(int $serviceId, string $volumeId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/volumes/' . $volumeId);
+        return $this->http->get('/service/' . $serviceId . '/volumes/' . $volumeId);
     }
 
     /**
@@ -241,7 +241,7 @@ class AiFactory extends BaseResource
      */
     public function deleteVolume(int $serviceId, string $volumeId): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/volumes/' . $volumeId . '/delete');
+        return $this->http->post('/service/' . $serviceId . '/volumes/' . $volumeId . '/delete');
     }
 
     /**
@@ -249,7 +249,7 @@ class AiFactory extends BaseResource
      */
     public function listClusters(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/clusters');
+        return $this->http->get('/service/' . $serviceId . '/clusters');
     }
 
     /**
@@ -257,7 +257,7 @@ class AiFactory extends BaseResource
      */
     public function createCluster(int $serviceId, array $data): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/clusters', $data);
+        return $this->http->post('/service/' . $serviceId . '/clusters', $data);
     }
 
     /**
@@ -265,7 +265,7 @@ class AiFactory extends BaseResource
      */
     public function listClusterTypes(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/clusters/types');
+        return $this->http->get('/service/' . $serviceId . '/clusters/types');
     }
 
     /**
@@ -273,7 +273,7 @@ class AiFactory extends BaseResource
      */
     public function getServiceCluster(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/cluster');
+        return $this->http->get('/service/' . $serviceId . '/cluster');
     }
 
     /**
@@ -281,7 +281,7 @@ class AiFactory extends BaseResource
      */
     public function getCluster(int $serviceId, string $clusterId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/clusters/' . $clusterId);
+        return $this->http->get('/service/' . $serviceId . '/clusters/' . $clusterId);
     }
 
     /**
@@ -289,7 +289,7 @@ class AiFactory extends BaseResource
      */
     public function deleteCluster(int $serviceId, string $clusterId): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/clusters/' . $clusterId . '/delete');
+        return $this->http->post('/service/' . $serviceId . '/clusters/' . $clusterId . '/delete');
     }
 
 }

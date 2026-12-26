@@ -8,16 +8,16 @@ type CollocationResource struct {
 }
 
 // ListPdu - List PDU ports
-func (r *CollocationResource) ListPdu(serviceId int )(map[string]interface{}, error) {
-	return r.client.Get(fmt.Sprintf("/api/service/%d/pdu", serviceId), nil)
+func (r *CollocationResource) ListPdu(serviceId int) (map[string]interface{}, error) {
+	return r.client.Get(fmt.Sprintf("/service/%d/pdu", serviceId), nil)
 }
 
 // GetPduPort - Get PDU port
-func (r *CollocationResource) GetPduPort(serviceId int, port int )(map[string]interface{}, error) {
-	return r.client.Get(fmt.Sprintf("/api/service/%d/pdu/%d", serviceId, port), nil)
+func (r *CollocationResource) GetPduPort(serviceId int, port int) (map[string]interface{}, error) {
+	return r.client.Get(fmt.Sprintf("/service/%d/pdu/%d", serviceId, port), nil)
 }
 
 // SetPduPort - Set PDU port state
-func (r *CollocationResource) SetPduPort(serviceId int, port int, data map[string]interface{} )(map[string]interface{}, error) {
-	return r.client.Post(fmt.Sprintf("/api/service/%d/pdu/%d", serviceId, port), data)
+func (r *CollocationResource) SetPduPort(serviceId int, port int, data map[string]interface{}) (map[string]interface{}, error) {
+	return r.client.Post(fmt.Sprintf("/service/%d/pdu/%d", serviceId, port), data)
 }

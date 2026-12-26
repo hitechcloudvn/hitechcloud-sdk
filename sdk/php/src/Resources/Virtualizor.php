@@ -9,7 +9,7 @@ class Virtualizor extends BaseResource
      */
     public function suspend(int $serviceId, int $vmId): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/vms/' . $vmId . '/suspend');
+        return $this->http->post('/service/' . $serviceId . '/vms/' . $vmId . '/suspend');
     }
 
     /**
@@ -17,7 +17,7 @@ class Virtualizor extends BaseResource
      */
     public function unsuspend(int $serviceId, int $vmId): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/vms/' . $vmId . '/unsuspend');
+        return $this->http->post('/service/' . $serviceId . '/vms/' . $vmId . '/unsuspend');
     }
 
     /**
@@ -25,7 +25,7 @@ class Virtualizor extends BaseResource
      */
     public function getRebuildInfo(int $serviceId, int $vmId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/vms/' . $vmId . '/rebuild');
+        return $this->http->get('/service/' . $serviceId . '/vms/' . $vmId . '/rebuild');
     }
 
     /**
@@ -33,7 +33,7 @@ class Virtualizor extends BaseResource
      */
     public function addSshKey(int $serviceId, int $vmId, array $data): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/vms/' . $vmId . '/addsshkey', $data);
+        return $this->http->post('/service/' . $serviceId . '/vms/' . $vmId . '/addsshkey', $data);
     }
 
 }

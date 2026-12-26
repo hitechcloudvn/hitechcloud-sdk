@@ -9,7 +9,7 @@ class NetworkServices extends BaseResource
      */
     public function getIps(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/ip');
+        return $this->http->get('/service/' . $serviceId . '/ip');
     }
 
     /**
@@ -17,7 +17,7 @@ class NetworkServices extends BaseResource
      */
     public function getRdns(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/rdns');
+        return $this->http->get('/service/' . $serviceId . '/rdns');
     }
 
     /**
@@ -25,7 +25,7 @@ class NetworkServices extends BaseResource
      */
     public function setRdns(int $serviceId, array $data): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/rdns', $data);
+        return $this->http->post('/service/' . $serviceId . '/rdns', $data);
     }
 
 }

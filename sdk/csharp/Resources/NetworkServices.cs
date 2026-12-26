@@ -9,16 +9,16 @@ public class NetworkServices : BaseResource
 
     public async Task<Dictionary<string, object?>> IpsAsync(int id)
     {
-        return await Http.GetAsync(string.Format("/api/service/{id}/ip", id));
+        return await Http.GetAsync(string.Format("/service/{0}/ip", id));
     }
 
     public async Task<Dictionary<string, object?>> RdnsAsync(int id)
     {
-        return await Http.GetAsync(string.Format("/api/service/{id}/rdns", id));
+        return await Http.GetAsync(string.Format("/service/{0}/rdns", id));
     }
 
     public async Task<Dictionary<string, object?>> SetRdnsAsync(int id, Dictionary<string, object> data)
     {
-        return await Http.PostAsync(string.Format("/api/service/{id}/rdns", id), data);
+        return await Http.PostAsync(string.Format("/service/{0}/rdns", id), data);
     }
 }

@@ -9,7 +9,7 @@ class DnsManage extends BaseResource
      */
     public function registerNameservers(int $domainId, array $data): array
     {
-        return $this->http->post('/api/domain/' . $serviceId . '/reg', $data);
+        return $this->http->post('/domain/' . $serviceId . '/reg', $data);
     }
 
     /**
@@ -17,7 +17,7 @@ class DnsManage extends BaseResource
      */
     public function getRecords(int $domainId): array
     {
-        return $this->http->get('/api/domain/' . $serviceId . '/dns');
+        return $this->http->get('/domain/' . $serviceId . '/dns');
     }
 
     /**
@@ -25,7 +25,7 @@ class DnsManage extends BaseResource
      */
     public function createRecord(int $domainId, array $data): array
     {
-        return $this->http->post('/api/domain/' . $serviceId . '/dns', $data);
+        return $this->http->post('/domain/' . $serviceId . '/dns', $data);
     }
 
     /**
@@ -33,7 +33,7 @@ class DnsManage extends BaseResource
      */
     public function updateRecord(int $domainId, int $index, array $data): array
     {
-        return $this->http->put('/api/domain/' . $serviceId . '/dns/' . $index, $data);
+        return $this->http->put('/domain/' . $serviceId . '/dns/' . $index, $data);
     }
 
     /**
@@ -41,7 +41,7 @@ class DnsManage extends BaseResource
      */
     public function deleteRecord(int $domainId, int $index): array
     {
-        return $this->http->delete('/api/domain/' . $serviceId . '/dns/' . $index);
+        return $this->http->delete('/domain/' . $serviceId . '/dns/' . $index);
     }
 
     /**
@@ -49,7 +49,7 @@ class DnsManage extends BaseResource
      */
     public function getRecordTypes(int $domainId): array
     {
-        return $this->http->get('/api/domain/' . $serviceId . '/dns/types');
+        return $this->http->get('/domain/' . $serviceId . '/dns/types');
     }
 
     /**
@@ -57,7 +57,7 @@ class DnsManage extends BaseResource
      */
     public function getDnssecFlags(int $domainId): array
     {
-        return $this->http->get('/api/domain/' . $serviceId . '/dnssec/flags');
+        return $this->http->get('/domain/' . $serviceId . '/dnssec/flags');
     }
 
     /**
@@ -65,7 +65,7 @@ class DnsManage extends BaseResource
      */
     public function getDnssec(int $domainId): array
     {
-        return $this->http->get('/api/domain/' . $serviceId . '/dnssec');
+        return $this->http->get('/domain/' . $serviceId . '/dnssec');
     }
 
     /**
@@ -73,7 +73,7 @@ class DnsManage extends BaseResource
      */
     public function createDnssec(int $domainId, array $data): array
     {
-        return $this->http->post('/api/domain/' . $serviceId . '/dnssec', $data);
+        return $this->http->post('/domain/' . $serviceId . '/dnssec', $data);
     }
 
     /**
@@ -81,7 +81,7 @@ class DnsManage extends BaseResource
      */
     public function deleteDnssec(int $domainId, array $data): array
     {
-        return $this->http->delete('/api/domain/' . $serviceId . '/dnssec');
+        return $this->http->delete('/domain/' . $serviceId . '/dnssec');
     }
 
 }

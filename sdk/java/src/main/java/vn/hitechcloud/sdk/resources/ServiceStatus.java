@@ -11,12 +11,12 @@ public class ServiceStatus extends BaseResource {
 
     /** List statuses */
     public Map<String, Object> statuses() throws Exception {
-        return http.get("/api/statuses");
+        return http.get("/statuses");
     }
 
     /** Update status */
     public Map<String, Object> updateStatus(int id, Map<String, Object> data) throws Exception {
-        return http.put(String.format("/api/statuses/%id", id), data);
+        return http.put(String.format("/statuses/%s", id), data);
     }
 
 }

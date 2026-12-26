@@ -9,7 +9,7 @@ class Pmg extends BaseResource
      */
     public function getConfig(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/htcpmg/config');
+        return $this->http->get('/service/' . $serviceId . '/htcpmg/config');
     }
 
     /**
@@ -17,7 +17,7 @@ class Pmg extends BaseResource
      */
     public function addDomain(int $serviceId, array $data): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/htcpmg/domains', $data);
+        return $this->http->post('/service/' . $serviceId . '/htcpmg/domains', $data);
     }
 
     /**
@@ -25,7 +25,7 @@ class Pmg extends BaseResource
      */
     public function setTransport(int $serviceId, array $data): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/htcpmg/transport', $data);
+        return $this->http->post('/service/' . $serviceId . '/htcpmg/transport', $data);
     }
 
     /**
@@ -33,7 +33,7 @@ class Pmg extends BaseResource
      */
     public function getStats(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/htcpmg/stats');
+        return $this->http->get('/service/' . $serviceId . '/htcpmg/stats');
     }
 
 }

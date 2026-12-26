@@ -9,7 +9,7 @@ class PasskeyV2 extends BaseResource
      */
     public function getMfaStatus(string $userType, int $userId): array
     {
-        return $this->http->get('/api/passkeyv2/status/' . $userType . '/' . $userId);
+        return $this->http->get('/passkeyv2/status/' . $userType . '/' . $userId);
     }
 
     /**
@@ -17,7 +17,7 @@ class PasskeyV2 extends BaseResource
      */
     public function listCredentials(string $userType, int $userId): array
     {
-        return $this->http->get('/api/passkeyv2/credentials/' . $userType . '/' . $userId);
+        return $this->http->get('/passkeyv2/credentials/' . $userType . '/' . $userId);
     }
 
     /**
@@ -25,7 +25,7 @@ class PasskeyV2 extends BaseResource
      */
     public function deleteCredential(string $userType, int $userId, array $data): array
     {
-        return $this->http->post('/api/passkeyv2/credentials/' . $userType . '/' . $userId . '/delete', $data);
+        return $this->http->post('/passkeyv2/credentials/' . $userType . '/' . $userId . '/delete', $data);
     }
 
     /**
@@ -33,7 +33,7 @@ class PasskeyV2 extends BaseResource
      */
     public function sendEmailOtp(array $data): array
     {
-        return $this->http->post('/api/passkeyv2/email_otp/send', $data);
+        return $this->http->post('/passkeyv2/email_otp/send', $data);
     }
 
     /**
@@ -41,7 +41,7 @@ class PasskeyV2 extends BaseResource
      */
     public function verifyEmailOtp(array $data): array
     {
-        return $this->http->post('/api/passkeyv2/email_otp/verify', $data);
+        return $this->http->post('/passkeyv2/email_otp/verify', $data);
     }
 
     /**
@@ -49,7 +49,7 @@ class PasskeyV2 extends BaseResource
      */
     public function disableMfa(string $userType, int $userId): array
     {
-        return $this->http->post('/api/passkeyv2/disable/' . $userType . '/' . $userId);
+        return $this->http->post('/passkeyv2/disable/' . $userType . '/' . $userId);
     }
 
 }

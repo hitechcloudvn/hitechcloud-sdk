@@ -9,16 +9,16 @@ public class Collocation : BaseResource
 
     public async Task<Dictionary<string, object?>> PduAsync(int id)
     {
-        return await Http.GetAsync(string.Format("/api/service/{id}/pdu", id));
+        return await Http.GetAsync(string.Format("/service/{0}/pdu", id));
     }
 
     public async Task<Dictionary<string, object?>> PduPortAsync(int id, int port)
     {
-        return await Http.GetAsync(string.Format("/api/service/{id}/pdu/{port}", id, port));
+        return await Http.GetAsync(string.Format("/service/{0}/pdu/{1}", id, port));
     }
 
     public async Task<Dictionary<string, object?>> TogglePduPortAsync(int id, int port, Dictionary<string, object> data)
     {
-        return await Http.PostAsync(string.Format("/api/service/{id}/pdu/{port}", id, port), data);
+        return await Http.PostAsync(string.Format("/service/{0}/pdu/{1}", id, port), data);
     }
 }

@@ -1,11 +1,10 @@
 > **English** | [Tiếng Việt](README.vi.md)
 
-# HiTechCloud PHP SDK
+# HiTechCloud SDK for PHP
 
-[![Packagist Version](https://img.shields.io/packagist/v/hitechcloud/sdk)](https://packagist.org/packages/hitechcloud/sdk)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+Official PHP SDK for the [HiTechCloud User API](https://developers.hitechcloud.vn/user-api). Docs: <https://developers.hitechcloud.vn/sdk>
 
-Official PHP SDK for [HiTechCloud UserAPI](https://docs.hitechcloud.vn).
+PHP 8.1+, Guzzle 7.
 
 ## Installation
 
@@ -13,182 +12,81 @@ Official PHP SDK for [HiTechCloud UserAPI](https://docs.hitechcloud.vn).
 composer require hitechcloud/sdk
 ```
 
-## Quick Start
+## Base URL
+
+| Preset | URL |
+|--------|-----|
+| `production` (default) | `https://api.hitechcloud.vn` |
+| `ote` | `https://ote.hitechcloud.vn` (sandbox, demo `demo@ote.hitechcloud.vn` / `ote-demo-2026`) |
+| `legacy` / `my` | `https://my.hitechcloud.vn/api` |
+
+Paths have no `/api` prefix. **Until `api.hitechcloud.vn` opens, set `HITECHCLOUD_API_URL=https://my.hitechcloud.vn/api`.**
+Environment: `HITECHCLOUD_API_URL`, `HITECHCLOUD_TOKEN`, `HITECHCLOUD_REFRESH_TOKEN`, `HITECHCLOUD_USERNAME`, `HITECHCLOUD_PASSWORD`.
+
+## Quick start
+
+Create a personal access token at my.hitechcloud.vn → **API & MCP**.
 
 ```php
-<?php
-
 use HiTechCloud\SDK\HiTechCloud;
 
-// Using credentials
-$client = new HiTechCloud(
-    baseUrl: 'https://api.hitechcloud.vn',
-    username: 'your@email.com',
-    password: 'your_password'
-);
+// 1. Personal access token (recommended): reads HITECHCLOUD_API_URL and HITECHCLOUD_TOKEN
+$client = new HiTechCloud();
 
-// Or using existing token
-$client = new HiTechCloud(
-    token: 'your_api_token'
-);
+// or explicitly: base URL / preset, username, password, token
+$legacy = new HiTechCloud('legacy', null, null, 'hbuat_...');
 
-// List services
-$services = $client->services->list();
+$details = $client->users->getDetails();
+$invoices = $client->billing->listInvoices()['invoices'];
+$raw = $client->request('GET', '/balance'); // any endpoint, no /api prefix
 
-// Get domain details
-$domain = $client->domains->get(123);
-
-// Check balance
-$balance = $client->billing->getBalance();
-```
-
-## Environments
-
-| Environment | Base URL |
-|-------------|----------|
-| Production  | `https://api.hitechcloud.vn` |
-| Sandbox (OTE) | `https://ote.hitechcloud.vn` |
-
-## API Groups
-
-### Account & Authentication
-```php
-$client->auth->login('email', 'password');
-$client->auth->logout();
-$client->auth->refreshToken();
-$client->auth->revokeToken();
-$client->auth->passwordReset('email');
-$client->auth->signup('email', 'password', 'firstName', 'lastName');
-```
-
-### User Profile
-```php
-$client->users->getDetails();
-$client->users->updateDetails(['first_name' => 'New Name']);
-$client->users->getLogs();
-```
-
-### Services
-```php
-$client->services->list();
-$client->services->get($serviceId);
-$client->services->cancel($serviceId, 'No longer needed');
-$client->services->renew($serviceId);
-```
-
-### Domains
-```php
-$client->domains->list();
-$client->domains->get($domainId);
-$client->domains->whois('example.com');
-$client->domains->checkAvailability('example.com');
-$client->domains->getNameservers($domainId);
-$client->domains->updateNameservers($domainId, ['ns1' => 'ns1.example.com']);
-$client->domains->getEppCode($domainId);
-```
-
-### DNS Management
-```php
-// Domain DNS records
-$client->dnsManage->getRecords($domainId);
-$client->dnsManage->createRecord($domainId, ['name' => 'www', 'type' => 'A', 'content' => '1.2.3.4']);
-
-// Service DNS zones
-$client->dns->list();
-$client->dns->addZone($serviceId, 'example.com');
-```
-
-### SSL Certificates
-```php
-$client->ssl->list();
-$client->ssl->get($certificateId);
-$client->ssl->download($certificateId);
-```
-
-### Billing
-```php
-$client->billing->getBalance();
-$client->billing->listInvoices();
-$client->billing->getInvoice($invoiceId);
-$client->billing->applyCredit($invoiceId);
-```
-
-### Support
-```php
-$client->support->listTickets();
-$client->support->createTicket(['subject' => 'Help', 'message' => '...', 'department_id' => 1]);
-$client->support->getTicket('TKT-001');
-$client->support->reply('TKT-001', 'Additional info');
-```
-
-### Contacts
-```php
-$client->contacts->list();
-$client->contacts->create(['first_name' => 'John', 'last_name' => 'Doe']);
-$client->contacts->update($contactId, ['phone' => '+84901234567']);
-$client->contacts->delete($contactId);
-```
-
-### Cart
-```php
-$client->cart->get();
-$client->cart->add(1, ['billing_cycle' => 'monthly']);
-$client->cart->applyPromo('DISCOUNT20');
-$client->cart->checkout(['payment_method' => 'sepay']);
-```
-
-### Notifications
-```php
-$client->notifications->list();
-$client->notifications->getPreferences();
-$client->notifications->updatePreferences(['email' => true, 'sms' => false]);
-```
-
-### Affiliate
-```php
-$client->affiliate->getDetails();
-$client->affiliate->getBalance();
-$client->affiliate->listReferrals();
-```
-
-### Cloud GPU
-```php
-$client->cloudGpu->list();
-$client->cloudGpu->get($gpuId);
-$client->cloudGpu->start($gpuId);
-```
-
-### Virtualizor
-```php
-$client->virtualizor->list();
-$client->virtualizor->get($vpsId);
-$client->virtualizor->start($vpsId);
-```
-
-## Error Handling
-
-```php
-use HiTechCloud\SDK\AuthenticationException;
-use HiTechCloud\SDK\NotFoundException;
-use HiTechCloud\SDK\RateLimitException;
-use HiTechCloud\SDK\ValidationException;
-use HiTechCloud\SDK\HiTechCloudException;
-
-try {
-    $client->domains->get(99999);
-} catch (AuthenticationException $e) {
-    echo 'Invalid credentials or expired token';
-} catch (NotFoundException $e) {
-    echo 'Resource not found';
-} catch (RateLimitException $e) {
-    echo 'Rate limited. Retry after ' . $e->getRetryAfter() . ' seconds';
-} catch (ValidationException $e) {
-    echo 'Validation error: ' . $e->getMessage();
-} catch (HiTechCloudException $e) {
-    echo 'API error: ' . $e->getMessage();
+foreach ($client->paginate('/tickets', 'tickets', ['perpage' => 50]) as $ticket) {
+    echo $ticket['subject'], PHP_EOL;
 }
 ```
 
+## Authentication
+
+```php
+// 2. Email + password (lazy login, refresh once on 401)
+$ote = new HiTechCloud('ote', 'demo@ote.hitechcloud.vn', 'ote-demo-2026');
+
+// 3. Two-factor: supply a code or a handler
+$client->login('you@example.com', 'secret', null, fn (array $challenge): string => readline('Code: '));
+```
+
+Personal access tokens (`hbuat_...`) are never refreshed. JWTs from `/login` are refreshed once on `401` via `POST /token`, then the request is retried once.
+
+## Errors and retries
+
+```php
+use HiTechCloud\SDK\HiTechCloudException;
+use HiTechCloud\SDK\RateLimitException;
+
+try {
+    $client->services->get(123);
+} catch (RateLimitException $e) {
+    echo 'retry after ', $e->getRetryAfter();
+} catch (HiTechCloudException $e) {
+    echo $e->getStatusCode(), ' ', json_encode($e->getBody());
+}
+```
+
+`429` is retried for every method and `502`/`503`/`504`/network errors only for `GET`/`HEAD`, honouring `Retry-After` (else exponential backoff with jitter), at most `maxRetries` times and never waiting longer than the retry-delay cap.
+
+## Options
+
+constructor `($baseUrl, $username, $password, $token, $timeout = 30, $maxRetries = 3, $options)`; `$options`: `refreshToken`, `twoFactorCode`, `onTwoFactor`, `maxRetryDelay`, `userAgent`, `handler` (Guzzle)
+
+## Development
+
+```bash
+composer install
+vendor/bin/phpunit
+```
+
+The live read-only test runs only when `HITECHCLOUD_TOKEN` or `HITECHCLOUD_USERNAME`/`HITECHCLOUD_PASSWORD` is set.
+
 ## License
 
-MIT License - see [LICENSE](../../LICENSE) for details.
+MIT

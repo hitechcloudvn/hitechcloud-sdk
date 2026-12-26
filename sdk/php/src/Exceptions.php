@@ -1,58 +1,97 @@
 <?php
 
+declare(strict_types=1);
+
 namespace HiTechCloud\SDK;
 
+/** Base exception. getCode() / getStatusCode() is the HTTP status, or 0 without a response. */
 class HiTechCloudException extends \Exception
 {
+    /** @var mixed */
     protected $data;
 
-    public function __construct(string $message = "", int $code = 0, $data = null)
+    /** @var array<string, string> */
+    protected array $headers;
+
+    /**
+     * @param mixed $data decoded response body
+     * @param array<string, string> $headers lower-case response headers
+     */
+    public function __construct(string $message = '', int $code = 0, $data = null, array $headers = [], ?\Throwable $previous = null)
     {
-        parent::__construct($message, $code);
+        parent::__construct($message, $code, $previous);
         $this->data = $data;
+        $this->headers = $headers;
     }
 
+    /** @return mixed decoded response body */
     public function getData()
     {
         return $this->data;
+    }
+
+    /** @return mixed decoded response body */
+    public function getBody()
+    {
+        return $this->data;
+    }
+
+    public function getStatusCode(): int
+    {
+        return $this->getCode();
+    }
+
+    /** @return array<string, string> */
+    public function getHeaders(): array
+    {
+        return $this->headers;
     }
 }
 
 class AuthenticationException extends HiTechCloudException
 {
-    public function __construct(string $message = "Authentication failed", $data = null)
+    /** @param mixed $data */
+    public function __construct(string $message = 'Authentication failed', $data = null, int $code = 401, array $headers = [])
     {
-        parent::__construct($message, 401, $data);
+        parent::__construct($message, $code, $data, $headers);
     }
+}
+
+class TwoFactorRequiredException extends AuthenticationException
+{
 }
 
 class AuthorizationException extends HiTechCloudException
 {
-    public function __construct(string $message = "Access denied", $data = null)
+    /** @param mixed $data */
+    public function __construct(string $message = 'Access denied', $data = null, array $headers = [])
     {
-        parent::__construct($message, 403, $data);
+        parent::__construct($message, 403, $data, $headers);
     }
 }
 
 class NotFoundException extends HiTechCloudException
 {
-    public function __construct(string $message = "Resource not found", $data = null)
+    /** @param mixed $data */
+    public function __construct(string $message = 'Resource not found', $data = null, array $headers = [])
     {
-        parent::__construct($message, 404, $data);
+        parent::__construct($message, 404, $data, $headers);
     }
 }
 
 class RateLimitException extends HiTechCloudException
 {
-    private int $retryAfter;
+    protected ?int $retryAfter;
 
-    public function __construct(string $message = "Rate limit exceeded", int $retryAfter = 60, $data = null)
+    /** @param mixed $data */
+    public function __construct(string $message = 'Rate limit exceeded', ?int $retryAfter = null, $data = null, array $headers = [])
     {
-        parent::__construct($message, 429, $data);
+        parent::__construct($message, 429, $data, $headers);
         $this->retryAfter = $retryAfter;
     }
 
-    public function getRetryAfter(): int
+    /** Seconds to wait before retrying, or null when unknown. */
+    public function getRetryAfter(): ?int
     {
         return $this->retryAfter;
     }
@@ -60,16 +99,23 @@ class RateLimitException extends HiTechCloudException
 
 class ValidationException extends HiTechCloudException
 {
-    public function __construct(string $message = "Validation error", $data = null)
+    /** @param mixed $data */
+    public function __construct(string $message = 'Validation error', $data = null, int $code = 422, array $headers = [])
     {
-        parent::__construct($message, 422, $data);
+        parent::__construct($message, $code, $data, $headers);
     }
 }
 
 class ServerException extends HiTechCloudException
 {
-    public function __construct(string $message = "Server error", int $code = 500, $data = null)
+    /** @param mixed $data */
+    public function __construct(string $message = 'Server error', int $code = 500, $data = null, array $headers = [])
     {
-        parent::__construct($message, $code, $data);
+        parent::__construct($message, $code, $data, $headers);
     }
+}
+
+/** No response was received (connection failure or timeout). */
+class NetworkException extends HiTechCloudException
+{
 }

@@ -11,32 +11,32 @@ public class Cart extends BaseResource {
 
     /** List categories */
     public Map<String, Object> categories() throws Exception {
-        return http.get("/api/category");
+        return http.get("/category");
     }
 
     /** List products */
     public Map<String, Object> products(int categoryId) throws Exception {
-        return http.get(String.format("/api/category/%categoryId/product", categoryId));
+        return http.get(String.format("/category/%s/product", categoryId));
     }
 
     /** Get order info */
     public Map<String, Object> orderInfo(int productId) throws Exception {
-        return http.get(String.format("/api/order/%productId", productId));
+        return http.get(String.format("/order/%s", productId));
     }
 
     /** Create order */
     public Map<String, Object> createOrder(int productId, Map<String, Object> data) throws Exception {
-        return http.post(String.format("/api/order/%productId", productId), data);
+        return http.post(String.format("/order/%s", productId), data);
     }
 
     /** Checkout */
     public Map<String, Object> checkout(Map<String, Object> data) throws Exception {
-        return http.post("/api/order", data);
+        return http.post("/order", data);
     }
 
     /** Get quote */
     public Map<String, Object> quote(Map<String, Object> data) throws Exception {
-        return http.post("/api/quote", data);
+        return http.post("/quote", data);
     }
 
 }

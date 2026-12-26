@@ -9,7 +9,7 @@ class ProxmoxBackup extends BaseResource
      */
     public function getConnectionInfo(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/pbs');
+        return $this->http->get('/service/' . $serviceId . '/pbs');
     }
 
     /**
@@ -17,7 +17,7 @@ class ProxmoxBackup extends BaseResource
      */
     public function getCredentials(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/pbs/credentials');
+        return $this->http->get('/service/' . $serviceId . '/pbs/credentials');
     }
 
     /**
@@ -25,7 +25,7 @@ class ProxmoxBackup extends BaseResource
      */
     public function getUsage(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/pbs/usage');
+        return $this->http->get('/service/' . $serviceId . '/pbs/usage');
     }
 
     /**
@@ -33,7 +33,7 @@ class ProxmoxBackup extends BaseResource
      */
     public function getMetrics(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/pbs/metrics');
+        return $this->http->get('/service/' . $serviceId . '/pbs/metrics');
     }
 
     /**
@@ -41,7 +41,7 @@ class ProxmoxBackup extends BaseResource
      */
     public function listSnapshots(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/pbs/snapshots');
+        return $this->http->get('/service/' . $serviceId . '/pbs/snapshots');
     }
 
     /**
@@ -49,7 +49,7 @@ class ProxmoxBackup extends BaseResource
      */
     public function listGroups(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/pbs/groups');
+        return $this->http->get('/service/' . $serviceId . '/pbs/groups');
     }
 
     /**
@@ -57,7 +57,7 @@ class ProxmoxBackup extends BaseResource
      */
     public function changePassword(int $serviceId, array $data): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/pbs/password', $data);
+        return $this->http->post('/service/' . $serviceId . '/pbs/password', $data);
     }
 
     /**
@@ -65,7 +65,7 @@ class ProxmoxBackup extends BaseResource
      */
     public function rotateToken(int $serviceId): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/pbs/token');
+        return $this->http->post('/service/' . $serviceId . '/pbs/token');
     }
 
     /**
@@ -73,7 +73,7 @@ class ProxmoxBackup extends BaseResource
      */
     public function revokeToken(int $serviceId): array
     {
-        return $this->http->delete('/api/service/' . $serviceId . '/pbs/token');
+        return $this->http->delete('/service/' . $serviceId . '/pbs/token');
     }
 
 }

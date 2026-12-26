@@ -11,47 +11,47 @@ public class ProxmoxBackup extends BaseResource {
 
     /** Get PBS info */
     public Map<String, Object> pbs(int id) throws Exception {
-        return http.get(String.format("/api/service/%id/pbs", id));
+        return http.get(String.format("/service/%s/pbs", id));
     }
 
     /** Get credentials */
     public Map<String, Object> credentials(int id) throws Exception {
-        return http.get(String.format("/api/service/%id/pbs/credentials", id));
+        return http.get(String.format("/service/%s/pbs/credentials", id));
     }
 
     /** Get usage */
     public Map<String, Object> usage(int id) throws Exception {
-        return http.get(String.format("/api/service/%id/pbs/usage", id));
+        return http.get(String.format("/service/%s/pbs/usage", id));
     }
 
     /** Get metrics */
     public Map<String, Object> metrics(int id) throws Exception {
-        return http.get(String.format("/api/service/%id/pbs/metrics", id));
+        return http.get(String.format("/service/%s/pbs/metrics", id));
     }
 
     /** Get snapshots */
     public Map<String, Object> snapshots(int id) throws Exception {
-        return http.get(String.format("/api/service/%id/pbs/snapshots", id));
+        return http.get(String.format("/service/%s/pbs/snapshots", id));
     }
 
     /** Get groups */
     public Map<String, Object> groups(int id) throws Exception {
-        return http.get(String.format("/api/service/%id/pbs/groups", id));
+        return http.get(String.format("/service/%s/pbs/groups", id));
     }
 
     /** Change password */
     public Map<String, Object> changePassword(int id, Map<String, Object> data) throws Exception {
-        return http.post(String.format("/api/service/%id/pbs/password", id), data);
+        return http.post(String.format("/service/%s/pbs/password", id), data);
     }
 
     /** Create token */
     public Map<String, Object> createToken(int id, Map<String, Object> data) throws Exception {
-        return http.post(String.format("/api/service/%id/pbs/token", id), data);
+        return http.post(String.format("/service/%s/pbs/token", id), data);
     }
 
     /** Delete token */
     public Map<String, Object> deleteToken(int id) throws Exception {
-        return http.delete(String.format("/api/service/%id/pbs/token", id));
+        return http.delete(String.format("/service/%s/pbs/token", id));
     }
 
 }

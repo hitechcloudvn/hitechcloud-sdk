@@ -9,7 +9,7 @@ class Services extends BaseResource
      */
     public function list(array $params = []): array
     {
-        return $this->http->get('/api/service', $params);
+        return $this->http->get('/service', $params);
     }
 
     /**
@@ -17,7 +17,7 @@ class Services extends BaseResource
      */
     public function get(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId);
+        return $this->http->get('/service/' . $serviceId);
     }
 
     /**
@@ -25,7 +25,7 @@ class Services extends BaseResource
      */
     public function getMethods(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/methods');
+        return $this->http->get('/service/' . $serviceId . '/methods');
     }
 
     /**
@@ -33,7 +33,7 @@ class Services extends BaseResource
      */
     public function cancel(int $serviceId, array $data = []): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/cancel', $data);
+        return $this->http->post('/service/' . $serviceId . '/cancel', $data);
     }
 
     /**
@@ -41,7 +41,7 @@ class Services extends BaseResource
      */
     public function getLabel(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/label');
+        return $this->http->get('/service/' . $serviceId . '/label');
     }
 
     /**
@@ -49,7 +49,7 @@ class Services extends BaseResource
      */
     public function setLabel(int $serviceId, array $data): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/label', $data);
+        return $this->http->post('/service/' . $serviceId . '/label', $data);
     }
 
     /**
@@ -57,7 +57,7 @@ class Services extends BaseResource
      */
     public function renew(int $serviceId): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/renew');
+        return $this->http->post('/service/' . $serviceId . '/renew');
     }
 
     /**
@@ -65,7 +65,7 @@ class Services extends BaseResource
      */
     public function getCycle(int $serviceId): array
     {
-        return $this->http->get('/api/service/' . $serviceId . '/cycle');
+        return $this->http->get('/service/' . $serviceId . '/cycle');
     }
 
     /**
@@ -73,7 +73,7 @@ class Services extends BaseResource
      */
     public function setCycle(int $serviceId, array $data): array
     {
-        return $this->http->post('/api/service/' . $serviceId . '/cycle', $data);
+        return $this->http->post('/service/' . $serviceId . '/cycle', $data);
     }
 
 }

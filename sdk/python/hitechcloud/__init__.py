@@ -1,39 +1,37 @@
-"""
-HiTechCloud UserAPI SDK for Python
+"""HiTechCloud User API SDK for Python.
 
-Official SDK for the HiTechCloud User API (https://docs.hitechcloud.vn).
-348 endpoints across 38 groups.
+Docs: https://developers.hitechcloud.vn/sdk
 
-Usage:
+Usage::
+
     from hitechcloud import HiTechCloud
 
-    client = HiTechCloud(
-        base_url="https://ote.hitechcloud.vn",
-        username="demo@ote.hitechcloud.vn",
-        password="W9vTyPuJLyTVHAJ3Fe3Coi2h"
-    )
-
-    # List services
+    # Personal access token (recommended); or set HITECHCLOUD_TOKEN
+    client = HiTechCloud(token="hbuat_...")
     services = client.services.list()
 
-    # Get domain details
-    domain = client.domains.get(123)
+    # Sandbox (OTE) with the public demo account
+    ote = HiTechCloud(base_url="ote", username="demo@ote.hitechcloud.vn", password="ote-demo-2026")
 """
 
-__version__ = "1.0.0"
-__author__ = "HiTechCloud"
-__email__ = "support@hitechcloud.vn"
-
+from ._version import __version__
 from .client import HiTechCloud
+from .config import LEGACY_URL, OTE_URL, PRESETS, PRODUCTION_URL, resolve_base_url
 from .exceptions import (
-    HiTechCloudError,
     AuthenticationError,
     AuthorizationError,
+    HiTechCloudError,
+    NetworkError,
     NotFoundError,
     RateLimitError,
-    ValidationError,
     ServerError,
+    TimeoutError,
+    TwoFactorRequiredError,
+    ValidationError,
 )
+
+__author__ = "HiTechCloud"
+__email__ = "support@hitechcloud.vn"
 
 __all__ = [
     "HiTechCloud",
@@ -44,4 +42,13 @@ __all__ = [
     "RateLimitError",
     "ValidationError",
     "ServerError",
+    "NetworkError",
+    "TimeoutError",
+    "TwoFactorRequiredError",
+    "PRESETS",
+    "PRODUCTION_URL",
+    "OTE_URL",
+    "LEGACY_URL",
+    "resolve_base_url",
+    "__version__",
 ]

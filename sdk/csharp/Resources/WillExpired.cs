@@ -9,51 +9,51 @@ public class WillExpired : BaseResource
 
     public async Task<Dictionary<string, object?>> ListAsync()
     {
-        return await Http.GetAsync("/api/willexpired");
+        return await Http.GetAsync("/willexpired");
     }
 
     public async Task<Dictionary<string, object?>> SummaryAsync()
     {
-        return await Http.GetAsync("/api/willexpired/summary");
+        return await Http.GetAsync("/willexpired/summary");
     }
 
     public async Task<Dictionary<string, object?>> ConfigAsync()
     {
-        return await Http.GetAsync("/api/willexpired/config");
+        return await Http.GetAsync("/willexpired/config");
     }
 
     public async Task<Dictionary<string, object?>> InvoicesAsync()
     {
-        return await Http.GetAsync("/api/willexpired/invoices");
+        return await Http.GetAsync("/willexpired/invoices");
     }
 
     public async Task<Dictionary<string, object?>> RequestsAsync()
     {
-        return await Http.GetAsync("/api/willexpired/requests");
+        return await Http.GetAsync("/willexpired/requests");
     }
 
     public async Task<Dictionary<string, object?>> ExportAsync()
     {
-        return await Http.GetAsync("/api/willexpired/export");
+        return await Http.GetAsync("/willexpired/export");
     }
 
     public async Task<Dictionary<string, object?>> ItemAsync(string type, int id)
     {
-        return await Http.GetAsync(string.Format("/api/willexpired/{type}/{id}", type, id));
+        return await Http.GetAsync(string.Format("/willexpired/{0}/{1}", type, id));
     }
 
     public async Task<Dictionary<string, object?>> RenewAsync(string type, int id, Dictionary<string, object> data)
     {
-        return await Http.PostAsync(string.Format("/api/willexpired/{type}/{id}/renew", type, id), data);
+        return await Http.PostAsync(string.Format("/willexpired/{0}/{1}/renew", type, id), data);
     }
 
     public async Task<Dictionary<string, object?>> AutorenewAsync(string type, int id)
     {
-        return await Http.GetAsync(string.Format("/api/willexpired/{type}/{id}/autorenew", type, id));
+        return await Http.GetAsync(string.Format("/willexpired/{0}/{1}/autorenew", type, id));
     }
 
     public async Task<Dictionary<string, object?>> SetAutorenewAsync(string type, int id, Dictionary<string, object> data)
     {
-        return await Http.PutAsync(string.Format("/api/willexpired/{type}/{id}/autorenew", type, id), data);
+        return await Http.PutAsync(string.Format("/willexpired/{0}/{1}/autorenew", type, id), data);
     }
 }

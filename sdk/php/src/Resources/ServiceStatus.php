@@ -9,7 +9,7 @@ class ServiceStatus extends BaseResource
      */
     public function list(array $params = []): array
     {
-        return $this->http->get('/api/statuses', $params);
+        return $this->http->get('/statuses', $params);
     }
 
     /**
@@ -17,7 +17,7 @@ class ServiceStatus extends BaseResource
      */
     public function update(int $statusId, array $data): array
     {
-        return $this->http->put('/api/statuses/' . $serviceId, $data);
+        return $this->http->put('/statuses/' . $serviceId, $data);
     }
 
 }

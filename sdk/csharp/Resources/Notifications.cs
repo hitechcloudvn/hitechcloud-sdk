@@ -9,16 +9,16 @@ public class Notifications : BaseResource
 
     public async Task<Dictionary<string, object?>> NotificationsAsync()
     {
-        return await Http.GetAsync("/api/notifications");
+        return await Http.GetAsync("/notifications");
     }
 
     public async Task<Dictionary<string, object?>> NewNotificationsAsync()
     {
-        return await Http.GetAsync("/api/notifications/new");
+        return await Http.GetAsync("/notifications/new");
     }
 
     public async Task<Dictionary<string, object?>> AcknowledgeAsync(int id)
     {
-        return await Http.PutAsync(string.Format("/api/notifications/{id}/ack", id), null);
+        return await Http.PutAsync(string.Format("/notifications/{0}/ack", id), null);
     }
 }

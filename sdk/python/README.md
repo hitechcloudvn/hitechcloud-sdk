@@ -1,12 +1,10 @@
 > **English** | [Tiếng Việt](README.vi.md)
 
-# HiTechCloud Python SDK
+# HiTechCloud SDK for Python
 
-[![PyPI version](https://img.shields.io/pypi/v/hitechcloud-sdk)](https://pypi.org/project/hitechcloud-sdk/)
-[![Python](https://img.shields.io/pypi/pyversions/hitechcloud-sdk)](https://pypi.org/project/hitechcloud-sdk/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+Official Python SDK for the [HiTechCloud User API](https://developers.hitechcloud.vn/user-api). Docs: <https://developers.hitechcloud.vn/sdk>
 
-Official Python SDK for [HiTechCloud UserAPI](https://docs.hitechcloud.vn).
+Typed (`py.typed`), Python 3.9+, depends only on `requests`.
 
 ## Installation
 
@@ -14,219 +12,80 @@ Official Python SDK for [HiTechCloud UserAPI](https://docs.hitechcloud.vn).
 pip install hitechcloud-sdk
 ```
 
-For async support:
-```bash
-pip install hitechcloud-sdk[async]
-```
+## Base URL
 
-## Quick Start
+| Preset | URL |
+|--------|-----|
+| `production` (default) | `https://api.hitechcloud.vn` |
+| `ote` | `https://ote.hitechcloud.vn` (sandbox, demo `demo@ote.hitechcloud.vn` / `ote-demo-2026`) |
+| `legacy` / `my` | `https://my.hitechcloud.vn/api` |
+
+Paths have no `/api` prefix. **Until `api.hitechcloud.vn` opens, set `HITECHCLOUD_API_URL=https://my.hitechcloud.vn/api`.**
+Environment: `HITECHCLOUD_API_URL`, `HITECHCLOUD_TOKEN`, `HITECHCLOUD_REFRESH_TOKEN`, `HITECHCLOUD_USERNAME`, `HITECHCLOUD_PASSWORD`.
+
+## Quick start
+
+Create a personal access token at my.hitechcloud.vn → **API & MCP**.
 
 ```python
 from hitechcloud import HiTechCloud
 
-# Using credentials
-client = HiTechCloud(
-    base_url="https://api.hitechcloud.vn",
-    username="your@email.com",
-    password="your_password"
-)
+# 1. Personal access token (recommended): reads HITECHCLOUD_API_URL and HITECHCLOUD_TOKEN
+client = HiTechCloud()
 
-# Or using existing token
-client = HiTechCloud(
-    base_url="https://api.hitechcloud.vn",
-    token="your_api_token"
-)
+# or explicitly
+legacy = HiTechCloud(base_url="legacy", token="hbuat_...")
 
-# Context manager (auto-closes session)
-with HiTechCloud(token="your_token") as client:
-    services = client.services.list()
-    domains = client.domains.list()
+details = client.users.get_details()
+invoices = client.billing.list_invoices()["invoices"]
+raw = client.request("GET", "/balance")  # any endpoint, no /api prefix
+
+for ticket in client.paginate("/tickets", "tickets", per_page=50):
+    print(ticket["subject"])
 ```
 
-## Environments
+## Authentication
 
-| Environment | Base URL |
-|-------------|----------|
-| Production  | `https://api.hitechcloud.vn` |
-| Sandbox (OTE) | `https://ote.hitechcloud.vn` |
-
-## API Groups
-
-### Account & Authentication
 ```python
-client.auth.login("email", "password")
-client.auth.logout()
-client.auth.refresh_token()
-client.auth.revoke_token()
-client.auth.password_reset("email")
-client.auth.signup("email", "password", "first_name", "last_name")
+# 2. Email + password (lazy login, refresh once on 401)
+ote = HiTechCloud(base_url="ote", username="demo@ote.hitechcloud.vn", password="ote-demo-2026")
+
+# 3. Two-factor: supply a code or a handler
+client.login("you@example.com", "secret", on_two_factor=lambda challenge: input("Code: "))
 ```
 
-### User Profile
-```python
-client.users.get_details()
-client.users.update_details(first_name="New Name")
-client.users.get_logs()
-```
+Personal access tokens (`hbuat_...`) are never refreshed. JWTs from `/login` are refreshed once on `401` via `POST /token`, then the request is retried once.
 
-### Services
-```python
-client.services.list()
-client.services.get(service_id)
-client.services.cancel(service_id, reason="No longer needed")
-client.services.renew(service_id)
-```
-
-### Domains
-```python
-client.domains.list()
-client.domains.get(domain_id)
-client.domains.whois("example.com")
-client.domains.check_availability("example.com")
-client.domains.get_nameservers(domain_id)
-client.domains.update_nameservers(domain_id, ns1="ns1.example.com", ns2="ns2.example.com")
-client.domains.get_epp_code(domain_id)
-```
-
-### DNS Management
-```python
-# Domain DNS records
-client.dns_manage.get_records(domain_id)
-client.dns_manage.create_record(domain_id, name="www", record_type="A", content="1.2.3.4")
-client.dns_manage.update_record(domain_id, index=0, content="5.6.7.8")
-client.dns_manage.delete_record(domain_id, index=0)
-
-# Service DNS zones
-client.dns.list()
-client.dns.add_zone(service_id, "example.com")
-client.dns.add_record(service_id, zone_id, name="@",
-                       record_type="A", content="1.2.3.4")
-```
-
-### SSL Certificates
-```python
-client.ssl.list()
-client.ssl.get(certificate_id)
-client.ssl.download(certificate_id)
-client.ssl.order(product_id=1, csr="-----BEGIN CERTIFICATE REQUEST-----...")
-```
-
-### Billing
-```python
-client.billing.get_balance()
-client.billing.list_invoices()
-client.billing.get_invoice(invoice_id)
-client.billing.apply_credit(invoice_id)
-client.billing.get_payment_methods()
-```
-
-### Support
-```python
-client.support.list_tickets()
-client.support.create_ticket(subject="Help", message="...", department_id=1)
-client.support.get_ticket("TKT-001")
-client.support.reply("TKT-001", message="Additional info")
-client.support.close("TKT-001")
-```
-
-### Contacts
-```python
-client.contacts.list()
-client.contacts.create(first_name="John", last_name="Doe", email="john@example.com")
-client.contacts.update(contact_id, phone="+84901234567")
-client.contacts.delete(contact_id)
-```
-
-### Cart
-```python
-client.cart.get()
-client.cart.add(product_id=1, billing_cycle="monthly")
-client.cart.apply_promo("DISCOUNT20")
-client.cart.checkout(payment_method="sepay")
-```
-
-### Notifications
-```python
-client.notifications.list()
-client.notifications.get_preferences()
-client.notifications.update_preferences(email=True, sms=False)
-```
-
-### Affiliate
-```python
-client.affiliate.get_details()
-client.affiliate.get_balance()
-client.affiliate.list_referrals()
-client.affiliate.list_transactions()
-```
-
-### Cloud GPU
-```python
-client.cloud_gpu.list()
-client.cloud_gpu.get(gpu_id)
-client.cloud_gpu.start(gpu_id)
-client.cloud_gpu.stop(gpu_id)
-client.cloud_gpu.restart(gpu_id)
-```
-
-### Virtualizor
-```python
-client.virtualizor.list()
-client.virtualizor.get(vps_id)
-client.virtualizor.start(vps_id)
-client.virtualizor.stop(vps_id)
-```
-
-## Error Handling
+## Errors and retries
 
 ```python
-from hitechcloud import (
-    HiTechCloud,
-    HiTechCloudError,
-    AuthenticationError,
-    AuthorizationError,
-    NotFoundError,
-    RateLimitError,
-    ValidationError,
-    ServerError,
-)
+from hitechcloud import HiTechCloudError, RateLimitError, TwoFactorRequiredError
 
 try:
-    client.domains.get(99999)
-except AuthenticationError:
-    print("Invalid credentials or expired token")
-except NotFoundError:
-    print("Resource not found")
+    client.services.get(123)
 except RateLimitError as e:
-    print(f"Rate limited. Retry after {e.retry_after} seconds")
-except ValidationError as e:
-    print(f"Validation error: {e}")
-except ServerError:
-    print("Server error, please try again later")
+    print("retry after", e.retry_after)
 except HiTechCloudError as e:
-    print(f"API error: {e}")
+    print(e.status, e.body)
 ```
 
-## Rate Limiting
+`429` is retried for every method and `502`/`503`/`504`/network errors only for `GET`/`HEAD`, honouring `Retry-After` (else exponential backoff with jitter), at most `maxRetries` times and never waiting longer than the retry-delay cap.
 
-The SDK automatically handles rate limits (HTTP 429) by:
-1. Reading the `Retry-After` header
-2. Raising `RateLimitError` with `retry_after` attribute
-3. Implementing exponential backoff for retries
+## Options
+
+`base_url`, `token`, `username`, `password`, `refresh_token`, `two_factor_code`, `on_two_factor`, `timeout` (s, 30), `max_retries` (3), `max_retry_delay` (s, 30), `user_agent`
 
 ## Development
 
 ```bash
-# Install dev dependencies
 pip install -e ".[dev]"
-
-# Run tests
+ruff check .
+mypy hitechcloud
 pytest
-
-# Run tests with coverage
-pytest --cov=hitechcloud
 ```
+
+The live read-only test runs only when `HITECHCLOUD_TOKEN` or `HITECHCLOUD_USERNAME`/`HITECHCLOUD_PASSWORD` is set.
 
 ## License
 
-MIT License - see [LICENSE](../LICENSE) for details.
+MIT
