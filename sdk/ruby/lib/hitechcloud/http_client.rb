@@ -24,7 +24,8 @@ module HiTechCloud
     attr_reader :base_url
 
     def initialize(base_url, timeout: 30, max_retries: 3, max_retry_delay: 30)
-      @base_url = base_url.sub(%r{/+\z}, '')
+      @base_url = base_url.dup
+      @base_url = @base_url.delete_suffix('/') while @base_url.end_with?('/')
       @timeout = timeout
       @max_retries = max_retries
       @max_retry_delay = max_retry_delay

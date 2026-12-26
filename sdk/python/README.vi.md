@@ -4,7 +4,7 @@
 
 SDK Python chính thức cho [HiTechCloud User API](https://developers.hitechcloud.vn/user-api). Tài liệu: <https://developers.hitechcloud.vn/sdk>
 
-Có kiểu (`py.typed`), Python 3.9+, chỉ phụ thuộc `requests`.
+Có kiểu (`py.typed`), Python 3.10+, chỉ phụ thuộc `requests`.
 
 ## Cài đặt
 

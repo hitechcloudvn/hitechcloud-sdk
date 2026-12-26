@@ -21,6 +21,7 @@ class TestHiTechCloud < Minitest::Test
     assert_equal HiTechCloud::OTE_URL, HiTechCloud.resolve_base_url('ote')
     assert_equal LEGACY, HiTechCloud.resolve_base_url('legacy')
     assert_equal 'https://example.test/api', HiTechCloud.resolve_base_url('https://example.test/api/')
+    assert_equal 'https://example.test/api', HiTechCloud.resolve_base_url("https://example.test/api#{'/' * 10_000}")
     assert_raises(ArgumentError) { HiTechCloud.resolve_base_url('nope') }
   end
 

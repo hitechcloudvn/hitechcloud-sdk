@@ -37,6 +37,7 @@ def test_base_url_presets() -> None:
     assert resolve_base_url("my", {}) == LEGACY
     assert resolve_base_url("https://example.test/api/", {}) == "https://example.test/api"
     assert resolve_base_url(None, {"HITECHCLOUD_API_URL": "ote"}) == "https://ote.hitechcloud.vn"
+    assert resolve_base_url("https://example.test/api" + "/" * 10_000, {}) == "https://example.test/api"
     with pytest.raises(ValueError):
         resolve_base_url("nope", {})
 

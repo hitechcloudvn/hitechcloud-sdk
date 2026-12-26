@@ -68,6 +68,7 @@ module HiTechCloud
     return PRESETS[raw.downcase] if PRESETS.key?(raw.downcase)
     raise ArgumentError, "Invalid HiTechCloud base URL #{raw.inspect}: use production, ote, legacy or an http(s) URL" unless raw.match?(%r{\Ahttps?://}i)
 
-    raw.sub(%r{/+\z}, '')
+    raw = raw.delete_suffix('/') while raw.end_with?('/')
+    raw
   end
 end

@@ -55,6 +55,7 @@ describe("base URL", () => {
     assert.equal(resolveBaseUrl("legacy"), "https://my.hitechcloud.vn/api");
     assert.equal(resolveBaseUrl("MY"), "https://my.hitechcloud.vn/api");
     assert.equal(resolveBaseUrl("https://example.test/api/"), "https://example.test/api");
+    assert.equal(resolveBaseUrl(`https://example.test/api${"/".repeat(10_000)}`), "https://example.test/api");
     assert.throws(() => resolveBaseUrl("nope"));
   });
 

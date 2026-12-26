@@ -13,6 +13,7 @@ jobs:
   nodejs:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         node-version: [18, 20, 22]
     defaults:
@@ -31,8 +32,9 @@ jobs:
   python:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        python-version: ['3.9', '3.10', '3.11', '3.12', '3.13']
+        python-version: ['3.10', '3.11', '3.12', '3.13']
     defaults:
       run:
         working-directory: sdk/python
@@ -49,6 +51,7 @@ jobs:
   php:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         php-version: ['8.1', '8.2', '8.3', '8.4']
     defaults:
@@ -66,6 +69,7 @@ jobs:
   go:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         go-version: ['1.21', '1.22', '1.23']
     defaults:
@@ -83,6 +87,7 @@ jobs:
   ruby:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         ruby-version: ['3.1', '3.2', '3.3']
     defaults:

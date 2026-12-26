@@ -52,7 +52,9 @@ export function resolveBaseUrl(value?: string, env: Env = processEnv()): string 
       `Invalid HiTechCloud base URL "${raw}": use a preset (production, ote, legacy) or an http(s) URL`,
     );
   }
-  return raw.replace(/\/+$/, "");
+  let url = raw;
+  while (url.endsWith("/")) url = url.slice(0, -1);
+  return url;
 }
 
 /** Read an option, falling back to an environment variable; blank values count as unset. */

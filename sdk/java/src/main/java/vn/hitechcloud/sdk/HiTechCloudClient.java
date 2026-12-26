@@ -74,8 +74,15 @@ public class HiTechCloudClient {
                 if (!raw.matches("(?i)^https?://.*")) {
                     throw new IllegalArgumentException("Invalid HiTechCloud base URL: " + raw + " (use production, ote, legacy or an http(s) URL)");
                 }
-                return raw.replaceAll("/+$", "");
+                return trimTrailingSlashes(raw);
         }
+    }
+
+    /** Remove trailing slashes without a regular expression. */
+    static String trimTrailingSlashes(String value) {
+        int end = value.length();
+        while (end > 0 && value.charAt(end - 1) == '/') end--;
+        return value.substring(0, end);
     }
 
     private static String env(String name) {

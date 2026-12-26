@@ -57,7 +57,7 @@ public class HttpClient {
     private TwoFactorHandler twoFactorHandler;
 
     public HttpClient(String baseUrl, int timeout, int maxRetries) {
-        this.baseUrl = baseUrl.replaceAll("/+$", "");
+        this.baseUrl = HiTechCloudClient.trimTrailingSlashes(baseUrl);
         this.timeout = timeout;
         this.maxRetries = maxRetries;
     }

@@ -13,7 +13,7 @@ và dự án tuân theo [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - Đường dẫn endpoint không còn tiền tố `/api` trong SDK TypeScript/JavaScript, Python, Go, PHP, Java, C# và Ruby. Base URL quyết định: preset `production` (`https://api.hitechcloud.vn`, mặc định), `ote` (`https://ote.hitechcloud.vn`) và `legacy`/`my` (`https://my.hitechcloud.vn/api`). Nếu trước đây bạn truyền base URL tuỳ chỉnh như `https://my.hitechcloud.vn`, nay hãy truyền `https://my.hitechcloud.vn/api` (hoặc `legacy`).
 - SDK Node.js viết lại bằng TypeScript strict; phát hành `dist/` kèm khai báo kiểu, dùng `fetch` có sẵn (Node.js 18+) và bỏ phụ thuộc `axios`. Hàm khởi tạo không còn gửi yêu cầu: đăng nhập bằng mật khẩu diễn ra ở lần gọi đầu tiên.
 - Lớp lỗi có `status` và `body` (giữ `statusCode`/`data` làm bí danh nếu trước đây có); 400 nay là lỗi dữ liệu không hợp lệ; lỗi giới hạn chỉ báo `retryAfter` khi máy chủ gửi.
-- Python yêu cầu 3.9+, PHP 8.1+, Ruby 3.0+; gói Node.js yêu cầu 18+.
+- Python yêu cầu 3.10+ (3.9 hết vòng đời từ 10/2025), PHP 8.1+, Ruby 3.0+; gói Node.js yêu cầu 18+.
 - `auth.login` gửi `username` (không phải `email`) đúng như API; `auth.refreshToken` gửi refresh token.
 
 ### Thêm mới

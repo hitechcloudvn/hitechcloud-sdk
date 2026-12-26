@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Endpoint paths no longer carry the `/api` prefix in the TypeScript/JavaScript, Python, Go, PHP, Java, C# and Ruby SDKs. The base URL decides it: presets `production` (`https://api.hitechcloud.vn`, default), `ote` (`https://ote.hitechcloud.vn`) and `legacy`/`my` (`https://my.hitechcloud.vn/api`). If you passed a custom base URL such as `https://my.hitechcloud.vn`, pass `https://my.hitechcloud.vn/api` (or `legacy`) now.
 - Node.js SDK rewritten in strict TypeScript; it now ships `dist/` with type declarations, uses the built-in `fetch` (Node.js 18+) and drops the `axios` dependency. Requests are no longer sent from the constructor: password login happens lazily on the first call.
 - Error classes carry `status` and `body` (old `statusCode`/`data` kept as aliases where they existed); 400 now maps to the validation error, and rate-limit errors report `retryAfter` only when the server sent it.
-- Python now requires 3.9+, PHP 8.1+, Ruby 3.0+; Node.js package requires 18+.
+- Python now requires 3.10+ (3.9 reached end of life in October 2025), PHP 8.1+, Ruby 3.0+; Node.js package requires 18+.
 - `auth.login` sends `username` (not `email`), as the API expects; `auth.refreshToken` sends the refresh token.
 
 ### Added

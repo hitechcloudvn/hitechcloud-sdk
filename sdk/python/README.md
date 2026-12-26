@@ -4,7 +4,7 @@
 
 Official Python SDK for the [HiTechCloud User API](https://developers.hitechcloud.vn/user-api). Docs: <https://developers.hitechcloud.vn/sdk>
 
-Typed (`py.typed`), Python 3.9+, depends only on `requests`.
+Typed (`py.typed`), Python 3.10+, depends only on `requests`.
 
 ## Installation
 
