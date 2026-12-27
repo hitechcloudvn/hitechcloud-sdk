@@ -21,6 +21,7 @@ và dự án tuân theo [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Sửa lỗi
 - Rust: tham số đường dẫn bị gửi nguyên chữ (`/service/{id}`), body và tham số truy vấn bị bỏ qua, mã lỗi HTTP không được báo thành lỗi.
+- PHP: các hàm resource nhận ID tên miền, chứng chỉ, hoá đơn, liên hệ, thông báo, trạng thái, liên kết, tỉnh hoặc mục sắp hết hạn nay đưa đúng ID đó vào đường dẫn (trước dùng biến `$serviceId` không tồn tại, gửi ra kiểu `PUT /domain//ns`). Khớp đặc tả cho `Domains::sync` (POST), `Domains::checkAvailability` (`POST /domain/lookup`), chuyển tiếp email (`/emforwarding`), thêm DNSSEC (PUT) và xoá (`/dnssec/{key}`), `BareMetal::powerAction` (`POST /service/{id}/reboot|poweroff|poweron`). Thêm test hồi quy `ResourcePathsTest`.
 - Preset base URL nay gồm tiền tố `/api` mà cổng công khai phục vụ: `production` = `https://api.hitechcloud.vn/api`, `ote` = `https://ote.hitechcloud.vn/api` (TypeScript/JavaScript, Python, Go, PHP, Java, C#, Ruby). Đường dẫn endpoint giữ nguyên (`GET /details`).
 - `legacy` / `my` nay là bí danh tương thích của `production`: `https://my.hitechcloud.vn/api` đã đóng với bên ngoài và chuyển hướng 308 sang `https://api.hitechcloud.vn/api`.
 - README: bỏ ghi chú tạm "dùng `HITECHCLOUD_API_URL=https://my.hitechcloud.vn/api`"; `api.hitechcloud.vn` và `ote.hitechcloud.vn` đã chạy.

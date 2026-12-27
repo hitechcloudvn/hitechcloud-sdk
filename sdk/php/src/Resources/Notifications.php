@@ -25,7 +25,7 @@ class Notifications extends BaseResource
      */
     public function acknowledge(int $notificationId): array
     {
-        return $this->http->put('/notifications/' . $serviceId . '/ack');
+        return $this->http->put('/notifications/' . $notificationId . '/ack');
     }
 
 }

@@ -17,7 +17,7 @@ class ServiceStatus extends BaseResource
      */
     public function update(int $statusId, array $data): array
     {
-        return $this->http->put('/statuses/' . $serviceId, $data);
+        return $this->http->put('/statuses/' . $statusId, $data);
     }
 
 }

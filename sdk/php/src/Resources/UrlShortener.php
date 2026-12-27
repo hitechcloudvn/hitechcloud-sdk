@@ -41,7 +41,7 @@ class UrlShortener extends BaseResource
      */
     public function getLink(int $linkId): array
     {
-        return $this->http->get('/url-shortener/links/' . $serviceId);
+        return $this->http->get('/url-shortener/links/' . $linkId);
     }
 
     /**
@@ -49,7 +49,7 @@ class UrlShortener extends BaseResource
      */
     public function deleteLink(int $linkId): array
     {
-        return $this->http->delete('/url-shortener/links/' . $serviceId);
+        return $this->http->delete('/url-shortener/links/' . $linkId);
     }
 
 }

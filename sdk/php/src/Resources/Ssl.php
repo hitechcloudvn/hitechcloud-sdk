@@ -17,7 +17,7 @@ class Ssl extends BaseResource
      */
     public function get(int $certId): array
     {
-        return $this->http->get('/certificate/' . $serviceId);
+        return $this->http->get('/certificate/' . $certId);
     }
 
     /**
@@ -25,7 +25,7 @@ class Ssl extends BaseResource
      */
     public function getCrt(int $certId): array
     {
-        return $this->http->get('/certificate/' . $serviceId . '/crt');
+        return $this->http->get('/certificate/' . $certId . '/crt');
     }
 
     /**

@@ -25,7 +25,7 @@ class Domains extends BaseResource
      */
     public function get(int $domainId): array
     {
-        return $this->http->get('/domain/' . $serviceId);
+        return $this->http->get('/domain/' . $domainId);
     }
 
     /**
@@ -41,7 +41,7 @@ class Domains extends BaseResource
      */
     public function getNameservers(int $domainId): array
     {
-        return $this->http->get('/domain/' . $serviceId . '/ns');
+        return $this->http->get('/domain/' . $domainId . '/ns');
     }
 
     /**
@@ -49,7 +49,7 @@ class Domains extends BaseResource
      */
     public function setNameservers(int $domainId, array $data): array
     {
-        return $this->http->put('/domain/' . $serviceId . '/ns', $data);
+        return $this->http->put('/domain/' . $domainId . '/ns', $data);
     }
 
     /**
@@ -57,7 +57,7 @@ class Domains extends BaseResource
      */
     public function getEppCode(int $domainId): array
     {
-        return $this->http->get('/domain/' . $serviceId . '/epp');
+        return $this->http->get('/domain/' . $domainId . '/epp');
     }
 
     /**
@@ -65,7 +65,7 @@ class Domains extends BaseResource
      */
     public function sync(int $domainId): array
     {
-        return $this->http->get('/domain/' . $serviceId . '/sync');
+        return $this->http->post('/domain/' . $domainId . '/sync');
     }
 
     /**
@@ -73,7 +73,7 @@ class Domains extends BaseResource
      */
     public function getRegLock(int $domainId): array
     {
-        return $this->http->get('/domain/' . $serviceId . '/reglock');
+        return $this->http->get('/domain/' . $domainId . '/reglock');
     }
 
     /**
@@ -81,7 +81,7 @@ class Domains extends BaseResource
      */
     public function setRegLock(int $domainId, array $data): array
     {
-        return $this->http->put('/domain/' . $serviceId . '/reglock', $data);
+        return $this->http->put('/domain/' . $domainId . '/reglock', $data);
     }
 
     /**
@@ -89,7 +89,7 @@ class Domains extends BaseResource
      */
     public function toggleIdProtection(int $domainId, array $data): array
     {
-        return $this->http->put('/domain/' . $serviceId . '/idprotection', $data);
+        return $this->http->put('/domain/' . $domainId . '/idprotection', $data);
     }
 
     /**
@@ -97,7 +97,7 @@ class Domains extends BaseResource
      */
     public function getContacts(int $domainId): array
     {
-        return $this->http->get('/domain/' . $serviceId . '/contact');
+        return $this->http->get('/domain/' . $domainId . '/contact');
     }
 
     /**
@@ -105,7 +105,7 @@ class Domains extends BaseResource
      */
     public function setContacts(int $domainId, array $data): array
     {
-        return $this->http->put('/domain/' . $serviceId . '/contact', $data);
+        return $this->http->put('/domain/' . $domainId . '/contact', $data);
     }
 
     /**
@@ -113,7 +113,7 @@ class Domains extends BaseResource
      */
     public function getEmailForwarding(int $domainId): array
     {
-        return $this->http->get('/domain/' . $serviceId . '/email/forwarding');
+        return $this->http->get('/domain/' . $domainId . '/emforwarding');
     }
 
     /**
@@ -121,7 +121,7 @@ class Domains extends BaseResource
      */
     public function setEmailForwarding(int $domainId, array $data): array
     {
-        return $this->http->put('/domain/' . $serviceId . '/email/forwarding', $data);
+        return $this->http->put('/domain/' . $domainId . '/emforwarding', $data);
     }
 
     /**
@@ -129,7 +129,7 @@ class Domains extends BaseResource
      */
     public function checkAvailability(string $domain): array
     {
-        return $this->http->get('/domain/availability/' . $domain);
+        return $this->http->post('/domain/lookup', ['name' => $domain]);
     }
 
     /**
@@ -153,7 +153,7 @@ class Domains extends BaseResource
      */
     public function getOrderForm(int $orderId): array
     {
-        return $this->http->get('/domain/order/' . $serviceId . '/form');
+        return $this->http->get('/domain/order/' . $orderId . '/form');
     }
 
     /**
@@ -161,7 +161,7 @@ class Domains extends BaseResource
      */
     public function renew(int $domainId, array $data = []): array
     {
-        return $this->http->post('/domain/' . $serviceId . '/renew', $data);
+        return $this->http->post('/domain/' . $domainId . '/renew', $data);
     }
 
     /**
@@ -177,7 +177,7 @@ class Domains extends BaseResource
      */
     public function getDocuments(int $domainId): array
     {
-        return $this->http->get('/domain/' . $serviceId . '/documents');
+        return $this->http->get('/domain/' . $domainId . '/documents');
     }
 
 }

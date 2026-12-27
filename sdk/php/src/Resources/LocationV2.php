@@ -25,7 +25,7 @@ class LocationV2 extends BaseResource
      */
     public function listCities(int $stateId): array
     {
-        return $this->http->get('/location_v2/state/' . $serviceId . '/city');
+        return $this->http->get('/location_v2/state/' . $stateId . '/city');
     }
 
     /**

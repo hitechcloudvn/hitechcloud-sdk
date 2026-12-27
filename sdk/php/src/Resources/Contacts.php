@@ -33,7 +33,7 @@ class Contacts extends BaseResource
      */
     public function get(int $contactId): array
     {
-        return $this->http->get('/contact/' . $serviceId);
+        return $this->http->get('/contact/' . $contactId);
     }
 
     /**
@@ -41,7 +41,7 @@ class Contacts extends BaseResource
      */
     public function update(int $contactId, array $data): array
     {
-        return $this->http->put('/contact/' . $serviceId, $data);
+        return $this->http->put('/contact/' . $contactId, $data);
     }
 
 }
