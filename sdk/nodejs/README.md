@@ -16,11 +16,11 @@ npm install hitechcloud-sdk
 
 | Preset | URL |
 |--------|-----|
-| `production` (default) | `https://api.hitechcloud.vn` |
-| `ote` | `https://ote.hitechcloud.vn` (sandbox, demo `demo@ote.hitechcloud.vn` / `ote-demo-2026`) |
-| `legacy` / `my` | `https://my.hitechcloud.vn/api` |
+| `production` (default) | `https://api.hitechcloud.vn/api` |
+| `ote` | `https://ote.hitechcloud.vn/api` (sandbox, demo `demo@ote.hitechcloud.vn` / `ote-demo-2026`) |
+| `legacy` / `my` | `https://api.hitechcloud.vn/api` (compatibility alias of `production`) |
 
-Paths have no `/api` prefix. **Until `api.hitechcloud.vn` opens, set `HITECHCLOUD_API_URL=https://my.hitechcloud.vn/api`.**
+The `/api` prefix is part of the base URL; paths never repeat it. `https://my.hitechcloud.vn/api` is closed to external callers and redirects (308) to `https://api.hitechcloud.vn/api`; HTTP clients often drop `Authorization` on redirects, so use the presets above.
 Environment: `HITECHCLOUD_API_URL`, `HITECHCLOUD_TOKEN`, `HITECHCLOUD_REFRESH_TOKEN`, `HITECHCLOUD_USERNAME`, `HITECHCLOUD_PASSWORD`.
 
 ## Quick start

@@ -19,7 +19,7 @@ from hitechcloud import (
 )
 from hitechcloud.http_client import HTTPClient, parse_retry_after
 
-LEGACY = "https://my.hitechcloud.vn/api"
+LEGACY = "https://api.hitechcloud.vn/api"
 
 
 def make(**kwargs: object) -> HiTechCloud:
@@ -31,12 +31,12 @@ def make(**kwargs: object) -> HiTechCloud:
 
 
 def test_base_url_presets() -> None:
-    assert resolve_base_url(None, {}) == "https://api.hitechcloud.vn"
-    assert resolve_base_url("ote", {}) == "https://ote.hitechcloud.vn"
+    assert resolve_base_url(None, {}) == "https://api.hitechcloud.vn/api"
+    assert resolve_base_url("ote", {}) == "https://ote.hitechcloud.vn/api"
     assert resolve_base_url("legacy", {}) == LEGACY
     assert resolve_base_url("my", {}) == LEGACY
     assert resolve_base_url("https://example.test/api/", {}) == "https://example.test/api"
-    assert resolve_base_url(None, {"HITECHCLOUD_API_URL": "ote"}) == "https://ote.hitechcloud.vn"
+    assert resolve_base_url(None, {"HITECHCLOUD_API_URL": "ote"}) == "https://ote.hitechcloud.vn/api"
     assert resolve_base_url("https://example.test/api" + "/" * 10_000, {}) == "https://example.test/api"
     with pytest.raises(ValueError):
         resolve_base_url("nope", {})
@@ -46,9 +46,9 @@ def test_base_url_presets() -> None:
 @pytest.mark.parametrize(
     ("preset", "url"),
     [
-        ("production", "https://api.hitechcloud.vn/tickets/42"),
-        ("ote", "https://ote.hitechcloud.vn/tickets/42"),
-        ("legacy", "https://my.hitechcloud.vn/api/tickets/42"),
+        ("production", "https://api.hitechcloud.vn/api/tickets/42"),
+        ("ote", "https://ote.hitechcloud.vn/api/tickets/42"),
+        ("legacy", "https://api.hitechcloud.vn/api/tickets/42"),
     ],
 )
 def test_paths_have_no_api_prefix(preset: str, url: str) -> None:

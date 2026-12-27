@@ -1,9 +1,9 @@
 /** Named base URL presets for the HiTechCloud User API. */
 export const PRESETS = {
-  production: "https://api.hitechcloud.vn",
-  ote: "https://ote.hitechcloud.vn",
-  legacy: "https://my.hitechcloud.vn/api",
-  my: "https://my.hitechcloud.vn/api",
+  production: "https://api.hitechcloud.vn/api",
+  ote: "https://ote.hitechcloud.vn/api",
+  legacy: "https://api.hitechcloud.vn/api",
+  my: "https://api.hitechcloud.vn/api",
 } as const;
 
 export type PresetName = keyof typeof PRESETS;
@@ -39,7 +39,7 @@ function isPreset(value: string): value is PresetName {
  * Priority: explicit value, then `HITECHCLOUD_API_URL`, then the `production` preset.
  * A value may be a preset name (`production`, `ote`, `legacy`, `my`) or an absolute
  * http(s) URL. Trailing slashes are removed. Endpoint paths never carry an `/api`
- * prefix; the legacy preset already includes it.
+ * prefix; every preset already includes it.
  */
 export function resolveBaseUrl(value?: string, env: Env = processEnv()): string {
   const raw = (value ?? env[ENV_API_URL] ?? "production").trim();

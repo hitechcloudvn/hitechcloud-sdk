@@ -6,7 +6,7 @@ SDK C# cho HiTechCloud UserAPI - Quản lý hosting, domains, DNS, SSL, thanh to
 
 ## v2: base URL, xác thực, thử lại
 
-Preset: `production` (mặc định, `https://api.hitechcloud.vn`), `ote` (`https://ote.hitechcloud.vn`), `legacy` (`https://my.hitechcloud.vn/api`). Đường dẫn endpoint không có tiền tố `/api`. **Tới khi `api.hitechcloud.vn` mở, đặt `HITECHCLOUD_API_URL=https://my.hitechcloud.vn/api`.** Biến môi trường: `HITECHCLOUD_API_URL`, `HITECHCLOUD_TOKEN` (token cá nhân `hbuat_...`, khuyên dùng), `HITECHCLOUD_REFRESH_TOKEN`, `HITECHCLOUD_USERNAME`/`HITECHCLOUD_PASSWORD`.
+Preset: `production` (mặc định, `https://api.hitechcloud.vn/api`), `ote` (`https://ote.hitechcloud.vn/api`), `legacy` (`https://api.hitechcloud.vn/api`). Tiền tố `/api` nằm trong base URL; đường dẫn endpoint không lặp lại nó. `https://my.hitechcloud.vn/api` đã đóng với bên ngoài và chuyển hướng 308 sang `https://api.hitechcloud.vn/api`; nhiều thư viện HTTP bỏ header `Authorization` khi theo chuyển hướng, hãy dùng các preset ở trên. Biến môi trường: `HITECHCLOUD_API_URL`, `HITECHCLOUD_TOKEN` (token cá nhân `hbuat_...`, khuyên dùng), `HITECHCLOUD_REFRESH_TOKEN`, `HITECHCLOUD_USERNAME`/`HITECHCLOUD_PASSWORD`.
 
 ```csharp
 var client = new HiTechCloudClient();                                // HITECHCLOUD_API_URL + HITECHCLOUD_TOKEN
@@ -158,8 +158,8 @@ dotnet test
 ## Liên kết
 
 - Repository: https://github.com/hitechcloudvn/hitechcloud-sdk
-- API endpoint: https://api.hitechcloud.vn
-- Sandbox (OTE): https://ote.hitechcloud.vn
+- API endpoint: https://api.hitechcloud.vn/api
+- Sandbox (OTE): https://ote.hitechcloud.vn/api
 
 ## Giấy phép
 

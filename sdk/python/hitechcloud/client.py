@@ -62,8 +62,8 @@ class HiTechCloud:
     """HiTechCloud User API client.
 
     Args:
-        base_url: Base URL or preset: ``production`` (https://api.hitechcloud.vn, default),
-            ``ote`` (https://ote.hitechcloud.vn) or ``legacy`` (https://my.hitechcloud.vn/api).
+        base_url: Base URL or preset: ``production`` (https://api.hitechcloud.vn/api, default),
+            ``ote`` (https://ote.hitechcloud.vn/api) or ``legacy`` (https://api.hitechcloud.vn/api).
             Falls back to ``HITECHCLOUD_API_URL``.
         token: Personal access token ``hbuat_...`` (recommended) or JWT. Falls back to ``HITECHCLOUD_TOKEN``.
         username, password: Email/password login, performed lazily on the first request.

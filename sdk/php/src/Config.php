@@ -8,10 +8,10 @@ namespace HiTechCloud\SDK;
 final class Config
 {
     public const PRESETS = [
-        'production' => 'https://api.hitechcloud.vn',
-        'ote' => 'https://ote.hitechcloud.vn',
-        'legacy' => 'https://my.hitechcloud.vn/api',
-        'my' => 'https://my.hitechcloud.vn/api',
+        'production' => 'https://api.hitechcloud.vn/api',
+        'ote' => 'https://ote.hitechcloud.vn/api',
+        'legacy' => 'https://api.hitechcloud.vn/api',
+        'my' => 'https://api.hitechcloud.vn/api',
     ];
 
     public const ENV_API_URL = 'HITECHCLOUD_API_URL';
@@ -22,7 +22,7 @@ final class Config
 
     /**
      * Resolve a preset name or URL. Null falls back to HITECHCLOUD_API_URL, then production.
-     * Endpoint paths carry no /api prefix; the legacy preset includes it.
+     * Endpoint paths carry no /api prefix; every preset includes it.
      */
     public static function resolveBaseUrl(?string $value = null): string
     {

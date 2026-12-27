@@ -12,11 +12,11 @@ import (
 
 const (
 	// ProductionURL is the production User API (default).
-	ProductionURL = "https://api.hitechcloud.vn"
+	ProductionURL = "https://api.hitechcloud.vn/api"
 	// OTEURL is the OTE sandbox with sample data.
-	OTEURL = "https://ote.hitechcloud.vn"
-	// LegacyURL is the portal API path that works today.
-	LegacyURL = "https://my.hitechcloud.vn/api"
+	OTEURL = "https://ote.hitechcloud.vn/api"
+	// LegacyURL is a compatibility alias of ProductionURL (my.hitechcloud.vn/api now redirects there).
+	LegacyURL = "https://api.hitechcloud.vn/api"
 	// Version of this SDK.
 	Version = "2.0.0"
 	// UserAgent sent with every request.

@@ -7,10 +7,10 @@ import re
 from typing import Mapping, Optional
 
 PRESETS: dict[str, str] = {
-    "production": "https://api.hitechcloud.vn",
-    "ote": "https://ote.hitechcloud.vn",
-    "legacy": "https://my.hitechcloud.vn/api",
-    "my": "https://my.hitechcloud.vn/api",
+    "production": "https://api.hitechcloud.vn/api",
+    "ote": "https://ote.hitechcloud.vn/api",
+    "legacy": "https://api.hitechcloud.vn/api",
+    "my": "https://api.hitechcloud.vn/api",
 }
 PRODUCTION_URL = PRESETS["production"]
 OTE_URL = PRESETS["ote"]
@@ -28,7 +28,7 @@ def resolve_base_url(value: Optional[str] = None, env: Optional[Mapping[str, str
 
     Priority: explicit value, ``HITECHCLOUD_API_URL``, then the ``production`` preset.
     A value may be a preset name (production, ote, legacy, my) or an http(s) URL.
-    Endpoint paths never carry an ``/api`` prefix; the legacy preset includes it.
+    Endpoint paths never carry an ``/api`` prefix; every preset includes it.
     """
     env = os.environ if env is None else env
     raw = (value if value is not None else env.get(ENV_API_URL) or "production").strip()

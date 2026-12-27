@@ -7,6 +7,13 @@ Mọi thay đổi đáng chú ý của HiTechCloud SDK sẽ được ghi lại t
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 và dự án tuân theo [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Sửa lỗi
+- Preset base URL nay gồm tiền tố `/api` mà cổng công khai phục vụ: `production` = `https://api.hitechcloud.vn/api`, `ote` = `https://ote.hitechcloud.vn/api` (TypeScript/JavaScript, Python, Go, PHP, Java, C#, Ruby). Đường dẫn endpoint giữ nguyên (`GET /details`).
+- `legacy` / `my` nay là bí danh tương thích của `production`: `https://my.hitechcloud.vn/api` đã đóng với bên ngoài và chuyển hướng 308 sang `https://api.hitechcloud.vn/api`.
+- README: bỏ ghi chú tạm "dùng `HITECHCLOUD_API_URL=https://my.hitechcloud.vn/api`"; `api.hitechcloud.vn` và `ote.hitechcloud.vn` đã chạy.
+
 ## [2.0.0] - 2026-12-27
 
 ### Thay đổi phá vỡ tương thích

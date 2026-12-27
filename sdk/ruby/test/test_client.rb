@@ -3,7 +3,7 @@
 require_relative 'test_helper'
 
 class TestHiTechCloud < Minitest::Test
-  LEGACY = 'https://my.hitechcloud.vn/api'
+  LEGACY = 'https://api.hitechcloud.vn/api'
 
   def setup
     %w[HITECHCLOUD_API_URL HITECHCLOUD_TOKEN HITECHCLOUD_REFRESH_TOKEN HITECHCLOUD_USERNAME HITECHCLOUD_PASSWORD].each { |k| ENV.delete(k) }

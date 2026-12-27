@@ -68,13 +68,13 @@ final class HiTechCloudTest extends TestCase
 
     public function testBaseUrlPresets(): void
     {
-        $this->assertSame('https://api.hitechcloud.vn', Config::resolveBaseUrl());
-        $this->assertSame('https://ote.hitechcloud.vn', Config::resolveBaseUrl('ote'));
-        $this->assertSame('https://my.hitechcloud.vn/api', Config::resolveBaseUrl('legacy'));
-        $this->assertSame('https://my.hitechcloud.vn/api', Config::resolveBaseUrl('MY'));
+        $this->assertSame('https://api.hitechcloud.vn/api', Config::resolveBaseUrl());
+        $this->assertSame('https://ote.hitechcloud.vn/api', Config::resolveBaseUrl('ote'));
+        $this->assertSame('https://api.hitechcloud.vn/api', Config::resolveBaseUrl('legacy'));
+        $this->assertSame('https://api.hitechcloud.vn/api', Config::resolveBaseUrl('MY'));
         $this->assertSame('https://example.test/api', Config::resolveBaseUrl('https://example.test/api/'));
         putenv('HITECHCLOUD_API_URL=ote');
-        $this->assertSame('https://ote.hitechcloud.vn', Config::resolveBaseUrl());
+        $this->assertSame('https://ote.hitechcloud.vn/api', Config::resolveBaseUrl());
         $this->expectException(\InvalidArgumentException::class);
         Config::resolveBaseUrl('nope');
     }
@@ -85,7 +85,7 @@ final class HiTechCloudTest extends TestCase
         $client = $this->client([self::json(200, ['ticket' => []])], null);
         $client->support->getTicket('42');
         $req = $this->request(0);
-        $this->assertSame('https://my.hitechcloud.vn/api/tickets/42', (string) $req->getUri());
+        $this->assertSame('https://api.hitechcloud.vn/api/tickets/42', (string) $req->getUri());
         $this->assertSame('Bearer hbuat_env', $req->getHeaderLine('Authorization'));
         $this->assertStringStartsWith('hitechcloud-sdk-php/', $req->getHeaderLine('User-Agent'));
     }

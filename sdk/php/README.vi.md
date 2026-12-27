@@ -16,11 +16,11 @@ composer require hitechcloud/sdk
 
 | Preset | URL |
 |--------|-----|
-| `production` (mặc định) | `https://api.hitechcloud.vn` |
-| `ote` | `https://ote.hitechcloud.vn` (sandbox, tài khoản demo `demo@ote.hitechcloud.vn` / `ote-demo-2026`) |
-| `legacy` / `my` | `https://my.hitechcloud.vn/api` |
+| `production` (mặc định) | `https://api.hitechcloud.vn/api` |
+| `ote` | `https://ote.hitechcloud.vn/api` (sandbox, tài khoản demo `demo@ote.hitechcloud.vn` / `ote-demo-2026`) |
+| `legacy` / `my` | `https://api.hitechcloud.vn/api` (bí danh tương thích của `production`) |
 
-Đường dẫn không có tiền tố `/api`. **Tới khi `api.hitechcloud.vn` mở, đặt `HITECHCLOUD_API_URL=https://my.hitechcloud.vn/api`.**
+Tiền tố `/api` nằm trong base URL; đường dẫn không lặp lại nó. `https://my.hitechcloud.vn/api` đã đóng với bên ngoài và chuyển hướng 308 sang `https://api.hitechcloud.vn/api`; nhiều thư viện HTTP bỏ header `Authorization` khi theo chuyển hướng, hãy dùng các preset ở trên.
 Biến môi trường: `HITECHCLOUD_API_URL`, `HITECHCLOUD_TOKEN`, `HITECHCLOUD_REFRESH_TOKEN`, `HITECHCLOUD_USERNAME`, `HITECHCLOUD_PASSWORD`.
 
 ## Bắt đầu nhanh

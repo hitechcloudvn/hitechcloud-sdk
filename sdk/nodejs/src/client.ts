@@ -15,8 +15,8 @@ import { USER_AGENT } from "./version";
 
 export interface HiTechCloudOptions {
   /**
-   * Base URL or preset name: `production` (https://api.hitechcloud.vn, default), `ote`
-   * (https://ote.hitechcloud.vn) or `legacy` (https://my.hitechcloud.vn/api).
+   * Base URL or preset name: `production` (https://api.hitechcloud.vn/api, default), `ote`
+   * (https://ote.hitechcloud.vn/api) or `legacy` (https://api.hitechcloud.vn/api).
    * Falls back to the `HITECHCLOUD_API_URL` environment variable.
    */
   baseUrl?: string;

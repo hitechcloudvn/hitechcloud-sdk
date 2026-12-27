@@ -2,9 +2,9 @@ namespace HiTechCloud.SDK;
 
 public class HiTechCloudClient
 {
-    public const string ProductionUrl = "https://api.hitechcloud.vn";
-    public const string OteUrl = "https://ote.hitechcloud.vn";
-    public const string LegacyUrl = "https://my.hitechcloud.vn/api";
+    public const string ProductionUrl = "https://api.hitechcloud.vn/api";
+    public const string OteUrl = "https://ote.hitechcloud.vn/api";
+    public const string LegacyUrl = "https://api.hitechcloud.vn/api";
     public const string VERSION = "2.0.0";
     public const string UserAgent = "hitechcloud-sdk-csharp/" + VERSION;
     public const string EnvApiUrl = "HITECHCLOUD_API_URL";

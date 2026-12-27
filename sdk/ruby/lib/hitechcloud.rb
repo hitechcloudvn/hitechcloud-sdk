@@ -45,9 +45,9 @@ require_relative 'hitechcloud/resources/partner'
 require_relative 'hitechcloud/client'
 
 module HiTechCloud
-  PRODUCTION_URL = 'https://api.hitechcloud.vn'
-  OTE_URL = 'https://ote.hitechcloud.vn'
-  LEGACY_URL = 'https://my.hitechcloud.vn/api'
+  PRODUCTION_URL = 'https://api.hitechcloud.vn/api'
+  OTE_URL = 'https://ote.hitechcloud.vn/api'
+  LEGACY_URL = 'https://api.hitechcloud.vn/api'
   PRESETS = { 'production' => PRODUCTION_URL, 'ote' => OTE_URL, 'legacy' => LEGACY_URL, 'my' => LEGACY_URL }.freeze
 
   ENV_API_URL = 'HITECHCLOUD_API_URL'
