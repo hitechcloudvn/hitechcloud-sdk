@@ -15,7 +15,7 @@ await client.LoginAsync("demo@ote.hitechcloud.vn", "ote-demo-2026"); // JWT + re
 var raw = await client.RequestAsync("GET", "/details");
 ```
 
-JWTs are refreshed once on `401` (`POST /token`); a second factor is sent in `code`/`mfa` when the server asks for it. `429` is retried for every method, `502`/`503`/`504` only for GET, honouring `Retry-After`. User-Agent: `hitechcloud-sdk-csharp/2.0.0`. Docs: <https://developers.hitechcloud.vn/sdk>
+JWTs are refreshed once on `401` (`POST /token`); a second factor is sent in `code`/`mfa` when the server asks for it. `429` is retried for every method, `502`/`503`/`504` only for GET, honouring `Retry-After`. User-Agent: `hitechcloud-sdk-csharp/2.1.0`. Docs: <https://developers.hitechcloud.vn/sdk>
 
 ## Installation
 

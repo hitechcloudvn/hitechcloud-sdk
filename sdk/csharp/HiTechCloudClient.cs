@@ -5,7 +5,7 @@ public class HiTechCloudClient
     public const string ProductionUrl = "https://api.hitechcloud.vn/api";
     public const string OteUrl = "https://ote.hitechcloud.vn/api";
     public const string LegacyUrl = "https://api.hitechcloud.vn/api";
-    public const string VERSION = "2.0.0";
+    public const string VERSION = "2.1.0";
     public const string UserAgent = "hitechcloud-sdk-csharp/" + VERSION;
     public const string EnvApiUrl = "HITECHCLOUD_API_URL";
     public const string EnvToken = "HITECHCLOUD_TOKEN";

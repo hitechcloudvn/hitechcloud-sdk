@@ -7,9 +7,10 @@ All notable changes to the HiTechCloud SDK will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [2.1.0] - Unreleased (Rust v2)
+## [2.1.0] - 2026-12-27
 
 ### Added
+- PHP: root `composer.json`, so `hitechcloud/sdk` is installable from Packagist (`composer require hitechcloud/sdk`). Every language package is versioned 2.1.0.
 - Rust SDK v2 (`sdk/rust`), on par with the other v2 SDKs: async client on `reqwest` + `tokio`, optional `blocking` feature (`hitechcloud_sdk::blocking::HiTechCloud`), `serde` bodies and `thiserror` errors. Base URL presets (`production`, `ote`, `legacy`/`my`) and the shared `HITECHCLOUD_*` environment variables; personal access tokens (`hbuat_...`) or JWT with lazy email/password login, one refresh through `POST /token` on `401` then one retry; two-factor handler or code, typed `Error::TwoFactorRequired` carrying the server challenge; bounded retries (`429` for every method, `502`/`503`/`504` and network errors only for idempotent methods, `Retry-After` honoured up to 30 s, exponential backoff with jitter); typed errors with status, code, message and body; `Paginator`; generic `request`. All 345 methods use the same names as the other v2 SDKs.
 - Rust unit tests with a mocked HTTP server (wiremock) and an optional live read-only test; CI job `rust` (`cargo fmt --check`, `cargo clippy --all-targets --all-features -- -D warnings`, `cargo test --all-features`); release job `crates` that publishes to crates.io only when the `CARGO_REGISTRY_TOKEN` secret exists.
 

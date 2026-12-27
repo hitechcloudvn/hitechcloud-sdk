@@ -16,7 +16,7 @@ ote = HiTechCloud::Client.new(base_url: 'ote', email: 'demo@ote.hitechcloud.vn',
 raw = client.request(:get, '/details')
 ```
 
-JWT được làm mới một lần khi gặp `401` (`POST /token`); bước 2FA gửi mã trong `code`/`mfa` theo phản hồi của máy chủ. `429` được thử lại cho mọi phương thức, `502`/`503`/`504` chỉ cho GET, theo `Retry-After`. User-Agent: `hitechcloud-sdk-ruby/2.0.0`. Tài liệu: <https://developers.hitechcloud.vn/sdk>
+JWT được làm mới một lần khi gặp `401` (`POST /token`); bước 2FA gửi mã trong `code`/`mfa` theo phản hồi của máy chủ. `429` được thử lại cho mọi phương thức, `502`/`503`/`504` chỉ cho GET, theo `Retry-After`. User-Agent: `hitechcloud-sdk-ruby/2.1.0`. Tài liệu: <https://developers.hitechcloud.vn/sdk>
 
 ## Cài đặt
 
