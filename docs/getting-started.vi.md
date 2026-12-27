@@ -23,7 +23,7 @@ composer require hitechcloud/sdk
 
 ### Go
 ```bash
-go get github.com/hitechcloudvn/hitechcloud-sdk/sdk/go
+go get github.com/hitechcloudvn/hitechcloud-sdk/sdk/go/v2
 ```
 
 ### Ruby

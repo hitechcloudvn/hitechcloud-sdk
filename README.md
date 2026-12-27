@@ -90,7 +90,7 @@ for ticket in client.paginate("/tickets", "tickets", per_page=50):
 ### Go
 
 ```bash
-go get github.com/hitechcloudvn/hitechcloud-sdk/sdk/go
+go get github.com/hitechcloudvn/hitechcloud-sdk/sdk/go/v2
 ```
 
 ```go
@@ -130,7 +130,7 @@ Java, C# and Ruby follow the same model; see each folder under [`sdk/`](sdk).
 | Python | `hitechcloud-sdk` (PyPI) | ✅ v2 (retry, refresh, 2FA) |
 | TypeScript / Node.js | `hitechcloud-sdk` (npm) | ✅ v2 (retry, refresh, 2FA) |
 | PHP | `hitechcloud/sdk` (Composer) | ✅ v2 (retry, refresh, 2FA) |
-| Go | `github.com/hitechcloudvn/hitechcloud-sdk/sdk/go` | ✅ v2 (retry, refresh, 2FA) |
+| Go | `github.com/hitechcloudvn/hitechcloud-sdk/sdk/go/v2` | ✅ v2 (retry, refresh, 2FA) |
 | Ruby | `hitechcloud` (RubyGems) | ✅ v2 (retry, refresh, 2FA) |
 | Java | `vn.hitechcloud:hitechcloud-sdk` (Maven) | ✅ v2 (retry, refresh, 2FA) |
 | C# | `HiTechCloud.SDK` (NuGet) | ✅ v2 (retry, refresh, 2FA) |

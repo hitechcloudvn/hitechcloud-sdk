@@ -5,7 +5,7 @@
 ## Cài đặt
 
 ```bash
-go get github.com/hitechcloudvn/hitechcloud-sdk/sdk/go
+go get github.com/hitechcloudvn/hitechcloud-sdk/sdk/go/v2
 ```
 
 ## Khởi tạo
@@ -14,7 +14,7 @@ go get github.com/hitechcloudvn/hitechcloud-sdk/sdk/go
 package main
 
 import (
-    "github.com/hitechcloudvn/hitechcloud-sdk/sdk/go"
+    "github.com/hitechcloudvn/hitechcloud-sdk/sdk/go/v2"
 )
 
 func main() {
