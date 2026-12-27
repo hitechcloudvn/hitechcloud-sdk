@@ -110,6 +110,17 @@ $client = new HiTechCloud\SDK\HiTechCloud(); // reads HITECHCLOUD_API_URL and HI
 $services = $client->services->list();
 ```
 
+### Rust
+
+```toml
+hitechcloud-sdk = "2.1"   # features = ["blocking"] for a synchronous client
+```
+
+```rust
+let client = hitechcloud_sdk::HiTechCloud::new()?; // reads HITECHCLOUD_API_URL and HITECHCLOUD_TOKEN
+let details = client.users.get_details().await?;
+```
+
 Java, C# and Ruby follow the same model; see each folder under [`sdk/`](sdk).
 
 ## Supported Languages
@@ -125,7 +136,7 @@ Java, C# and Ruby follow the same model; see each folder under [`sdk/`](sdk).
 | C# | `HiTechCloud.SDK` (NuGet) | ✅ v2 (retry, refresh, 2FA) |
 | Kotlin | `vn.hitechcloud:sdk-kotlin` (Maven) | ✅ |
 | Swift | `HiTechCloudSDK` (SPM) | ✅ |
-| Rust | `hitechcloud-sdk` (crates.io) | ✅ |
+| Rust | `hitechcloud-sdk` (crates.io) | ✅ v2 (retry, refresh, 2FA) |
 | Dart/Flutter | `hitechcloud_sdk` (pub.dev) | ✅ |
 | R | `hitechcloudsdk` (CRAN) | ✅ |
 | Julia | `HiTechCloudSDK.jl` | ✅ |
@@ -178,6 +189,7 @@ cd sdk/nodejs && npm install && npm run lint && npm test
 cd sdk/python && pip install -e ".[dev]" && ruff check . && pytest
 cd sdk/go && go vet ./... && go test ./...
 cd sdk/php && composer install && vendor/bin/phpunit
+cd sdk/rust && cargo fmt --check && cargo clippy --all-targets --all-features -- -D warnings && cargo test --all-features
 ```
 
 Live read-only tests run only when `HITECHCLOUD_TOKEN` (or `HITECHCLOUD_USERNAME`/`HITECHCLOUD_PASSWORD`) is set; CI skips them.

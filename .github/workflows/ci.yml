@@ -121,6 +121,24 @@ jobs:
           dotnet-version: '8.0.x'
       - run: cd sdk/csharp && dotnet test Tests/Tests.csproj
 
+  rust:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sdk/rust
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: sdk/rust
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets --all-features -- -D warnings
+      - run: cargo test --all-features
+      - run: cargo test --no-default-features --features native-tls
+
   lint:
     runs-on: ubuntu-latest
     steps:

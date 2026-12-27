@@ -7,9 +7,17 @@ All notable changes to the HiTechCloud SDK will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.1.0] - Unreleased (Rust v2)
+
+### Added
+- Rust SDK v2 (`sdk/rust`), on par with the other v2 SDKs: async client on `reqwest` + `tokio`, optional `blocking` feature (`hitechcloud_sdk::blocking::HiTechCloud`), `serde` bodies and `thiserror` errors. Base URL presets (`production`, `ote`, `legacy`/`my`) and the shared `HITECHCLOUD_*` environment variables; personal access tokens (`hbuat_...`) or JWT with lazy email/password login, one refresh through `POST /token` on `401` then one retry; two-factor handler or code, typed `Error::TwoFactorRequired` carrying the server challenge; bounded retries (`429` for every method, `502`/`503`/`504` and network errors only for idempotent methods, `Retry-After` honoured up to 30 s, exponential backoff with jitter); typed errors with status, code, message and body; `Paginator`; generic `request`. All 345 methods use the same names as the other v2 SDKs.
+- Rust unit tests with a mocked HTTP server (wiremock) and an optional live read-only test; CI job `rust` (`cargo fmt --check`, `cargo clippy --all-targets --all-features -- -D warnings`, `cargo test --all-features`); release job `crates` that publishes to crates.io only when the `CARGO_REGISTRY_TOKEN` secret exists.
+
+### Changed
+- Rust (breaking): the crate is renamed `hitechcloud_sdk` → `hitechcloud-sdk` (the library is still imported as `hitechcloud_sdk`) and versioned 2.1.0. `Client::new(base_url, token, timeout, retries)` is replaced by `HiTechCloud::new()` / `HiTechCloud::builder()`; resource methods take typed path parameters and bodies, and endpoint paths no longer carry `/api` (the default base URL is now `https://api.hitechcloud.vn/api` instead of `https://api.hitechcloud.vn`).
 
 ### Fixed
+- Rust: path parameters were sent literally (`/service/{id}`), request bodies and query parameters were ignored, and error statuses were not reported as errors.
 - Base URL presets now include the `/api` prefix that the public gateway serves: `production` = `https://api.hitechcloud.vn/api`, `ote` = `https://ote.hitechcloud.vn/api` (TypeScript/JavaScript, Python, Go, PHP, Java, C#, Ruby). Endpoint paths are unchanged (`GET /details`).
 - `legacy` / `my` are now compatibility aliases of `production`: `https://my.hitechcloud.vn/api` is closed to external callers and redirects (308) to `https://api.hitechcloud.vn/api`.
 - README: removed the temporary "use `HITECHCLOUD_API_URL=https://my.hitechcloud.vn/api`" note; `api.hitechcloud.vn` and `ote.hitechcloud.vn` are live.
