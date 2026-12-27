@@ -1,0 +1,22 @@
+name: SwiftPM
+
+# Checks that the root Package.swift (used by Swift Package Manager: repository URL + semver tag) builds.
+# Kiểm Package.swift ở gốc repo (SwiftPM cài bằng URL repo + tag semver) build được.
+on:
+  push:
+    branches: [main]
+    paths: ['Package.swift', 'sdk/swift/**', 'sdks/swift/**', '.github/workflows/swiftpm.yml']
+    tags: ['v*']
+  pull_request:
+    paths: ['Package.swift', 'sdk/swift/**', 'sdks/swift/**', '.github/workflows/swiftpm.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift package describe
+      - run: swift build
