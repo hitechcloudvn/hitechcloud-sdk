@@ -15,7 +15,7 @@ client.login("demo@ote.hitechcloud.vn", "ote-demo-2026", null);     // JWT + ref
 Map<String, Object> raw = client.request("GET", "/details", null, null);
 ```
 
-JWTs are refreshed once on `401` (`POST /token`); a second factor is sent in `code`/`mfa` when the server asks for it. `429` is retried for every method, `502`/`503`/`504` only for GET, honouring `Retry-After`. User-Agent: `hitechcloud-sdk-java/2.0.0`. Docs: <https://developers.hitechcloud.vn/sdk>
+JWTs are refreshed once on `401` (`POST /token`); a second factor is sent in `code`/`mfa` when the server asks for it. `429` is retried for every method, `502`/`503`/`504` only for GET, honouring `Retry-After`. User-Agent: `hitechcloud-sdk-java/2.1.0`. Docs: <https://developers.hitechcloud.vn/sdk>
 
 ## Installation
 

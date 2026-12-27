@@ -7,9 +7,10 @@ Mọi thay đổi đáng chú ý của HiTechCloud SDK sẽ được ghi lại t
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 và dự án tuân theo [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [2.1.0] - Chưa phát hành (Rust v2)
+## [2.1.0] - 2026-12-27
 
 ### Thêm mới
+- PHP: thêm `composer.json` ở gốc repo để cài `hitechcloud/sdk` từ Packagist (`composer require hitechcloud/sdk`). Mọi gói ngôn ngữ đều mang phiên bản 2.1.0.
 - SDK Rust v2 (`sdk/rust`) ngang hàng các SDK v2 khác: client bất đồng bộ trên `reqwest` + `tokio`, feature tuỳ chọn `blocking` (`hitechcloud_sdk::blocking::HiTechCloud`), body dùng `serde`, lỗi dùng `thiserror`. Preset base URL (`production`, `ote`, `legacy`/`my`) và các biến môi trường `HITECHCLOUD_*` chung; token cá nhân (`hbuat_...`) hoặc JWT với đăng nhập email/mật khẩu lười, làm mới một lần qua `POST /token` khi gặp `401` rồi gửi lại một lần; handler hoặc mã hai lớp, lỗi `Error::TwoFactorRequired` mang challenge của máy chủ; thử lại có giới hạn (`429` cho mọi phương thức, `502`/`503`/`504` và lỗi mạng chỉ cho phương thức idempotent, theo `Retry-After` tối đa 30 giây, backoff mũ kèm jitter); lỗi có kiểu gồm status, code, message và body; `Paginator`; hàm `request` tổng quát. Cả 345 phương thức cùng tên với các SDK v2 khác.
 - Test đơn vị Rust với máy chủ HTTP giả lập (wiremock) và test thật chỉ đọc tuỳ chọn; job CI `rust` (`cargo fmt --check`, `cargo clippy --all-targets --all-features -- -D warnings`, `cargo test --all-features`); job phát hành `crates` chỉ đăng lên crates.io khi có secret `CARGO_REGISTRY_TOKEN`.
 

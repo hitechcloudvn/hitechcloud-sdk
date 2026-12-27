@@ -18,7 +18,7 @@ const (
 	// LegacyURL is a compatibility alias of ProductionURL (my.hitechcloud.vn/api now redirects there).
 	LegacyURL = "https://api.hitechcloud.vn/api"
 	// Version of this SDK.
-	Version = "2.0.0"
+	Version = "2.1.0"
 	// UserAgent sent with every request.
 	UserAgent = "hitechcloud-sdk-go/" + Version
 
