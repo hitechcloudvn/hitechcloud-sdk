@@ -7,9 +7,17 @@ Mọi thay đổi đáng chú ý của HiTechCloud SDK sẽ được ghi lại t
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 và dự án tuân theo [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.1.0] - Chưa phát hành (Rust v2)
+
+### Thêm mới
+- SDK Rust v2 (`sdk/rust`) ngang hàng các SDK v2 khác: client bất đồng bộ trên `reqwest` + `tokio`, feature tuỳ chọn `blocking` (`hitechcloud_sdk::blocking::HiTechCloud`), body dùng `serde`, lỗi dùng `thiserror`. Preset base URL (`production`, `ote`, `legacy`/`my`) và các biến môi trường `HITECHCLOUD_*` chung; token cá nhân (`hbuat_...`) hoặc JWT với đăng nhập email/mật khẩu lười, làm mới một lần qua `POST /token` khi gặp `401` rồi gửi lại một lần; handler hoặc mã hai lớp, lỗi `Error::TwoFactorRequired` mang challenge của máy chủ; thử lại có giới hạn (`429` cho mọi phương thức, `502`/`503`/`504` và lỗi mạng chỉ cho phương thức idempotent, theo `Retry-After` tối đa 30 giây, backoff mũ kèm jitter); lỗi có kiểu gồm status, code, message và body; `Paginator`; hàm `request` tổng quát. Cả 345 phương thức cùng tên với các SDK v2 khác.
+- Test đơn vị Rust với máy chủ HTTP giả lập (wiremock) và test thật chỉ đọc tuỳ chọn; job CI `rust` (`cargo fmt --check`, `cargo clippy --all-targets --all-features -- -D warnings`, `cargo test --all-features`); job phát hành `crates` chỉ đăng lên crates.io khi có secret `CARGO_REGISTRY_TOKEN`.
+
+### Thay đổi
+- Rust (phá vỡ tương thích): crate đổi tên `hitechcloud_sdk` → `hitechcloud-sdk` (thư viện vẫn import là `hitechcloud_sdk`), phiên bản 2.1.0. `Client::new(base_url, token, timeout, retries)` được thay bằng `HiTechCloud::new()` / `HiTechCloud::builder()`; phương thức resource nhận tham số đường dẫn và body có kiểu, đường dẫn endpoint không còn `/api` (base URL mặc định nay là `https://api.hitechcloud.vn/api` thay vì `https://api.hitechcloud.vn`).
 
 ### Sửa lỗi
+- Rust: tham số đường dẫn bị gửi nguyên chữ (`/service/{id}`), body và tham số truy vấn bị bỏ qua, mã lỗi HTTP không được báo thành lỗi.
 - Preset base URL nay gồm tiền tố `/api` mà cổng công khai phục vụ: `production` = `https://api.hitechcloud.vn/api`, `ote` = `https://ote.hitechcloud.vn/api` (TypeScript/JavaScript, Python, Go, PHP, Java, C#, Ruby). Đường dẫn endpoint giữ nguyên (`GET /details`).
 - `legacy` / `my` nay là bí danh tương thích của `production`: `https://my.hitechcloud.vn/api` đã đóng với bên ngoài và chuyển hướng 308 sang `https://api.hitechcloud.vn/api`.
 - README: bỏ ghi chú tạm "dùng `HITECHCLOUD_API_URL=https://my.hitechcloud.vn/api`"; `api.hitechcloud.vn` và `ote.hitechcloud.vn` đã chạy.

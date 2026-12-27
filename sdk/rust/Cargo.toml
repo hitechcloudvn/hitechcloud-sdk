@@ -1,13 +1,39 @@
 [package]
-name = "hitechcloud_sdk"
-version = "0.1.0"
+name = "hitechcloud-sdk"
+version = "2.1.0"
 edition = "2021"
-description = "HiTechCloud hitechcloud-sdk SDK for Rust"
+description = "Official Rust SDK for the HiTechCloud User API: presets, PAT/JWT auth with refresh and 2FA, bounded retries, typed errors"
 license = "MIT"
+authors = ["HiTechCloud"]
+repository = "https://github.com/hitechcloudvn/hitechcloud-sdk"
+homepage = "https://developers.hitechcloud.vn/sdk"
+documentation = "https://docs.rs/hitechcloud-sdk"
+readme = "README.md"
+keywords = ["hitechcloud", "api", "sdk", "cloud", "hosting"]
+categories = ["api-bindings", "web-programming::http-client"]
+include = ["src/**/*.rs", "tests/**/*.rs", "README.md", "README.vi.md", "LICENSE", "Cargo.toml"]
+
+[lib]
+name = "hitechcloud_sdk"
+
+[features]
+default = ["default-tls"]
+# TLS backend of reqwest (rustls). Disable default features and pick `native-tls` to use the system TLS.
+default-tls = ["reqwest/default-tls"]
+native-tls = ["reqwest/native-tls"]
+# Synchronous client `hitechcloud_sdk::blocking::HiTechCloud` (runs its own Tokio runtime).
+blocking = ["tokio/rt"]
 
 [dependencies]
-reqwest = { version = "0.12", features = ["json"] }
+reqwest = { version = "0.13", default-features = false, features = ["json", "query", "charset", "http2", "system-proxy"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-tokio = { version = "1", features = ["full"] }
-thiserror = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["time"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }
+wiremock = "0.6"
+
+[package.metadata.docs.rs]
+all-features = true
