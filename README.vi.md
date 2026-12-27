@@ -121,6 +121,43 @@ let client = hitechcloud_sdk::HiTechCloud::new()?; // đọc HITECHCLOUD_API_URL
 let details = client.users.get_details().await?;
 ```
 
+### Kotlin (JVM, Android)
+
+```kotlin
+implementation("vn.hitechcloud:hitechcloud-sdk-kotlin:2.2.0") // GitHub Packages; xem sdk/kotlin
+```
+
+```kotlin
+val api = HiTechCloud(HiTechCloudOptions()) // đọc HITECHCLOUD_API_URL và HITECHCLOUD_TOKEN
+val details = api.users.getDetails()
+```
+
+### Swift (iOS, macOS, Linux)
+
+`Package.swift` nằm ở gốc repo nên SwiftPM lấy gói thẳng theo tag:
+
+```swift
+.package(url: "https://github.com/hitechcloudvn/hitechcloud-sdk.git", from: "2.2.0")
+// .product(name: "HiTechCloudSDK", package: "hitechcloud-sdk")
+```
+
+```swift
+let api = try HiTechCloud(HiTechCloudOptions(token: "hbuat_..."))
+let details = try await api.users.getDetails()
+```
+
+### Dart / Flutter
+
+```yaml
+hitechcloud_sdk:
+  git: { url: https://github.com/hitechcloudvn/hitechcloud-sdk.git, path: sdk/dart, ref: v2.2.0 }
+```
+
+```dart
+final api = HiTechCloud(token: 'hbuat_...');
+final details = await api.users.getDetails();
+```
+
 Java, C# và Ruby theo cùng mô hình; xem từng thư mục trong [`sdk/`](sdk).
 
 ## Ngôn ngữ được hỗ trợ
@@ -134,10 +171,10 @@ Java, C# và Ruby theo cùng mô hình; xem từng thư mục trong [`sdk/`](sdk
 | Ruby | `hitechcloud` (RubyGems) | ✅ v2 (thử lại, làm mới, 2FA) |
 | Java | `vn.hitechcloud:hitechcloud-sdk` (Maven) | ✅ v2 (thử lại, làm mới, 2FA) |
 | C# | `HiTechCloud.SDK` (NuGet) | ✅ v2 (thử lại, làm mới, 2FA) |
-| Kotlin | `vn.hitechcloud:sdk-kotlin` (Maven) | ✅ |
-| Swift | `HiTechCloudSDK` (SPM) | ✅ |
+| Kotlin | `vn.hitechcloud:hitechcloud-sdk-kotlin` (Maven) | ✅ v2 (retry, refresh, 2FA) |
+| Swift | `HiTechCloudSDK` (SwiftPM, root `Package.swift`) | ✅ v2 (retry, refresh, 2FA) |
 | Rust | `hitechcloud-sdk` (crates.io) | ✅ v2 (thử lại, làm mới, 2FA) |
-| Dart/Flutter | `hitechcloud_sdk` (pub.dev) | ✅ |
+| Dart/Flutter | `hitechcloud_sdk` (pub.dev) | ✅ v2 (retry, refresh, 2FA) |
 | R | `hitechcloudsdk` (CRAN) | ✅ |
 | Julia | `HiTechCloudSDK.jl` | ✅ |
 | Clojure | `hitechcloud/sdk` (Clojars) | ✅ |

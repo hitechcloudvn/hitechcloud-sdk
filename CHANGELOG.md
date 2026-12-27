@@ -7,6 +7,18 @@ All notable changes to the HiTechCloud SDK will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.0] - 2026-12-27
+
+### Added
+- Kotlin SDK v2 (`sdk/kotlin`, `vn.hitechcloud:hitechcloud-sdk-kotlin`): JVM 8+ and Android, coroutines (`suspend`), kotlinx.serialization `JsonObject` results, OkHttp transport (pluggable `HttpEngine`), `Flow` pagination. Published to GitHub Packages with `GITHUB_TOKEN` and to Maven Central when the `MAVEN_CENTRAL_*` / `MAVEN_GPG_*` secrets exist.
+- Swift SDK v2 (`sdk/swift`, product `HiTechCloudSDK`): async/await on `URLSession` (pluggable `HTTPTransport`), no dependencies, iOS 15+, macOS 12+, tvOS 15+, watchOS 8+ and Linux; `Session` is an actor; `AsyncThrowingStream` pagination. `Package.swift` moved to the repository root so SwiftPM resolves the package from a git tag (`.package(url: "https://github.com/hitechcloudvn/hitechcloud-sdk.git", from: "2.2.0")`).
+- Dart SDK v2 (`sdk/dart`, `hitechcloud_sdk`): pure Dart on `package:http`, null safe, works with Flutter (web included); `Stream` pagination. pub.dev automated publishing runs when the `PUB_DEV_ENABLED` variable is `true`.
+- All three are on par with the other v2 SDKs: base URL presets and the `HITECHCLOUD_*` environment variables, personal access tokens (`hbuat_...`, never refreshed) or JWT with lazy email/password login, a two-factor code or handler (typed two-factor-required error carrying the challenge), one refresh through `POST /token` on `401` then one retry, bounded retries (`429` for every method, `502`/`503`/`504` and network errors only for GET/HEAD, `Retry-After` honoured up to 30 s), typed errors with status, code, message and body. All 345 methods use the same names as the other v2 SDKs (generated from `sdk/nodejs/scripts/endpoints.json`).
+- Unit tests with a mocked HTTP layer (MockWebServer, a mock `HTTPTransport`, `MockClient`), one call per endpoint; CI jobs `kotlin` (Gradle, JDK 17 and 21), `swift-macos`, `swift-linux` and `dart` (`dart analyze`, `dart test`).
+
+### Changed
+- Kotlin, Swift and Dart replace the earlier unfinished stubs (artifact `vn.hitechcloud:hitechcloud-sdk-kotlin`, Swift module `HiTechCloudSDK`, Dart package `hitechcloud_sdk`, all versioned 2.2.0). The other language packages are unchanged and stay at 2.1.0.
+
 ## [2.1.0] - 2026-12-27
 
 ### Added

@@ -7,6 +7,18 @@ Mọi thay đổi đáng chú ý của HiTechCloud SDK sẽ được ghi lại t
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 và dự án tuân theo [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.0] - 2026-12-27
+
+### Thêm mới
+- SDK Kotlin v2 (`sdk/kotlin`, `vn.hitechcloud:hitechcloud-sdk-kotlin`): JVM 8+ và Android, coroutines (`suspend`), kết quả `JsonObject` của kotlinx.serialization, truyền tải OkHttp (thay được qua `HttpEngine`), phân trang bằng `Flow`. Đăng lên GitHub Packages bằng `GITHUB_TOKEN`, lên Maven Central khi có secret `MAVEN_CENTRAL_*` / `MAVEN_GPG_*`.
+- SDK Swift v2 (`sdk/swift`, product `HiTechCloudSDK`): async/await trên `URLSession` (thay được qua `HTTPTransport`), không phụ thuộc gói ngoài, iOS 15+, macOS 12+, tvOS 15+, watchOS 8+ và Linux; `Session` là actor; phân trang bằng `AsyncThrowingStream`. `Package.swift` chuyển lên gốc repo để SwiftPM lấy gói theo tag git.
+- SDK Dart v2 (`sdk/dart`, `hitechcloud_sdk`): Dart thuần trên `package:http`, null safety, dùng được với Flutter (kể cả web); phân trang bằng `Stream`. Tự đăng pub.dev khi biến `PUB_DEV_ENABLED` là `true`.
+- Cả ba ngang các SDK v2 khác: preset base URL và biến môi trường `HITECHCLOUD_*`, token cá nhân (`hbuat_...`, không làm mới) hoặc JWT với đăng nhập lười bằng email/mật khẩu, mã hoặc hàm xử lý xác thực hai lớp, làm mới một lần qua `POST /token` khi gặp `401` rồi gọi lại một lần, thử lại có giới hạn (`429` mọi phương thức; `502`/`503`/`504` và lỗi mạng chỉ GET/HEAD; tôn trọng `Retry-After` tối đa 30 giây), lỗi có kiểu. Đủ 345 phương thức, cùng tên với các SDK v2 khác.
+- Test đơn vị với lớp HTTP giả, mỗi endpoint một lần gọi; job CI `kotlin` (Gradle, JDK 17 và 21), `swift-macos`, `swift-linux`, `dart`.
+
+### Thay đổi
+- Kotlin, Swift và Dart thay các bản khung chưa hoàn thiện trước đây (mọi gói ba ngôn ngữ này mang số 2.2.0). Các ngôn ngữ khác giữ nguyên 2.1.0.
+
 ## [2.1.0] - 2026-12-27
 
 ### Thêm mới

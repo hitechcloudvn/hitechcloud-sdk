@@ -1,70 +1,58 @@
 > **English** | [Tiếng Việt](README.vi.md)
 
-# HiTechCloud hitechcloud-sdk — Swift SDK
+# HiTechCloud SDK for Swift
 
-> **Status:** Planned — contributions welcome!
+Official Swift SDK for the HiTechCloud User API: 345 methods in 38 resources, the same names as the other `hitechcloud-sdk` languages. async/await on `URLSession`, no dependencies. iOS 15+, macOS 12+, tvOS 15+, watchOS 8+ and Linux (Swift 5.9+).
 
-## Installation
+## Install (Swift Package Manager)
+
+`Package.swift` sits at the root of the `hitechcloud-sdk` repository (sources in `sdk/swift/`), so the package resolves straight from a git tag:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/hitechcloudvn/hitechcloud-sdk.git", from: "1.0.0")
+    .package(url: "https://github.com/hitechcloudvn/hitechcloud-sdk.git", from: "2.2.0"),
+],
+targets: [
+    .target(name: "App", dependencies: [.product(name: "HiTechCloudSDK", package: "hitechcloud-sdk")]),
 ]
 ```
 
-## Quick Start
+Xcode: File > Add Package Dependencies > `https://github.com/hitechcloudvn/hitechcloud-sdk.git`, product `HiTechCloudSDK`.
+
+## Quick start
 
 ```swift
 import HiTechCloudSDK
 
-let client = Client(baseUrl: "https://api.hitechcloud.vn", token: "your-token")
-let result = try client.affiliate.getSummary()
-print(result)
+// Personal access token from my.hitechcloud.vn (or HITECHCLOUD_TOKEN)
+let api = try HiTechCloud(HiTechCloudOptions(token: "hbuat_..."))
+let me = try await api.users.getDetails()
+print(me["client"]?["email"]?.stringValue ?? "")
+for try await ticket in api.paginate("/tickets", itemsKey: "tickets", perPage: 50) {
+    print(ticket)
+}
 ```
 
-## Resources
+Results are `JSONValue` (subscripts plus `stringValue`, `intValue`, `arrayValue`, ...). Test environment: `HiTechCloudOptions(baseURL: "ote")` or `HITECHCLOUD_API_URL=ote`.
 
-| Resource | Description | Methods |
-|----------|-------------|---------|
-| `affiliate` | Affiliate: affiliate program management | 6 |
-| `affiliatesAdvanced` | AffiliatesAdvanced: advanced affiliate management with client_id | 14 |
-| `aiFactory` | HiTechCloud AI Factory: templates, instances, SSH keys, volumes, clusters | 36 |
-| `auth` | Account Authentication: login, logout, token refresh, signup, password reset | 6 |
-| `bareMetal` | Bare Metal & Colocation: reinstall, diagnostics, rescue, server info, IPs, VLANs, power | 21 |
-| `billing` | Billing & Contracts: balance, invoices, payment methods | 6 |
-| `cart` | Cart: shopping cart management | 6 |
-| `cephS3` | Ceph S3: S3 connection, credentials, usage, buckets, sub-users, key rotation | 11 |
-| `cloudGpu` | Cloud GPU: GPU instance management | 6 |
-| `cloudInstance` | Cloud Instance: full VM lifecycle management | 25 |
-| `cloudService` | Cloud Service: VM shutdown, reset, hostname, IP pools, networks, interfaces | 10 |
-| `cloudVm` | Cloud Virtual Machine: upgrade, resources, templates, ISO, boot, PXE | 9 |
-| `collocation` | Collocation Services: PDU port management | 3 |
-| `contacts` | Contacts: manage account contacts | 5 |
-| `dns` | DNS: zones and records management for services | 8 |
-| `dnsManage` | DNS Manage: domain DNS records, DNSSEC, nameserver registration | 10 |
-| `domains` | Domains: WHOIS, nameservers, EPP, registration, contact, email forwarding | 22 |
-| `emailMfaV2` | EmailMfaV2: email-based MFA management | 6 |
-| `hosting` | Hosting Services: reinstall, status, bandwidth, reset | 6 |
-| `ipam` | HiTechCloudIPAM: IP addresses, subnets, reverse DNS | 4 |
-| `locationV2` | LocationV2: countries, states, cities lookup | 4 |
-| `networkServices` | Network Services: IP addresses and reverse DNS for services | 3 |
-| `notifications` | Notifications: manage notification preferences | 3 |
-| `partner` | Partner: partner program, tiers, pricing, customers, earnings, wallet, payouts, leads, referral, rates | 13 |
-| `passkeyV2` | PasskeyV2: passkey-based MFA management | 6 |
-| `pmg` | HiTechCloudPMG: mail filtering configuration and management | 4 |
-| `proxmox` | HiTechCloudProxmox: machine status, power, VMs, IPs, backups, snapshots, bandwidth | 10 |
-| `proxmoxBackup` | Proxmox Backup: PBS connection, credentials, usage, snapshots, groups, password, token | 9 |
-| `serviceStatus` | Service Status: list and manage service statuses | 2 |
-| `services` | Services: list, details, cancel, renew, billing cycle | 9 |
-| `ssl` | SSL Certificates: list, order, download certificates | 6 |
-| `support` | Support: tickets, departments, news, knowledgebase | 13 |
-| `urlShortener` | URL Shortener: shorten URLs, manage links, stats | 6 |
-| `users` | User Profile: view/update account details, logs | 3 |
-| `vcloudstack` | vCloudStack Public Cloud: rescue, unrescue, console, usage | 4 |
-| `virtualizor` | Virtualizor: VPS management via Virtualizor panel | 4 |
-| `vneidekyc` | VNeIDEKYC: eKYC identity verification and organization verification | 16 |
-| `willExpired` | WillExpired: expiring services and domains management | 10 |
+## Authentication
 
-## License
+1. Personal access token (`hbuat_...`, recommended): `token:` or `HITECHCLOUD_TOKEN`. Never refreshed.
+2. Email and password: `username:`/`password:` (or `HITECHCLOUD_USERNAME`/`HITECHCLOUD_PASSWORD`); the client logs in on the first request. Second factor: `twoFactorCode: "123456"` or `onTwoFactor: { challenge in try await askUser() }`; without either the error kind is `.twoFactorRequired`.
+3. A JWT plus `refreshToken:`: refreshed once on 401 via `POST /token`, then the call is retried once.
 
-MIT
+`api.login(...)`, `api.refresh()`, `api.logout()` (clears stored tokens) and `api.setToken(...)` are available. Keep tokens in the Keychain, not in `UserDefaults`.
+
+## Errors and retries
+
+Every failure is a `HiTechCloudError` with `kind` (`.authentication`, `.twoFactorRequired`, `.authorization`, `.notFound`, `.validation`, `.rateLimit`, `.server`, `.api`, `.network`, `.timeout`, `.configuration`), `status`, `code`, `message`, `body`, `headers` and `retryAfter`. 429 is retried for every method and 502/503/504 and network errors only for GET/HEAD, up to 3 times, honouring `Retry-After` (at most 30 s per wait).
+
+## Any endpoint
+
+```swift
+try await api.request("GET", "/invoices", RequestOptions(query: ["page": 0]))
+```
+
+## Development
+
+CI runs `swift build` and `swift test` (mock transport) on macOS and Linux from the repository root. Generated by the private hitechcloud-sdk-generator from `sdk/nodejs/scripts/endpoints.json`; do not edit by hand.

@@ -2,7 +2,7 @@ name: Publish packages
 
 # Publishes the packages found in this repository at a version tag. Every step first checks whether
 # that version is already on the registry and skips it, so re-running is safe.
-#   GitHub Packages (GITHUB_TOKEN, always): npm @hitechcloudvn, Maven, NuGet, RubyGems
+#   GitHub Packages (GITHUB_TOKEN, always): npm @hitechcloudvn, Maven (pom.xml and Gradle maven-publish), NuGet, RubyGems
 #   npm (registry.npmjs.org): trusted publishing (OIDC) once configured, or NPM_TOKEN for the first release
 #   PyPI: trusted publishing (OIDC, environment "pypi"); skipped quietly until the pending publisher exists
 #   NuGet / RubyGems / Maven Central: skipped quietly until NUGET_API_KEY / RUBYGEMS_API_KEY /
@@ -43,6 +43,7 @@ jobs:
       npm: ${{ steps.p.outputs.npm }}
       pypi: ${{ steps.p.outputs.pypi }}
       maven: ${{ steps.p.outputs.maven }}
+      gradle: ${{ steps.p.outputs.gradle }}
       nuget: ${{ steps.p.outputs.nuget }}
       gem: ${{ steps.p.outputs.gem }}
       go: ${{ steps.p.outputs.go }}
@@ -77,6 +78,7 @@ jobs:
                   npm.append(str(pathlib.Path(f).parent))
           pypi = [str(pathlib.Path(f).parent) for f in find("pyproject.toml") if "[project]" in pathlib.Path(f).read_text() or "[tool.poetry]" in pathlib.Path(f).read_text()]
           maven = [str(pathlib.Path(f).parent) for f in find("pom.xml")]
+          gradle = [str(pathlib.Path(f).parent) for f in find("build.gradle.kts") if "maven-publish" in pathlib.Path(f).read_text()]
           nuget = [f for f in find("*.csproj") if "Test" not in pathlib.Path(f).name and "<IsPackable>false" not in pathlib.Path(f).read_text()
                    and "Microsoft.VSSDK" not in pathlib.Path(f).read_text() and "<OutputType>Exe" not in pathlib.Path(f).read_text()]
           gem = find("*.gemspec")
@@ -89,13 +91,13 @@ jobs:
                   go.append({"dir": d, "module": m.group(1)})
           root = prefix == ""
           if not root:  # a "<dir>/vX.Y.Z" tag only concerns the Go module in <dir>
-              npm = pypi = maven = nuget = gem = pub = []
+              npm = pypi = maven = gradle = nuget = gem = pub = []
               go = [g for g in go if g["dir"] == prefix]
           with open(os.environ["GITHUB_OUTPUT"], "a") as o:
               o.write(f"version={version}\nroot={'true' if root else 'false'}\n")
-              for k, v in dict(npm=npm, pypi=pypi, maven=maven, nuget=nuget, gem=gem, go=go, pub=pub).items():
+              for k, v in dict(npm=npm, pypi=pypi, maven=maven, gradle=gradle, nuget=nuget, gem=gem, go=go, pub=pub).items():
                   o.write(f"{k}={json.dumps(v)}\n")
-              print(json.dumps(dict(tag=tag, version=version, npm=npm, pypi=pypi, maven=maven, nuget=nuget, gem=gem, go=go, pub=pub), indent=1))
+              print(json.dumps(dict(tag=tag, version=version, npm=npm, pypi=pypi, maven=maven, gradle=gradle, nuget=nuget, gem=gem, go=go, pub=pub), indent=1))
 
   go-proxy:
     needs: plan
@@ -308,6 +310,95 @@ jobs:
             exit 1
           fi
           echo "Maven (GitHub Packages): $g:$a:$v" >> "$GITHUB_STEP_SUMMARY"
+
+  gradle-github:
+    needs: plan
+    if: needs.plan.outputs.gradle != '[]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        dir: ${{ fromJSON(needs.plan.outputs.gradle) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - name: Publish to GitHub Packages (Gradle maven-publish)
+        working-directory: ${{ matrix.dir }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          g=$(sed -n 's/^group = "\(.*\)"/\1/p' build.gradle.kts | head -1); v=$(sed -n 's/^version = "\(.*\)"/\1/p' build.gradle.kts | head -1)
+          a=$(sed -n 's/.*artifactId = "\(.*\)"/\1/p' build.gradle.kts | head -1)
+          url="https://maven.pkg.github.com/$GITHUB_REPOSITORY/$(echo "$g" | tr . /)/$a/$v/$a-$v.pom"
+          if [ "$(curl -s -o /dev/null -w '%{http_code}' -u "x:$GITHUB_TOKEN" "$url")" = 200 ]; then echo "$g:$a:$v already on GitHub Packages - skipped"; exit 0; fi
+          set -o pipefail
+          if ! gradle --no-daemon publishMavenPublicationToGitHubPackagesRepository 2>&1 | tee /tmp/gradle.log; then
+            grep -q -E '409|Conflict' /tmp/gradle.log && { echo "$g:$a:$v already on GitHub Packages (409) - skipped"; exit 0; }
+            exit 1
+          fi
+          echo "Maven (GitHub Packages): $g:$a:$v" >> "$GITHUB_STEP_SUMMARY"
+
+  gradle-central:
+    needs: plan
+    if: needs.plan.outputs.gradle != '[]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        dir: ${{ fromJSON(needs.plan.outputs.gradle) }}
+    env:
+      MAVEN_CENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+      MAVEN_CENTRAL_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+      MAVEN_GPG_PRIVATE_KEY: ${{ secrets.MAVEN_GPG_PRIVATE_KEY }}
+      MAVEN_GPG_PASSPHRASE: ${{ secrets.MAVEN_GPG_PASSPHRASE }}
+    steps:
+      - if: env.MAVEN_CENTRAL_USERNAME == '' || env.MAVEN_GPG_PRIVATE_KEY == ''
+        run: echo "::notice::MAVEN_CENTRAL_* / MAVEN_GPG_* secrets not set - Gradle artifact not published to Maven Central"
+      - uses: actions/checkout@v4
+        if: env.MAVEN_CENTRAL_USERNAME != '' && env.MAVEN_GPG_PRIVATE_KEY != ''
+        with:
+          ref: ${{ env.TAG }}
+      - uses: actions/setup-java@v4
+        if: env.MAVEN_CENTRAL_USERNAME != '' && env.MAVEN_GPG_PRIVATE_KEY != ''
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        if: env.MAVEN_CENTRAL_USERNAME != '' && env.MAVEN_GPG_PRIVATE_KEY != ''
+        with:
+          gradle-version: '8.11.1'
+      - name: Build, sign and upload a bundle to the Central Portal
+        if: env.MAVEN_CENTRAL_USERNAME != '' && env.MAVEN_GPG_PRIVATE_KEY != ''
+        working-directory: ${{ matrix.dir }}
+        run: |
+          set -euo pipefail
+          g=$(sed -n 's/^group = "\(.*\)"/\1/p' build.gradle.kts | head -1); v=$(sed -n 's/^version = "\(.*\)"/\1/p' build.gradle.kts | head -1)
+          a=$(sed -n 's/.*artifactId = "\(.*\)"/\1/p' build.gradle.kts | head -1)
+          if [ "$(curl -s -o /dev/null -w '%{http_code}' "https://repo1.maven.org/maven2/$(echo "$g" | tr . /)/$a/$v/$a-$v.pom")" = 200 ]; then echo "$g:$a:$v already on Maven Central - skipped"; exit 0; fi
+          gradle --no-daemon publishMavenPublicationToStagingRepository
+          echo "$MAVEN_GPG_PRIVATE_KEY" | gpg --batch --import
+          d="build/staging-repo/$(echo "$g" | tr . /)/$a/$v"
+          for f in "$d"/*.jar "$d"/*.pom "$d"/*.module; do
+            gpg --batch --yes --pinentry-mode loopback --passphrase "$MAVEN_GPG_PASSPHRASE" -ab "$f"
+          done
+          (cd build/staging-repo && zip -qr ../central-bundle.zip . -x '*maven-metadata*')
+          auth=$(printf '%s:%s' "$MAVEN_CENTRAL_USERNAME" "$MAVEN_CENTRAL_PASSWORD" | base64 -w0)
+          curl -fsS -X POST -H "Authorization: Bearer $auth" -F "bundle=@build/central-bundle.zip" \
+            "https://central.sonatype.com/api/v1/publisher/upload?publishingType=AUTOMATIC&name=$a-$v"
+          echo "Maven Central: $g:$a:$v uploaded" >> "$GITHUB_STEP_SUMMARY"
 
   maven-central:
     needs: plan

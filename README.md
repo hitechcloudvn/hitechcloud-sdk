@@ -121,6 +121,43 @@ let client = hitechcloud_sdk::HiTechCloud::new()?; // reads HITECHCLOUD_API_URL 
 let details = client.users.get_details().await?;
 ```
 
+### Kotlin (JVM, Android)
+
+```kotlin
+implementation("vn.hitechcloud:hitechcloud-sdk-kotlin:2.2.0") // GitHub Packages; see sdk/kotlin
+```
+
+```kotlin
+val api = HiTechCloud(HiTechCloudOptions()) // reads HITECHCLOUD_API_URL and HITECHCLOUD_TOKEN
+val details = api.users.getDetails()
+```
+
+### Swift (iOS, macOS, Linux)
+
+`Package.swift` is at the repository root, so SwiftPM resolves the package from a tag:
+
+```swift
+.package(url: "https://github.com/hitechcloudvn/hitechcloud-sdk.git", from: "2.2.0")
+// .product(name: "HiTechCloudSDK", package: "hitechcloud-sdk")
+```
+
+```swift
+let api = try HiTechCloud(HiTechCloudOptions(token: "hbuat_..."))
+let details = try await api.users.getDetails()
+```
+
+### Dart / Flutter
+
+```yaml
+hitechcloud_sdk:
+  git: { url: https://github.com/hitechcloudvn/hitechcloud-sdk.git, path: sdk/dart, ref: v2.2.0 }
+```
+
+```dart
+final api = HiTechCloud(token: 'hbuat_...');
+final details = await api.users.getDetails();
+```
+
 Java, C# and Ruby follow the same model; see each folder under [`sdk/`](sdk).
 
 ## Supported Languages
@@ -134,10 +171,10 @@ Java, C# and Ruby follow the same model; see each folder under [`sdk/`](sdk).
 | Ruby | `hitechcloud` (RubyGems) | ✅ v2 (retry, refresh, 2FA) |
 | Java | `vn.hitechcloud:hitechcloud-sdk` (Maven) | ✅ v2 (retry, refresh, 2FA) |
 | C# | `HiTechCloud.SDK` (NuGet) | ✅ v2 (retry, refresh, 2FA) |
-| Kotlin | `vn.hitechcloud:sdk-kotlin` (Maven) | ✅ |
-| Swift | `HiTechCloudSDK` (SPM) | ✅ |
+| Kotlin | `vn.hitechcloud:hitechcloud-sdk-kotlin` (Maven) | ✅ v2 (retry, refresh, 2FA) |
+| Swift | `HiTechCloudSDK` (SwiftPM, root `Package.swift`) | ✅ v2 (retry, refresh, 2FA) |
 | Rust | `hitechcloud-sdk` (crates.io) | ✅ v2 (retry, refresh, 2FA) |
-| Dart/Flutter | `hitechcloud_sdk` (pub.dev) | ✅ |
+| Dart/Flutter | `hitechcloud_sdk` (pub.dev) | ✅ v2 (retry, refresh, 2FA) |
 | R | `hitechcloudsdk` (CRAN) | ✅ |
 | Julia | `HiTechCloudSDK.jl` | ✅ |
 | Clojure | `hitechcloud/sdk` (Clojars) | ✅ |

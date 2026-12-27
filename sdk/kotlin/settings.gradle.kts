@@ -1,1 +1,1 @@
-rootProject.name = "hitechcloud-sdk"
+rootProject.name = "hitechcloud-sdk-kotlin"
