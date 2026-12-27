@@ -1,83 +1,45 @@
-//! HiTechCloud hitechcloud-sdk SDK for Rust
+//! Official Rust SDK for the [HiTechCloud User API](https://developers.hitechcloud.vn/user-api).
+//!
+//! * Base URL presets: `production` (default, `https://api.hitechcloud.vn/api`), `ote`
+//!   (`https://ote.hitechcloud.vn/api`), `legacy` / `my` (alias of production).
+//! * Environment variables: `HITECHCLOUD_API_URL`, `HITECHCLOUD_TOKEN`,
+//!   `HITECHCLOUD_REFRESH_TOKEN`, `HITECHCLOUD_USERNAME` / `HITECHCLOUD_PASSWORD`.
+//! * Personal access tokens (`hbuat_...`, recommended) or JWT; lazy password login, one refresh
+//!   with `POST /token` on `401`, two-factor step.
+//! * Bounded retries: `429` for every method, `502`/`503`/`504` and network errors only for
+//!   idempotent methods; `Retry-After` honoured up to 30 s, otherwise exponential backoff with
+//!   jitter.
+//! * Typed errors ([`Error`], [`ApiError`]) and a [`Paginator`].
+//! * A blocking client behind the `blocking` feature.
+//!
+//! ```no_run
+//! use hitechcloud_sdk::HiTechCloud;
+//!
+//! # async fn run() -> hitechcloud_sdk::Result<()> {
+//! let client = HiTechCloud::builder().token("hbuat_...").build()?;
+//! let services = client.services.list(&[]).await?;
+//! let vms = client.cloud_instance.list(12345).await?;
+//! # let _ = (services, vms);
+//! # Ok(()) }
+//! ```
+#![warn(missing_docs)]
 
-pub mod client;
-pub mod http_client;
-pub mod affiliate;
-pub mod affiliates_advanced;
-pub mod ai_factory;
-pub mod auth;
-pub mod bare_metal;
-pub mod billing;
-pub mod cart;
-pub mod ceph_s3;
-pub mod cloud_gpu;
-pub mod cloud_instance;
-pub mod cloud_service;
-pub mod cloud_vm;
-pub mod collocation;
-pub mod contacts;
-pub mod dns;
-pub mod dns_manage;
-pub mod domains;
-pub mod email_mfa_v2;
-pub mod hosting;
-pub mod ipam;
-pub mod location_v2;
-pub mod network_services;
-pub mod notifications;
-pub mod partner;
-pub mod passkey_v2;
-pub mod pmg;
-pub mod proxmox;
-pub mod proxmox_backup;
-pub mod service_status;
-pub mod services;
-pub mod ssl;
-pub mod support;
-pub mod url_shortener;
-pub mod users;
-pub mod vcloudstack;
-pub mod virtualizor;
-pub mod vneidekyc;
-pub mod will_expired;
+#[cfg(feature = "blocking")]
+pub mod blocking;
+mod client;
+mod config;
+mod error;
+mod pagination;
+pub mod resources;
+mod transport;
 
-pub use client::Client;
-pub use http_client::HttpClient;
-pub use affiliate::AffiliateResource;
-pub use affiliates_advanced::AffiliatesAdvancedResource;
-pub use ai_factory::AiFactoryResource;
-pub use auth::AuthResource;
-pub use bare_metal::BareMetalResource;
-pub use billing::BillingResource;
-pub use cart::CartResource;
-pub use ceph_s3::CephS3Resource;
-pub use cloud_gpu::CloudGpuResource;
-pub use cloud_instance::CloudInstanceResource;
-pub use cloud_service::CloudServiceResource;
-pub use cloud_vm::CloudVmResource;
-pub use collocation::CollocationResource;
-pub use contacts::ContactsResource;
-pub use dns::DnsResource;
-pub use dns_manage::DnsManageResource;
-pub use domains::DomainsResource;
-pub use email_mfa_v2::EmailMfaV2Resource;
-pub use hosting::HostingResource;
-pub use ipam::IpamResource;
-pub use location_v2::LocationV2Resource;
-pub use network_services::NetworkServicesResource;
-pub use notifications::NotificationsResource;
-pub use partner::PartnerResource;
-pub use passkey_v2::PasskeyV2Resource;
-pub use pmg::PmgResource;
-pub use proxmox::ProxmoxResource;
-pub use proxmox_backup::ProxmoxBackupResource;
-pub use service_status::ServiceStatusResource;
-pub use services::ServicesResource;
-pub use ssl::SSLResource;
-pub use support::SupportResource;
-pub use url_shortener::UrlShortenerResource;
-pub use users::UsersResource;
-pub use vcloudstack::VCloudStackResource;
-pub use virtualizor::VirtualizorResource;
-pub use vneidekyc::VNeIdeKycResource;
-pub use will_expired::WillExpiredResource;
+pub use client::HiTechCloud;
+pub use config::{
+    resolve_base_url, ClientBuilder, TwoFactorHandler, ENV_API_URL, ENV_PASSWORD,
+    ENV_REFRESH_TOKEN, ENV_TOKEN, ENV_USERNAME, LEGACY_URL, OTE_URL, PRESETS, PRODUCTION_URL,
+    USER_AGENT, VERSION,
+};
+pub use error::{ApiError, Error, ErrorKind, Result};
+pub use pagination::{Paginator, MAX_PAGES};
+pub use reqwest::Method;
+pub use transport::parse_retry_after;

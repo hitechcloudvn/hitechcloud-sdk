@@ -110,6 +110,17 @@ $client = new HiTechCloud\SDK\HiTechCloud(); // đọc HITECHCLOUD_API_URL và H
 $services = $client->services->list();
 ```
 
+### Rust
+
+```toml
+hitechcloud-sdk = "2.1"   # features = ["blocking"] cho client đồng bộ
+```
+
+```rust
+let client = hitechcloud_sdk::HiTechCloud::new()?; // đọc HITECHCLOUD_API_URL và HITECHCLOUD_TOKEN
+let details = client.users.get_details().await?;
+```
+
 Java, C# và Ruby theo cùng mô hình; xem từng thư mục trong [`sdk/`](sdk).
 
 ## Ngôn ngữ được hỗ trợ
@@ -125,7 +136,7 @@ Java, C# và Ruby theo cùng mô hình; xem từng thư mục trong [`sdk/`](sdk
 | C# | `HiTechCloud.SDK` (NuGet) | ✅ v2 (thử lại, làm mới, 2FA) |
 | Kotlin | `vn.hitechcloud:sdk-kotlin` (Maven) | ✅ |
 | Swift | `HiTechCloudSDK` (SPM) | ✅ |
-| Rust | `hitechcloud-sdk` (crates.io) | ✅ |
+| Rust | `hitechcloud-sdk` (crates.io) | ✅ v2 (thử lại, làm mới, 2FA) |
 | Dart/Flutter | `hitechcloud_sdk` (pub.dev) | ✅ |
 | R | `hitechcloudsdk` (CRAN) | ✅ |
 | Julia | `HiTechCloudSDK.jl` | ✅ |
@@ -178,6 +189,7 @@ cd sdk/nodejs && npm install && npm run lint && npm test
 cd sdk/python && pip install -e ".[dev]" && ruff check . && pytest
 cd sdk/go && go vet ./... && go test ./...
 cd sdk/php && composer install && vendor/bin/phpunit
+cd sdk/rust && cargo fmt --check && cargo clippy --all-targets --all-features -- -D warnings && cargo test --all-features
 ```
 
 Kiểm thử thật (chỉ đọc) chỉ chạy khi có `HITECHCLOUD_TOKEN` (hoặc `HITECHCLOUD_USERNAME`/`HITECHCLOUD_PASSWORD`); CI bỏ qua.

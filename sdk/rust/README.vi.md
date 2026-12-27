@@ -1,71 +1,155 @@
 > [English](README.md) | **Tiếng Việt**
 
-# HiTechCloud hitechcloud-sdk — Rust SDK
+# HiTechCloud SDK cho Rust
 
-> **Trạng thái:** Dự kiến — hoan nghênh đóng góp!
+SDK Rust chính thức cho [HiTechCloud User API](https://developers.hitechcloud.vn/user-api). Tài liệu: <https://developers.hitechcloud.vn/sdk>
+
+Bất đồng bộ (`reqwest` + `tokio`), có thêm client đồng bộ (blocking) tuỳ chọn. Rust bản stable.
 
 ## Cài đặt
 
 ```toml
 [dependencies]
-hitechcloud_sdk = "0.1.0"
+hitechcloud-sdk = "2.1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+# Client đồng bộ:
+# hitechcloud-sdk = { version = "2.1", features = ["blocking"] }
 ```
+
+Trong lúc crate chưa đăng lên crates.io, dùng trực tiếp kho Git:
+
+```toml
+hitechcloud-sdk = { git = "https://github.com/hitechcloudvn/hitechcloud-sdk" }
+```
+
+Thư viện được import với tên `hitechcloud_sdk`.
+
+| Feature | Mặc định | Ý nghĩa |
+|---------|----------|---------|
+| `default-tls` | có | TLS qua `rustls` (mặc định của reqwest) |
+| `native-tls` | không | TLS của hệ điều hành (dùng cùng `default-features = false`) |
+| `blocking` | không | `hitechcloud_sdk::blocking::HiTechCloud`, client đồng bộ |
+
+## Base URL
+
+| Preset | URL |
+|--------|-----|
+| `production` (mặc định) | `https://api.hitechcloud.vn/api` |
+| `ote` | `https://ote.hitechcloud.vn/api` (sandbox, tài khoản demo `demo@ote.hitechcloud.vn` / `ote-demo-2026`) |
+| `legacy` / `my` | `https://api.hitechcloud.vn/api` (bí danh tương thích của `production`) |
+
+Tiền tố `/api` nằm trong base URL; đường dẫn không lặp lại nó. `https://my.hitechcloud.vn/api` đã đóng với bên ngoài và chuyển hướng 308 sang `https://api.hitechcloud.vn/api`; nhiều thư viện HTTP bỏ header `Authorization` khi theo chuyển hướng, hãy dùng các preset ở trên.
+Thông tin xác thực (token, mật khẩu, refresh token) chỉ được gửi qua `https://`, hoặc qua `http://` tới host loopback (`localhost`, `127.0.0.0/8`, `::1`, dùng cho mock cục bộ); với mọi base URL `http://` khác, client trả `Error::Config` thay vì gửi chúng.
+Biến môi trường: `HITECHCLOUD_API_URL`, `HITECHCLOUD_TOKEN`, `HITECHCLOUD_REFRESH_TOKEN`, `HITECHCLOUD_USERNAME`, `HITECHCLOUD_PASSWORD`.
 
 ## Bắt đầu nhanh
 
-```rust
-use hitechcloud_sdk::Client;
+Tạo token cá nhân tại my.hitechcloud.vn → **API & MCP**.
+
+```rust,no_run
+use hitechcloud_sdk::{HiTechCloud, Method};
+use serde_json::json;
 
 #[tokio::main]
-async fn main() {
-    let client = Client::new(Some("https://api.hitechcloud.vn"), Some("your-token".to_string()), Some(30), Some(3));
-    let result = client.affiliate.get_summary(None).await.unwrap();
-    println!("{:?}", result);
+async fn main() -> hitechcloud_sdk::Result<()> {
+    // 1. Token cá nhân (khuyên dùng): đọc HITECHCLOUD_API_URL và HITECHCLOUD_TOKEN
+    let client = HiTechCloud::new()?;
+    // hoặc chỉ định rõ
+    let client = HiTechCloud::builder().base_url("production").token("hbuat_...").build()?;
+
+    let details = client.users.get_details().await?;
+    let services = client.services.list(&[("status", "Active")]).await?;
+    let vms = client.cloud_instance.list(12345).await?;
+    client.cloud_instance.reboot(12345, 678).await?;
+    client.support.create_ticket(&json!({"dept_id": 1, "subject": "Hello", "body": "..."})).await?;
+
+    // Gọi endpoint bất kỳ, không có tiền tố /api
+    let balance = client.request(Method::GET, "/balance", None::<&()>, &[]).await?;
+
+    // Phân trang (?page=N&perpage=M, trang đếm từ 0)
+    let mut pages = client.paginate("/tickets", "tickets").per_page(50);
+    while let Some(items) = pages.next_page().await? {
+        for ticket in items {
+            println!("{}", ticket["subject"]);
+        }
+    }
+    println!("{details} {services} {vms} {balance}");
+    Ok(())
 }
 ```
 
-## Tài nguyên
+Mọi phương thức trả về `serde_json::Value`; chuyển sang kiểu của bạn bằng `serde_json::from_value`. Body nhận bất kỳ kiểu nào cài `serde::Serialize`.
 
-| Tài nguyên | Mô tả | Phương thức |
-|----------|-------------|---------|
-| `affiliate` | Affiliate: quản lý chương trình affiliate | 6 |
-| `affiliatesAdvanced` | AffiliatesAdvanced: quản lý affiliate nâng cao với client_id | 14 |
-| `aiFactory` | HiTechCloud AI Factory: templates, instances, khóa SSH, volumes, clusters | 36 |
-| `auth` | Xác thực tài khoản: đăng nhập, đăng xuất, làm mới token, đăng ký, đặt lại mật khẩu | 6 |
-| `bareMetal` | Bare Metal & Colocation: cài đặt lại, chẩn đoán, rescue, thông tin server, IPs, VLANs, nguồn | 21 |
-| `billing` | Thanh toán & Hợp đồng: số dư, hóa đơn, phương thức thanh toán | 6 |
-| `cart` | Cart: quản lý giỏ hàng | 6 |
-| `cephS3` | Ceph S3: kết nối S3, credentials, lưu lượng sử dụng, buckets, sub-users, xoay khóa | 11 |
-| `cloudGpu` | Cloud GPU: quản lý GPU instance | 6 |
-| `cloudInstance` | Cloud Instance: quản lý toàn bộ vòng đời VM | 25 |
-| `cloudService` | Cloud Service: tắt VM, reset, hostname, IP pools, networks, interfaces | 10 |
-| `cloudVm` | Cloud Virtual Machine: nâng cấp, tài nguyên, templates, ISO, boot, PXE | 9 |
-| `collocation` | Dịch vụ Collocation: quản lý cổng PDU | 3 |
-| `contacts` | Contacts: quản lý liên hệ của tài khoản | 5 |
-| `dns` | DNS: quản lý zones và records cho các dịch vụ | 8 |
-| `dnsManage` | DNS Manage: DNS records của domain, DNSSEC, đăng ký nameserver | 10 |
-| `domains` | Domains: WHOIS, nameservers, EPP, đăng ký, liên hệ, chuyển tiếp email | 22 |
-| `emailMfaV2` | EmailMfaV2: quản lý MFA dựa trên email | 6 |
-| `hosting` | Dịch vụ Hosting: cài đặt lại, trạng thái, băng thông, reset | 6 |
-| `ipam` | HiTechCloudIPAM: địa chỉ IP, subnets, reverse DNS | 4 |
-| `locationV2` | LocationV2: tra cứu quốc gia, bang/tỉnh, thành phố | 4 |
-| `networkServices` | Dịch vụ Network: địa chỉ IP và reverse DNS cho các dịch vụ | 3 |
-| `notifications` | Notifications: quản lý tùy chọn thông báo | 3 |
-| `partner` | Partner: chương trình đối tác, tiers, giá, khách hàng, thu nhập, ví, payouts, leads, referral, tỷ giá | 13 |
-| `passkeyV2` | PasskeyV2: quản lý MFA dựa trên passkey | 6 |
-| `pmg` | HiTechCloudPMG: cấu hình và quản lý lọc email | 4 |
-| `proxmox` | HiTechCloudProxmox: trạng thái máy, nguồn, VMs, IPs, backups, snapshots, băng thông | 10 |
-| `proxmoxBackup` | Proxmox Backup: kết nối PBS, credentials, lưu lượng sử dụng, snapshots, groups, mật khẩu, token | 9 |
-| `serviceStatus` | Service Status: liệt kê và quản lý trạng thái dịch vụ | 2 |
-| `services` | Services: danh sách, chi tiết, hủy, gia hạn, chu kỳ thanh toán | 9 |
-| `ssl` | Chứng chỉ SSL: liệt kê, đặt mua, tải chứng chỉ | 6 |
-| `support` | Support: tickets, phòng ban, tin tức, knowledgebase | 13 |
-| `urlShortener` | URL Shortener: rút gọn URL, quản lý links, thống kê | 6 |
-| `users` | Hồ sơ người dùng: xem/cập nhật thông tin tài khoản, logs | 3 |
-| `vcloudstack` | vCloudStack Public Cloud: rescue, unrescue, console, lưu lượng sử dụng | 4 |
-| `virtualizor` | Virtualizor: quản lý VPS qua bảng điều khiển Virtualizor | 4 |
-| `vneidekyc` | VNeIDEKYC: xác minh danh tính eKYC và xác minh tổ chức | 16 |
-| `willExpired` | WillExpired: quản lý dịch vụ và domain sắp hết hạn | 10 |
+## Xác thực
+
+```rust,ignore
+use hitechcloud_sdk::HiTechCloud;
+
+// 2. Email + mật khẩu: client đăng nhập lười ở lần gọi đầu tiên
+let ote = HiTechCloud::builder()
+    .sandbox()
+    .credentials("demo@ote.hitechcloud.vn", "ote-demo-2026")
+    .build()?;
+
+// 3. Hai lớp: handler nhận challenge của máy chủ và trả về mã (hoặc None)
+let client = HiTechCloud::builder()
+    .credentials("you@example.com", "password")
+    .two_factor(|_challenge| Some(read_code()))
+    .build()?;
+// hoặc truyền mã trực tiếp
+client.login_with_code("you@example.com", "password", "123456").await?;
+```
+
+Token cá nhân (`hbuat_...`) không bao giờ được làm mới. JWT lấy từ `/login` được làm mới một lần khi gặp `401` qua `POST /token`, rồi yêu cầu được gửi lại một lần. `logout()` xoá token đã lưu.
+
+## Lỗi và thử lại
+
+```rust,ignore
+use hitechcloud_sdk::{Error, ErrorKind};
+
+match client.services.get(1).await {
+    Ok(service) => println!("{service}"),
+    Err(Error::TwoFactorRequired(e)) => println!("2FA needed: {}", e.data),
+    Err(err) if err.kind() == Some(ErrorKind::RateLimit) => {
+        println!("retry after {:?} s", err.retry_after())
+    }
+    Err(Error::Api(e)) => println!("HTTP {} {:?} {} {}", e.status, e.code, e.message, e.body),
+    Err(Error::Network { timeout, message, .. }) => println!("network (timeout={timeout}): {message}"),
+    Err(err) => println!("{err}"),
+}
+```
+
+`ErrorKind`: `Authentication` (401), `Authorization` (403), `NotFound` (404), `Validation` (400/422), `RateLimit` (429), `Server` (5xx), `Other`.
+
+`429` được thử lại với mọi method; `502`/`503`/`504`/lỗi mạng chỉ thử lại với `GET`/`HEAD`/`OPTIONS`; tôn trọng `Retry-After` (nếu không có thì backoff luỹ thừa kèm jitter), tối đa `max_retries` lần và không bao giờ chờ lâu hơn trần thời gian chờ.
+
+## Client đồng bộ
+
+```rust,ignore
+let client = hitechcloud_sdk::blocking::HiTechCloud::new()?; // feature "blocking"
+let balance = client.billing.get_balance()?;
+let tickets = client.paginate("/tickets", "tickets").collect_all()?;
+```
+
+Client này tự chạy một runtime Tokio một luồng: không dùng nó bên trong một runtime bất đồng bộ.
+
+## Tuỳ chọn builder
+
+`base_url`, `sandbox`, `token`, `refresh_token`, `credentials`, `two_factor`, `timeout` (30 s), `max_retries` (3), `retry_base_delay` (500 ms), `max_retry_delay` (30 s), `user_agent`, `http_client`, `ignore_env`; sau đó gọi `build()` hoặc `build_blocking()`.
+
+## Nhóm endpoint
+
+`auth`, `users`, `services`, `domains`, `dns_manage`, `dns`, `ssl`, `billing`, `support`, `contacts`, `cart`, `notifications`, `affiliate`, `affiliates_advanced`, `cloud_gpu`, `virtualizor`, `cloud_service`, `network_services`, `service_status`, `bare_metal`, `collocation`, `vcloudstack`, `hosting`, `location_v2`, `cloud_instance`, `cloud_vm`, `ai_factory`, `passkey_v2`, `email_mfa_v2`, `vneidekyc`, `will_expired`, `url_shortener`, `proxmox_backup`, `ceph_s3`, `pmg`, `proxmox`, `ipam`, `partner` (345 phương thức, cùng tên với các SDK v2 khác).
+
+## Phát triển
+
+```bash
+cargo fmt --check
+cargo clippy --all-targets --all-features -- -D warnings
+cargo test --all-features
+```
+
+Bài kiểm thử chỉ đọc với API thật (`tests/live.rs`) chỉ chạy khi đặt `HITECHCLOUD_TOKEN` hoặc `HITECHCLOUD_USERNAME`/`HITECHCLOUD_PASSWORD`.
 
 ## Giấy phép
 
