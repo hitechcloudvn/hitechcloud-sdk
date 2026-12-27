@@ -71,7 +71,7 @@ và dự án tuân theo [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Thay đổi
 - Chuyển kho lưu trữ sang tổ chức `hitechcloudvn` trên GitHub và GitLab
-- Chuẩn hoá đường dẫn module Go thành `github.com/hitechcloudvn/hitechcloud-sdk/sdk/go`
+- Chuẩn hoá đường dẫn module Go thành `github.com/hitechcloudvn/hitechcloud-sdk/sdk/go/v2`
 - Trỏ tham chiếu SDK Julia, Objective-C và Swift về monorepo
 - Chuẩn hoá tác giả commit thành Nguyễn Thanh An (thanhan92f1)
 

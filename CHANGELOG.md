@@ -71,7 +71,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - Moved repositories to the `hitechcloudvn` organization on GitHub and GitLab
-- Normalized Go module path to `github.com/hitechcloudvn/hitechcloud-sdk/sdk/go`
+- Normalized Go module path to `github.com/hitechcloudvn/hitechcloud-sdk/sdk/go/v2`
 - Pointed Julia, Objective-C, and Swift SDK references to the monorepo
 - Standardized commit authorship to Nguyễn Thanh An (thanhan92f1)
 

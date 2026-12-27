@@ -9,7 +9,7 @@ Go 1.21+, standard library only.
 ## Installation
 
 ```bash
-go get github.com/hitechcloudvn/hitechcloud-sdk/sdk/go
+go get github.com/hitechcloudvn/hitechcloud-sdk/sdk/go/v2
 ```
 
 ## Base URL
@@ -28,7 +28,7 @@ Environment: `HITECHCLOUD_API_URL`, `HITECHCLOUD_TOKEN`, `HITECHCLOUD_REFRESH_TO
 Create a personal access token at my.hitechcloud.vn → **API & MCP**.
 
 ```go
-import hitechcloud "github.com/hitechcloudvn/hitechcloud-sdk/sdk/go"
+import hitechcloud "github.com/hitechcloudvn/hitechcloud-sdk/sdk/go/v2"
 
 // 1. Personal access token (recommended): reads HITECHCLOUD_API_URL and HITECHCLOUD_TOKEN
 client, err := hitechcloud.NewClient()
