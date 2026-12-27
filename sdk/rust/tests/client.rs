@@ -9,6 +9,8 @@ use serde_json::{json, Value};
 use wiremock::matchers::{body_partial_json, header, method, path, query_param};
 use wiremock::{Mock, MockServer, Request, ResponseTemplate};
 
+mod common;
+
 fn builder(server: &MockServer) -> ClientBuilder {
     HiTechCloud::builder()
         .ignore_env()
@@ -188,11 +190,12 @@ async fn retries_429_for_post_and_honours_the_cap() {
 
 #[tokio::test]
 async fn lazy_login_and_single_refresh_on_401() {
+    let f = common::fake();
     let server = MockServer::start().await;
     Mock::given(method("POST"))
         .and(path("/login"))
         .and(body_partial_json(
-            json!({"username": "user@example.com", "password": "pw"}),
+            json!({"username": f.username, "password": f.password}),
         ))
         .respond_with(
             ResponseTemplate::new(200).set_body_json(json!({"token": "jwt-1", "refresh": "r-1"})),
@@ -222,7 +225,7 @@ async fn lazy_login_and_single_refresh_on_401() {
         .mount(&server)
         .await;
     let client = builder(&server)
-        .credentials("user@example.com", "pw")
+        .credentials(&f.username, &f.password)
         .build()
         .unwrap();
     assert!(
@@ -282,12 +285,12 @@ async fn refresh_does_not_loop_and_pat_is_never_refreshed() {
     );
 }
 
-async fn two_factor_server() -> MockServer {
+async fn two_factor_server(code: &str) -> MockServer {
     let server = MockServer::start().await;
     Mock::given(method("POST"))
         .and(path("/login"))
         .and(body_partial_json(
-            json!({"code": "123456", "mfa": "123456", "mfa_token": "c-1"}),
+            json!({"code": code, "mfa": code, "mfa_token": "c-1"}),
         ))
         .respond_with(ResponseTemplate::new(200).set_body_json(json!({"token": "jwt-mfa"})))
         .mount(&server)
@@ -305,30 +308,32 @@ async fn two_factor_server() -> MockServer {
 
 #[tokio::test]
 async fn two_factor_handler_code_and_typed_error() {
-    let server = two_factor_server().await;
+    let f = common::fake();
+    let server = two_factor_server(&f.code).await;
     let seen = Arc::new(AtomicUsize::new(0));
     let seen2 = seen.clone();
+    let handler_code = f.code.clone();
     let client = builder(&server)
         .two_factor(move |challenge: &Value| {
             assert_eq!(challenge["mfa_token"], "c-1");
             seen2.fetch_add(1, Ordering::SeqCst);
-            Some("123456".to_string())
+            Some(handler_code.clone())
         })
         .build()
         .unwrap();
-    client.login("user@example.com", "pw").await.unwrap();
+    client.login(&f.username, &f.password).await.unwrap();
     assert_eq!(client.token(), "jwt-mfa");
     assert_eq!(seen.load(Ordering::SeqCst), 1);
 
     let client = builder(&server).build().unwrap();
     client
-        .login_with_code("user@example.com", "pw", "123456")
+        .login_with_code(&f.username, &f.password, &f.code)
         .await
         .unwrap();
     assert_eq!(client.token(), "jwt-mfa");
 
     let client = builder(&server).build().unwrap();
-    let err = client.login("user@example.com", "pw").await.unwrap_err();
+    let err = client.login(&f.username, &f.password).await.unwrap_err();
     assert!(matches!(err, Error::TwoFactorRequired(_)));
     assert_eq!(err.two_factor_challenge().unwrap()["mfa_token"], "c-1");
     assert!(client.token().is_empty());
@@ -512,4 +517,28 @@ fn invalid_base_url_is_rejected() {
         .build()
         .unwrap();
     assert_eq!(client.base_url(), "https://ote.hitechcloud.vn/api");
+}
+
+#[tokio::test]
+async fn credentials_are_not_sent_over_plain_http() {
+    let f = common::fake();
+    let err = HiTechCloud::builder()
+        .ignore_env()
+        .base_url("http://api.example.test/api")
+        .credentials(&f.username, &f.password)
+        .build()
+        .unwrap_err();
+    assert!(matches!(err, Error::Config(_)), "{err:?}");
+
+    // Built without credentials, then given some: refused before anything is sent.
+    let client = HiTechCloud::builder()
+        .ignore_env()
+        .base_url("http://api.example.test/api")
+        .build()
+        .unwrap();
+    let err = client.login(&f.username, &f.password).await.unwrap_err();
+    assert!(matches!(err, Error::Config(_)), "{err:?}");
+    client.set_token(f.password.clone());
+    let err = client.users.get_details().await.unwrap_err();
+    assert!(matches!(err, Error::Config(_)), "{err:?}");
 }

@@ -16,6 +16,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - Rust (breaking): the crate is renamed `hitechcloud_sdk` → `hitechcloud-sdk` (the library is still imported as `hitechcloud_sdk`) and versioned 2.1.0. `Client::new(base_url, token, timeout, retries)` is replaced by `HiTechCloud::new()` / `HiTechCloud::builder()`; resource methods take typed path parameters and bodies, and endpoint paths no longer carry `/api` (the default base URL is now `https://api.hitechcloud.vn/api` instead of `https://api.hitechcloud.vn`).
 
+### Security
+- Rust: credentials (token, password, refresh token) are never sent over plain `http://` except to loopback hosts (`localhost`, `127.0.0.0/8`, `::1`); the client returns `Error::Config` instead. Test credentials are generated at run time.
+
 ### Fixed
 - Rust: path parameters were sent literally (`/service/{id}`), request bodies and query parameters were ignored, and error statuses were not reported as errors.
 - Base URL presets now include the `/api` prefix that the public gateway serves: `production` = `https://api.hitechcloud.vn/api`, `ote` = `https://ote.hitechcloud.vn/api` (TypeScript/JavaScript, Python, Go, PHP, Java, C#, Ruby). Endpoint paths are unchanged (`GET /details`).

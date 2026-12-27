@@ -47,6 +47,33 @@ pub fn resolve_base_url(value: Option<&str>) -> Result<String> {
     resolve_with(value, &env_var)
 }
 
+pub(crate) const INSECURE_URL_MESSAGE: &str =
+    "refusing to send credentials over plain http:// to a non-loopback host: use https:// \
+     (http:// is accepted only for localhost, 127.0.0.0/8 and ::1)";
+
+/// Whether credentials (token, password, refresh token) may be sent to this base URL:
+/// any `https://` URL, or `http://` to a loopback host (localhost, 127.0.0.0/8, ::1).
+pub(crate) fn allows_credentials(base_url: &str) -> bool {
+    let Ok(url) = reqwest::Url::parse(base_url) else {
+        return false;
+    };
+    match url.scheme() {
+        "https" => true,
+        "http" => {
+            let host = url.host_str().unwrap_or_default();
+            let host = host.trim_start_matches('[').trim_end_matches(']');
+            if host.eq_ignore_ascii_case("localhost")
+                || host.to_ascii_lowercase().ends_with(".localhost")
+            {
+                return true;
+            }
+            host.parse::<std::net::IpAddr>()
+                .is_ok_and(|ip| ip.is_loopback())
+        }
+        _ => false,
+    }
+}
+
 pub(crate) fn env_var(name: &str) -> Option<String> {
     std::env::var(name)
         .ok()
@@ -240,6 +267,11 @@ impl ClientBuilder {
             ),
             None => (String::new(), String::new()),
         };
+        let has_credentials =
+            !token.is_empty() || !refresh_token.is_empty() || !password.is_empty();
+        if has_credentials && !allows_credentials(&base_url) {
+            return Err(Error::Config(INSECURE_URL_MESSAGE.to_string()));
+        }
         let user_agent = match self.user_agent {
             Some(s) if !s.trim().is_empty() => format!("{USER_AGENT} {}", s.trim()),
             _ => USER_AGENT.to_string(),
@@ -297,6 +329,41 @@ mod tests {
         ));
         assert_eq!(PRODUCTION_URL, "https://api.hitechcloud.vn/api");
         assert_eq!(OTE_URL, "https://ote.hitechcloud.vn/api");
+    }
+
+    #[test]
+    fn credentials_need_https_or_loopback() {
+        for ok in [
+            "https://api.example.test/api",
+            "http://localhost:8080",
+            "http://LOCALHOST",
+            "http://app.localhost/api",
+            "http://127.0.0.1:1",
+            "http://127.10.20.30",
+            "http://[::1]:9000/api",
+        ] {
+            assert!(allows_credentials(ok), "{ok}");
+        }
+        for bad in [
+            "http://api.example.test/api",
+            "http://192.0.2.10/api",
+            "http://[2001:db8::1]/api",
+            "http://localhost.example.test",
+        ] {
+            assert!(!allows_credentials(bad), "{bad}");
+        }
+        let none = env_of(&[]);
+        let err = ClientBuilder::default()
+            .base_url("http://api.example.test/api")
+            .token("hbuat_x")
+            .settings(&none)
+            .err()
+            .expect("plain http with a token is refused");
+        assert!(matches!(err, Error::Config(m) if m.contains("https://")));
+        assert!(ClientBuilder::default()
+            .base_url("http://api.example.test/api")
+            .settings(&none)
+            .is_ok());
     }
 
     #[test]

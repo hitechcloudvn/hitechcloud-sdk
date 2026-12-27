@@ -8,8 +8,11 @@ use serde_json::json;
 use wiremock::matchers::{header, method, path, query_param};
 use wiremock::{Mock, MockServer, ResponseTemplate};
 
+mod common;
+
 #[test]
 fn blocking_client_calls_resources_and_paginates() {
+    let f = common::fake();
     // The mock server runs on its own runtime; the blocking client runs its own as well.
     let rt = tokio::runtime::Runtime::new().unwrap();
     let server =
@@ -49,7 +52,7 @@ fn blocking_client_calls_resources_and_paginates() {
     let client = blocking::HiTechCloud::builder()
         .ignore_env()
         .base_url(server.uri())
-        .credentials("user@example.com", "pw")
+        .credentials(&f.username, &f.password)
         .retry_base_delay(Duration::from_millis(1))
         .build_blocking()
         .unwrap();

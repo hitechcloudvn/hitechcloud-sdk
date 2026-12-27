@@ -16,6 +16,9 @@ và dự án tuân theo [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 ### Thay đổi
 - Rust (phá vỡ tương thích): crate đổi tên `hitechcloud_sdk` → `hitechcloud-sdk` (thư viện vẫn import là `hitechcloud_sdk`), phiên bản 2.1.0. `Client::new(base_url, token, timeout, retries)` được thay bằng `HiTechCloud::new()` / `HiTechCloud::builder()`; phương thức resource nhận tham số đường dẫn và body có kiểu, đường dẫn endpoint không còn `/api` (base URL mặc định nay là `https://api.hitechcloud.vn/api` thay vì `https://api.hitechcloud.vn`).
 
+### Bảo mật
+- Rust: thông tin xác thực (token, mật khẩu, refresh token) không bao giờ được gửi qua `http://` thường, trừ host loopback (`localhost`, `127.0.0.0/8`, `::1`); client trả `Error::Config` thay vì gửi. Thông tin đăng nhập dùng trong test được sinh lúc chạy.
+
 ### Sửa lỗi
 - Rust: tham số đường dẫn bị gửi nguyên chữ (`/service/{id}`), body và tham số truy vấn bị bỏ qua, mã lỗi HTTP không được báo thành lỗi.
 - Preset base URL nay gồm tiền tố `/api` mà cổng công khai phục vụ: `production` = `https://api.hitechcloud.vn/api`, `ote` = `https://ote.hitechcloud.vn/api` (TypeScript/JavaScript, Python, Go, PHP, Java, C#, Ruby). Đường dẫn endpoint giữ nguyên (`GET /details`).

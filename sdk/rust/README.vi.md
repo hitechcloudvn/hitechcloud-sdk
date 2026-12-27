@@ -39,6 +39,7 @@ Thư viện được import với tên `hitechcloud_sdk`.
 | `legacy` / `my` | `https://api.hitechcloud.vn/api` (bí danh tương thích của `production`) |
 
 Tiền tố `/api` nằm trong base URL; đường dẫn không lặp lại nó. `https://my.hitechcloud.vn/api` đã đóng với bên ngoài và chuyển hướng 308 sang `https://api.hitechcloud.vn/api`; nhiều thư viện HTTP bỏ header `Authorization` khi theo chuyển hướng, hãy dùng các preset ở trên.
+Thông tin xác thực (token, mật khẩu, refresh token) chỉ được gửi qua `https://`, hoặc qua `http://` tới host loopback (`localhost`, `127.0.0.0/8`, `::1`, dùng cho mock cục bộ); với mọi base URL `http://` khác, client trả `Error::Config` thay vì gửi chúng.
 Biến môi trường: `HITECHCLOUD_API_URL`, `HITECHCLOUD_TOKEN`, `HITECHCLOUD_REFRESH_TOKEN`, `HITECHCLOUD_USERNAME`, `HITECHCLOUD_PASSWORD`.
 
 ## Bắt đầu nhanh
