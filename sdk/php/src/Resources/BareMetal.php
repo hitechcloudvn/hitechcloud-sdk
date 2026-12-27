@@ -161,7 +161,11 @@ class BareMetal extends BaseResource
      */
     public function powerAction(int $serviceId, string $action): array
     {
-        return $this->http->post('/service/' . $serviceId . '/power/' . $action);
+        $routes = ['reboot' => 'reboot', 'poweroff' => 'poweroff', 'off' => 'poweroff', 'poweron' => 'poweron', 'on' => 'poweron'];
+        if (!isset($routes[$action])) {
+            throw new \InvalidArgumentException('Unsupported power action: ' . $action);
+        }
+        return $this->http->post('/service/' . $serviceId . '/' . $routes[$action]);
     }
 
     /**

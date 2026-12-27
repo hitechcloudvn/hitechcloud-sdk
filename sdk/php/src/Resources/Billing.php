@@ -25,7 +25,7 @@ class Billing extends BaseResource
      */
     public function getInvoice(int $invoiceId): array
     {
-        return $this->http->get('/invoice/' . $serviceId);
+        return $this->http->get('/invoice/' . $invoiceId);
     }
 
     /**
@@ -33,7 +33,7 @@ class Billing extends BaseResource
      */
     public function applyCredit(int $invoiceId, array $data): array
     {
-        return $this->http->post('/invoice/' . $serviceId . '/credit', $data);
+        return $this->http->post('/invoice/' . $invoiceId . '/credit', $data);
     }
 
     /**
