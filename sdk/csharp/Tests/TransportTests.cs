@@ -39,8 +39,8 @@ namespace HiTechCloud.SDK.Tests
         [Fact]
         public void ResolvesPresets()
         {
-            Assert.Equal("https://ote.hitechcloud.vn", HiTechCloudClient.ResolveBaseUrl("ote"));
-            Assert.Equal("https://my.hitechcloud.vn/api", HiTechCloudClient.ResolveBaseUrl("legacy"));
+            Assert.Equal("https://ote.hitechcloud.vn/api", HiTechCloudClient.ResolveBaseUrl("ote"));
+            Assert.Equal("https://api.hitechcloud.vn/api", HiTechCloudClient.ResolveBaseUrl("legacy"));
             Assert.Equal("https://example.test/api", HiTechCloudClient.ResolveBaseUrl("https://example.test/api/"));
             Assert.Throws<ArgumentException>(() => HiTechCloudClient.ResolveBaseUrl("nope"));
         }
@@ -50,7 +50,7 @@ namespace HiTechCloud.SDK.Tests
         {
             var h = new StubHandler().Reply(200, "{\"ticket\":{}}");
             await Client(h).Support.TicketAsync("42");
-            Assert.Equal("https://my.hitechcloud.vn/api/tickets/42", h.Requests[0].RequestUri!.ToString());
+            Assert.Equal("https://api.hitechcloud.vn/api/tickets/42", h.Requests[0].RequestUri!.ToString());
             Assert.Equal("Bearer hbuat_x", h.Requests[0].Headers.Authorization!.ToString());
             Assert.StartsWith("hitechcloud-sdk-csharp/", h.Requests[0].Headers.UserAgent.ToString());
         }
@@ -87,7 +87,7 @@ namespace HiTechCloud.SDK.Tests
             await c.LoginAsync("u@example.com", "p");
             var details = await c.RequestAsync("GET", "/details");
             Assert.True(details.ContainsKey("client"));
-            Assert.Equal("https://my.hitechcloud.vn/api/token?refresh_token=r1", h.Requests[2].RequestUri!.ToString());
+            Assert.Equal("https://api.hitechcloud.vn/api/token?refresh_token=r1", h.Requests[2].RequestUri!.ToString());
             Assert.Equal("Bearer jwt2", h.Requests[3].Headers.Authorization!.ToString());
             Assert.Equal("r2", c.Http.RefreshToken);
         }

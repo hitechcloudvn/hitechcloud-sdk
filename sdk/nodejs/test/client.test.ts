@@ -47,13 +47,13 @@ function makeClient(fetch: import("../src/http").FetchLike, extra: Record<string
 
 describe("base URL", () => {
   it("defaults to production", () => {
-    assert.equal(resolveBaseUrl(), "https://api.hitechcloud.vn");
+    assert.equal(resolveBaseUrl(), "https://api.hitechcloud.vn/api");
   });
 
   it("resolves presets and custom URLs", () => {
-    assert.equal(resolveBaseUrl("ote"), "https://ote.hitechcloud.vn");
-    assert.equal(resolveBaseUrl("legacy"), "https://my.hitechcloud.vn/api");
-    assert.equal(resolveBaseUrl("MY"), "https://my.hitechcloud.vn/api");
+    assert.equal(resolveBaseUrl("ote"), "https://ote.hitechcloud.vn/api");
+    assert.equal(resolveBaseUrl("legacy"), "https://api.hitechcloud.vn/api");
+    assert.equal(resolveBaseUrl("MY"), "https://api.hitechcloud.vn/api");
     assert.equal(resolveBaseUrl("https://example.test/api/"), "https://example.test/api");
     assert.equal(resolveBaseUrl(`https://example.test/api${"/".repeat(10_000)}`), "https://example.test/api");
     assert.throws(() => resolveBaseUrl("nope"));
@@ -65,15 +65,15 @@ describe("base URL", () => {
     const { fetch, calls } = mockFetch([{ body: { client: { id: 1 } } }]);
     const c = new HiTechCloud({ fetch });
     await c.users.getDetails();
-    assert.equal(calls[0]?.url, "https://ote.hitechcloud.vn/details");
+    assert.equal(calls[0]?.url, "https://ote.hitechcloud.vn/api/details");
     assert.equal(calls[0]?.headers.Authorization, "Bearer hbuat_env");
   });
 
   it("joins paths without an /api prefix for every preset", async () => {
     for (const [preset, expected] of [
-      ["production", "https://api.hitechcloud.vn/tickets/42"],
-      ["ote", "https://ote.hitechcloud.vn/tickets/42"],
-      ["legacy", "https://my.hitechcloud.vn/api/tickets/42"],
+      ["production", "https://api.hitechcloud.vn/api/tickets/42"],
+      ["ote", "https://ote.hitechcloud.vn/api/tickets/42"],
+      ["legacy", "https://api.hitechcloud.vn/api/tickets/42"],
     ] as const) {
       const { fetch, calls } = mockFetch([{ body: {} }]);
       await new HiTechCloud({ baseUrl: preset, token: "t", fetch }).support.getTicket(42);
@@ -86,7 +86,7 @@ describe("base URL", () => {
     const c = makeClient(fetch);
     await c.support.listTickets({ page: 2, status: undefined });
     await c.services.setLabel(7, { label: "web" });
-    assert.equal(calls[0]?.url, "https://my.hitechcloud.vn/api/tickets?page=2");
+    assert.equal(calls[0]?.url, "https://api.hitechcloud.vn/api/tickets?page=2");
     assert.equal(calls[1]?.method, "POST");
     assert.deepEqual(calls[1]?.body, { label: "web" });
     assert.match(calls[0]?.headers["User-Agent"] ?? "", /^hitechcloud-sdk-node\/\d+\.\d+\.\d+/);
@@ -175,7 +175,7 @@ describe("authentication", () => {
     assert.deepEqual(calls[0]?.body, { username: "u@example.com", password: "p" });
     assert.equal(calls[0]?.headers.Authorization, undefined);
     assert.equal(calls[1]?.headers.Authorization, "Bearer jwt1");
-    assert.equal(calls[2]?.url, "https://my.hitechcloud.vn/api/token?refresh_token=r1");
+    assert.equal(calls[2]?.url, "https://api.hitechcloud.vn/api/token?refresh_token=r1");
     assert.equal(calls[3]?.headers.Authorization, "Bearer jwt2");
     assert.equal(c.refreshToken, "r2");
   });
@@ -249,13 +249,13 @@ describe("errors and pagination", () => {
     for await (const item of makeClient(fetch).paginate("/tickets", { itemsKey: "tickets" })) items.push(item);
     assert.deepEqual(items, [{ id: 1 }, { id: 2 }, { id: 3 }]);
     assert.equal(calls.length, 3);
-    assert.equal(calls[0]?.url, "https://my.hitechcloud.vn/api/tickets?page=0");
+    assert.equal(calls[0]?.url, "https://api.hitechcloud.vn/api/tickets?page=0");
 
     const lastPage = mockFetch([{ body: { tickets: [{ id: 1 }], page: { current: 0, total: 1 } } }]);
     const one = [];
     for await (const item of makeClient(lastPage.fetch).paginate("/tickets", { itemsKey: "tickets", perPage: 50 })) one.push(item);
     assert.equal(one.length, 1);
-    assert.equal(lastPage.calls[0]?.url, "https://my.hitechcloud.vn/api/tickets?page=0&perpage=50");
+    assert.equal(lastPage.calls[0]?.url, "https://api.hitechcloud.vn/api/tickets?page=0&perpage=50");
 
     const repeated = mockFetch([{ body: { tickets: [{ id: 1 }] } }, { body: { tickets: [{ id: 1 }] } }]);
     const seen = [];

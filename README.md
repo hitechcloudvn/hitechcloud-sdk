@@ -13,13 +13,13 @@ Documentation: <https://developers.hitechcloud.vn/sdk>
 
 | Preset | Base URL | Use |
 |--------|----------|-----|
-| `production` (default) | `https://api.hitechcloud.vn` | Your real account |
-| `ote` | `https://ote.hitechcloud.vn` | Sandbox with sample data (public demo account below) |
-| `legacy` (alias `my`) | `https://my.hitechcloud.vn/api` | Portal API path that works today |
+| `production` (default) | `https://api.hitechcloud.vn/api` | Your real account |
+| `ote` | `https://ote.hitechcloud.vn/api` | Sandbox with sample data (public demo account below) |
+| `legacy` (alias `my`) | `https://api.hitechcloud.vn/api` | Kept for compatibility; same as `production` |
 
-Endpoint paths never include an `/api` prefix: `GET /details` becomes `https://api.hitechcloud.vn/details` or `https://my.hitechcloud.vn/api/details`.
+The `/api` prefix is part of the base URL, so endpoint paths never repeat it: `GET /details` becomes `https://api.hitechcloud.vn/api/details`.
 
-> **Until `api.hitechcloud.vn` and `ote.hitechcloud.vn` are opened, set `HITECHCLOUD_API_URL=https://my.hitechcloud.vn/api`** (or the preset `legacy`).
+> `https://my.hitechcloud.vn/api` is closed to external callers and redirects (308) to `https://api.hitechcloud.vn/api`; HTTP clients often drop `Authorization` on redirects, so use the presets above.
 
 Every v2 SDK reads the same environment variables:
 
@@ -48,7 +48,7 @@ Public OTE demo account (sandbox only): `demo@ote.hitechcloud.vn` / `ote-demo-20
 ## Quick start
 
 ```bash
-export HITECHCLOUD_API_URL=https://my.hitechcloud.vn/api   # until api.hitechcloud.vn opens
+export HITECHCLOUD_API_URL=https://api.hitechcloud.vn/api   # OTE: https://ote.hitechcloud.vn/api
 export HITECHCLOUD_TOKEN=hbuat_xxx                          # my.hitechcloud.vn → API & MCP
 curl -s "$HITECHCLOUD_API_URL/details" -H "Authorization: Bearer $HITECHCLOUD_TOKEN"
 ```
@@ -136,7 +136,7 @@ Java, C# and Ruby follow the same model; see each folder under [`sdk/`](sdk).
 | PowerShell | `HiTechCloud.SDK` | ✅ |
 | C (libcurl) | `libhitechcloud` | ✅ |
 
-The other languages are community-grade ports of the v1 surface; their endpoint paths may still carry the old `/api` prefix (use the `legacy` URL without `/api` with them, or prefer one of the v2 SDKs).
+The other languages are community-grade ports of the v1 surface; their endpoint paths may still carry the old `/api` prefix (use them with base URL `https://api.hitechcloud.vn`, without `/api`, or prefer one of the v2 SDKs).
 
 ## API Groups
 

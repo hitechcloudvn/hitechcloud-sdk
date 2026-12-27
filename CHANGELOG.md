@@ -7,6 +7,13 @@ All notable changes to the HiTechCloud SDK will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- Base URL presets now include the `/api` prefix that the public gateway serves: `production` = `https://api.hitechcloud.vn/api`, `ote` = `https://ote.hitechcloud.vn/api` (TypeScript/JavaScript, Python, Go, PHP, Java, C#, Ruby). Endpoint paths are unchanged (`GET /details`).
+- `legacy` / `my` are now compatibility aliases of `production`: `https://my.hitechcloud.vn/api` is closed to external callers and redirects (308) to `https://api.hitechcloud.vn/api`.
+- README: removed the temporary "use `HITECHCLOUD_API_URL=https://my.hitechcloud.vn/api`" note; `api.hitechcloud.vn` and `ote.hitechcloud.vn` are live.
+
 ## [2.0.0] - 2026-12-27
 
 ### Breaking changes

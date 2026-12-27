@@ -5,9 +5,9 @@ import vn.hitechcloud.sdk.resources.*;
 import java.util.Map;
 
 public class HiTechCloudClient {
-    public static final String PRODUCTION_URL = "https://api.hitechcloud.vn";
-    public static final String OTE_URL = "https://ote.hitechcloud.vn";
-    public static final String LEGACY_URL = "https://my.hitechcloud.vn/api";
+    public static final String PRODUCTION_URL = "https://api.hitechcloud.vn/api";
+    public static final String OTE_URL = "https://ote.hitechcloud.vn/api";
+    public static final String LEGACY_URL = "https://api.hitechcloud.vn/api";
     public static final String VERSION = "2.0.0";
     public static final String USER_AGENT = "hitechcloud-sdk-java/" + VERSION;
     public static final String ENV_API_URL = "HITECHCLOUD_API_URL";

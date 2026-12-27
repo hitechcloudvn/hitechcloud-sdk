@@ -7,16 +7,16 @@ namespace HiTechCloud\SDK;
 /**
  * Client for the HiTechCloud User API.
  *
- * Base URL: preset name (production = https://api.hitechcloud.vn, ote = https://ote.hitechcloud.vn,
- * legacy = https://my.hitechcloud.vn/api) or URL; null reads HITECHCLOUD_API_URL, then production.
+ * Base URL: preset name (production = https://api.hitechcloud.vn/api, ote = https://ote.hitechcloud.vn/api,
+ * legacy = https://api.hitechcloud.vn/api) or URL; null reads HITECHCLOUD_API_URL, then production.
  * Token: personal access token hbuat_... (recommended) or JWT; null reads HITECHCLOUD_TOKEN.
  */
 class HiTechCloud
 {
     public const VERSION = HttpClient::VERSION;
-    public const PRODUCTION_URL = 'https://api.hitechcloud.vn';
-    public const OTE_URL = 'https://ote.hitechcloud.vn';
-    public const LEGACY_URL = 'https://my.hitechcloud.vn/api';
+    public const PRODUCTION_URL = 'https://api.hitechcloud.vn/api';
+    public const OTE_URL = 'https://ote.hitechcloud.vn/api';
+    public const LEGACY_URL = 'https://api.hitechcloud.vn/api';
 
     private HttpClient $http;
 

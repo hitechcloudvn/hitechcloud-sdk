@@ -6,7 +6,7 @@ C# SDK for HiTechCloud UserAPI - Manage hosting, domains, DNS, SSL, billing, and
 
 ## v2: base URL, authentication, retries
 
-Presets: `production` (default, `https://api.hitechcloud.vn`), `ote` (`https://ote.hitechcloud.vn`), `legacy` (`https://my.hitechcloud.vn/api`). Endpoint paths carry no `/api` prefix. **Until `api.hitechcloud.vn` opens, set `HITECHCLOUD_API_URL=https://my.hitechcloud.vn/api`.** Environment variables: `HITECHCLOUD_API_URL`, `HITECHCLOUD_TOKEN` (personal access token `hbuat_...`, recommended), `HITECHCLOUD_REFRESH_TOKEN`, `HITECHCLOUD_USERNAME`/`HITECHCLOUD_PASSWORD`.
+Presets: `production` (default, `https://api.hitechcloud.vn/api`), `ote` (`https://ote.hitechcloud.vn/api`), `legacy` (`https://api.hitechcloud.vn/api`). The `/api` prefix is part of the base URL; endpoint paths never repeat it. `https://my.hitechcloud.vn/api` is closed to external callers and redirects (308) to `https://api.hitechcloud.vn/api`; HTTP clients often drop `Authorization` on redirects, so use the presets above. Environment variables: `HITECHCLOUD_API_URL`, `HITECHCLOUD_TOKEN` (personal access token `hbuat_...`, recommended), `HITECHCLOUD_REFRESH_TOKEN`, `HITECHCLOUD_USERNAME`/`HITECHCLOUD_PASSWORD`.
 
 ```csharp
 var client = new HiTechCloudClient();                                // HITECHCLOUD_API_URL + HITECHCLOUD_TOKEN
@@ -158,8 +158,8 @@ dotnet test
 ## Links
 
 - Repository: https://github.com/hitechcloudvn/hitechcloud-sdk
-- API endpoint: https://api.hitechcloud.vn
-- Sandbox (OTE): https://ote.hitechcloud.vn
+- API endpoint: https://api.hitechcloud.vn/api
+- Sandbox (OTE): https://ote.hitechcloud.vn/api
 
 ## License
 

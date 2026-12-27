@@ -52,8 +52,8 @@ class HiTechCloudClientTest {
 
     @Test
     void resolvesPresets() {
-        assertEquals("https://ote.hitechcloud.vn", HiTechCloudClient.resolveBaseUrl("ote"));
-        assertEquals("https://my.hitechcloud.vn/api", HiTechCloudClient.resolveBaseUrl("legacy"));
+        assertEquals("https://ote.hitechcloud.vn/api", HiTechCloudClient.resolveBaseUrl("ote"));
+        assertEquals("https://api.hitechcloud.vn/api", HiTechCloudClient.resolveBaseUrl("legacy"));
         assertEquals("https://example.test/api", HiTechCloudClient.resolveBaseUrl("https://example.test/api/"));
         assertEquals("https://example.test/api", HiTechCloudClient.resolveBaseUrl("https://example.test/api" + "/".repeat(10_000)));
         assertThrows(IllegalArgumentException.class, () -> HiTechCloudClient.resolveBaseUrl("nope"));

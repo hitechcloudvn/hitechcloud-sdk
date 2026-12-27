@@ -13,13 +13,13 @@ Tài liệu: <https://developers.hitechcloud.vn/sdk>
 
 | Preset | Base URL | Dùng cho |
 |--------|----------|----------|
-| `production` (mặc định) | `https://api.hitechcloud.vn` | Tài khoản thật của bạn |
-| `ote` | `https://ote.hitechcloud.vn` | Sandbox có dữ liệu mẫu (tài khoản demo công khai ở dưới) |
-| `legacy` (bí danh `my`) | `https://my.hitechcloud.vn/api` | Đường API của portal đang chạy hôm nay |
+| `production` (mặc định) | `https://api.hitechcloud.vn/api` | Tài khoản thật của bạn |
+| `ote` | `https://ote.hitechcloud.vn/api` | Sandbox có dữ liệu mẫu (tài khoản demo công khai ở dưới) |
+| `legacy` (bí danh `my`) | `https://api.hitechcloud.vn/api` | Giữ để tương thích; giống `production` |
 
-Đường dẫn endpoint không bao giờ có tiền tố `/api`: `GET /details` thành `https://api.hitechcloud.vn/details` hoặc `https://my.hitechcloud.vn/api/details`.
+Tiền tố `/api` nằm trong base URL nên đường dẫn endpoint không lặp lại nó: `GET /details` thành `https://api.hitechcloud.vn/api/details`.
 
-> **Tới khi `api.hitechcloud.vn` và `ote.hitechcloud.vn` mở, hãy đặt `HITECHCLOUD_API_URL=https://my.hitechcloud.vn/api`** (hoặc preset `legacy`).
+> `https://my.hitechcloud.vn/api` đã đóng với bên ngoài và chuyển hướng 308 sang `https://api.hitechcloud.vn/api`; nhiều thư viện HTTP bỏ header `Authorization` khi theo chuyển hướng, hãy dùng các preset ở trên.
 
 Mọi SDK v2 đọc chung các biến môi trường:
 
@@ -48,7 +48,7 @@ Tài khoản demo OTE công khai (chỉ sandbox): `demo@ote.hitechcloud.vn` / `o
 ## Bắt đầu nhanh
 
 ```bash
-export HITECHCLOUD_API_URL=https://my.hitechcloud.vn/api   # tới khi api.hitechcloud.vn mở
+export HITECHCLOUD_API_URL=https://api.hitechcloud.vn/api   # OTE: https://ote.hitechcloud.vn/api
 export HITECHCLOUD_TOKEN=hbuat_xxx                          # my.hitechcloud.vn → API & MCP
 curl -s "$HITECHCLOUD_API_URL/details" -H "Authorization: Bearer $HITECHCLOUD_TOKEN"
 ```
