@@ -54,3 +54,12 @@ sdk/nodejs/build/
 .ruff_cache/
 .pytest_cache/
 /composer.lock
+
+# SwiftPM (root Package.swift), Gradle, Dart
+.build/
+.swiftpm/
+Package.resolved
+.gradle/
+.kotlin/
+.dart_tool/
+pubspec.lock

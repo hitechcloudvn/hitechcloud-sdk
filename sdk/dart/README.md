@@ -1,71 +1,75 @@
 > **English** | [Tiếng Việt](README.vi.md)
 
-# HiTechCloud hitechcloud-sdk — Dart SDK
+# HiTechCloud SDK for Dart and Flutter
 
-> **Status:** Planned — contributions welcome!
+Official Dart SDK for the HiTechCloud User API: 345 methods in 38 resources, the same names as the other `hitechcloud-sdk` languages. Pure Dart on `package:http`, null safe, works with Flutter on Android, iOS, web and desktop.
 
-## Installation
+## Install
+
+From pub.dev (once published):
 
 ```yaml
 dependencies:
-  hitechcloud_sdk: ^1.0.0
+  hitechcloud_sdk: ^2.2.0
 ```
 
-## Quick Start
+Straight from git (works today):
+
+```yaml
+dependencies:
+  hitechcloud_sdk:
+    git:
+      url: https://github.com/hitechcloudvn/hitechcloud-sdk.git
+      path: sdk/dart
+      ref: v2.2.0
+```
+
+## Quick start
 
 ```dart
 import 'package:hitechcloud_sdk/hitechcloud_sdk.dart';
 
-void main() async {
-  final client = Client(baseUrl: 'https://api.hitechcloud.vn', token: 'your-token');
-  final result = await client.affiliate.getSummary();
-  print(result);
+Future<void> main() async {
+  // Personal access token from my.hitechcloud.vn (or HITECHCLOUD_TOKEN)
+  final api = HiTechCloud(token: 'hbuat_...');
+  print(await api.users.getDetails());
+  await for (final ticket in api.paginate('/tickets', 'tickets', perPage: 50)) {
+    print(ticket);
+  }
+  api.close();
 }
 ```
 
-## Resources
+Test environment: `HiTechCloud(baseUrl: 'ote')` or `HITECHCLOUD_API_URL=ote`. Environment variables are read on the Dart VM and Flutter mobile/desktop, not on the web: pass options explicitly there.
 
-| Resource | Description | Methods |
-|----------|-------------|---------|
-| `affiliate` | Affiliate: affiliate program management | 6 |
-| `affiliatesAdvanced` | AffiliatesAdvanced: advanced affiliate management with client_id | 14 |
-| `aiFactory` | HiTechCloud AI Factory: templates, instances, SSH keys, volumes, clusters | 36 |
-| `auth` | Account Authentication: login, logout, token refresh, signup, password reset | 6 |
-| `bareMetal` | Bare Metal & Colocation: reinstall, diagnostics, rescue, server info, IPs, VLANs, power | 21 |
-| `billing` | Billing & Contracts: balance, invoices, payment methods | 6 |
-| `cart` | Cart: shopping cart management | 6 |
-| `cephS3` | Ceph S3: S3 connection, credentials, usage, buckets, sub-users, key rotation | 11 |
-| `cloudGpu` | Cloud GPU: GPU instance management | 6 |
-| `cloudInstance` | Cloud Instance: full VM lifecycle management | 25 |
-| `cloudService` | Cloud Service: VM shutdown, reset, hostname, IP pools, networks, interfaces | 10 |
-| `cloudVm` | Cloud Virtual Machine: upgrade, resources, templates, ISO, boot, PXE | 9 |
-| `collocation` | Collocation Services: PDU port management | 3 |
-| `contacts` | Contacts: manage account contacts | 5 |
-| `dns` | DNS: zones and records management for services | 8 |
-| `dnsManage` | DNS Manage: domain DNS records, DNSSEC, nameserver registration | 10 |
-| `domains` | Domains: WHOIS, nameservers, EPP, registration, contact, email forwarding | 22 |
-| `emailMfaV2` | EmailMfaV2: email-based MFA management | 6 |
-| `hosting` | Hosting Services: reinstall, status, bandwidth, reset | 6 |
-| `ipam` | HiTechCloudIPAM: IP addresses, subnets, reverse DNS | 4 |
-| `locationV2` | LocationV2: countries, states, cities lookup | 4 |
-| `networkServices` | Network Services: IP addresses and reverse DNS for services | 3 |
-| `notifications` | Notifications: manage notification preferences | 3 |
-| `partner` | Partner: partner program, tiers, pricing, customers, earnings, wallet, payouts, leads, referral, rates | 13 |
-| `passkeyV2` | PasskeyV2: passkey-based MFA management | 6 |
-| `pmg` | HiTechCloudPMG: mail filtering configuration and management | 4 |
-| `proxmox` | HiTechCloudProxmox: machine status, power, VMs, IPs, backups, snapshots, bandwidth | 10 |
-| `proxmoxBackup` | Proxmox Backup: PBS connection, credentials, usage, snapshots, groups, password, token | 9 |
-| `serviceStatus` | Service Status: list and manage service statuses | 2 |
-| `services` | Services: list, details, cancel, renew, billing cycle | 9 |
-| `ssl` | SSL Certificates: list, order, download certificates | 6 |
-| `support` | Support: tickets, departments, news, knowledgebase | 13 |
-| `urlShortener` | URL Shortener: shorten URLs, manage links, stats | 6 |
-| `users` | User Profile: view/update account details, logs | 3 |
-| `vcloudstack` | vCloudStack Public Cloud: rescue, unrescue, console, usage | 4 |
-| `virtualizor` | Virtualizor: VPS management via Virtualizor panel | 4 |
-| `vneidekyc` | VNeIDEKYC: eKYC identity verification and organization verification | 16 |
-| `willExpired` | WillExpired: expiring services and domains management | 10 |
+## Authentication
 
-## License
+1. Personal access token (`hbuat_...`, recommended): `token:` or `HITECHCLOUD_TOKEN`. Never refreshed.
+2. Email and password: `username:`/`password:` (or `HITECHCLOUD_USERNAME`/`HITECHCLOUD_PASSWORD`); the client logs in on the first request. Second factor: `twoFactorCode: '123456'` or `onTwoFactor: (challenge) => askUser()`; without either a `TwoFactorRequiredException` is thrown.
+3. A JWT plus `refreshToken:`: refreshed once on 401 via `POST /token`, then the call is retried once.
 
-MIT
+`api.login(...)`, `api.refresh()`, `api.logout()` (clears stored tokens) and `api.setToken(...)` are available. In Flutter keep tokens in secure storage.
+
+## Errors and retries
+
+| Status | Exception |
+|---|---|
+| 401 | `AuthenticationException` (`TwoFactorRequiredException` for a second factor) |
+| 403 | `AuthorizationException` |
+| 404 | `NotFoundException` |
+| 400, 422 | `ValidationException` |
+| 429 | `RateLimitException` (`retryAfter` seconds) |
+| 5xx | `ServerException` |
+| no response | `NetworkException`, `RequestTimeoutException` |
+
+All extend `HiTechCloudException` (`status`, `code`, `body`, `headers`). 429 is retried for every method and 502/503/504 and network errors only for GET/HEAD, up to 3 times, honouring `Retry-After` (at most 30 s per wait).
+
+## Any endpoint
+
+```dart
+await api.request('GET', '/invoices', const RequestOptions(query: {'page': 0}));
+```
+
+## Development
+
+CI runs `dart analyze` and `dart test` (MockClient) on the stable channel. Generated by the private hitechcloud-sdk-generator from `sdk/nodejs/scripts/endpoints.json`; do not edit by hand.
