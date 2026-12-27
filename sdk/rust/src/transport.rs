@@ -35,8 +35,10 @@ struct AuthState {
 /// Which bearer token a request carries.
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Auth {
+    /// The stored token, if any.
     Stored,
-    Anonymous,
+    /// No `Authorization`, but the body carries credentials (login, refresh, signup).
+    Credentials,
 }
 
 pub(crate) struct RawResponse {
@@ -48,6 +50,8 @@ pub(crate) struct RawResponse {
 
 pub(crate) struct Transport {
     pub(crate) base_url: String,
+    /// `false` for `http://` URLs to non-loopback hosts: no credential is sent there.
+    secure: bool,
     http: reqwest::Client,
     user_agent: String,
     max_retries: u32,
@@ -66,6 +70,7 @@ impl Transport {
             .unwrap_or(0x9E37_79B9_7F4A_7C15)
             | 1;
         Self {
+            secure: crate::config::allows_credentials(&s.base_url),
             base_url: s.base_url,
             http: s.http,
             user_agent: s.user_agent,
@@ -134,8 +139,13 @@ impl Transport {
         let url = format!("{}{}", self.base_url, path);
         let bearer = match auth {
             Auth::Stored => self.token(),
-            Auth::Anonymous => String::new(),
+            Auth::Credentials => String::new(),
         };
+        if (auth == Auth::Credentials || !bearer.is_empty()) && !self.secure {
+            return Err(Error::Config(
+                crate::config::INSECURE_URL_MESSAGE.to_string(),
+            ));
+        }
         let idempotent = matches!(*method, Method::GET | Method::HEAD | Method::OPTIONS);
         let mut attempt = 0u32;
         loop {
@@ -217,7 +227,7 @@ impl Transport {
         body: Value,
     ) -> Result<Value> {
         unwrap(
-            self.send(&method, path, Some(&body), &[], Auth::Anonymous)
+            self.send(&method, path, Some(&body), &[], Auth::Credentials)
                 .await?,
         )
     }
@@ -256,7 +266,13 @@ impl Transport {
         }
         let creds = json!({"username": username, "password": password});
         let first = self
-            .send(&Method::POST, "/login", Some(&creds), &[], Auth::Anonymous)
+            .send(
+                &Method::POST,
+                "/login",
+                Some(&creds),
+                &[],
+                Auth::Credentials,
+            )
             .await?;
         let mut raw = first;
         if is_two_factor_challenge(&raw.data) {
@@ -289,7 +305,7 @@ impl Transport {
                     "/login",
                     Some(&Value::Object(body)),
                     &[],
-                    Auth::Anonymous,
+                    Auth::Credentials,
                 )
                 .await?;
         }
@@ -312,7 +328,7 @@ impl Transport {
                 "/token",
                 Some(&body),
                 &[("refresh_token", rt.as_str())],
-                Auth::Anonymous,
+                Auth::Credentials,
             )
             .await?;
         let data = unwrap(raw)?;

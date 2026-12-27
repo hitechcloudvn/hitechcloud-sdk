@@ -39,6 +39,7 @@ The library is imported as `hitechcloud_sdk`.
 | `legacy` / `my` | `https://api.hitechcloud.vn/api` (compatibility alias of `production`) |
 
 The `/api` prefix is part of the base URL; paths never repeat it. `https://my.hitechcloud.vn/api` is closed to external callers and redirects (308) to `https://api.hitechcloud.vn/api`; HTTP clients often drop `Authorization` on redirects, so use the presets above.
+Credentials (token, password, refresh token) are sent only over `https://`, or over `http://` to a loopback host (`localhost`, `127.0.0.0/8`, `::1`, for local mocks); any other `http://` base URL makes the client return `Error::Config` instead of sending them.
 Environment: `HITECHCLOUD_API_URL`, `HITECHCLOUD_TOKEN`, `HITECHCLOUD_REFRESH_TOKEN`, `HITECHCLOUD_USERNAME`, `HITECHCLOUD_PASSWORD`.
 
 ## Quick start
