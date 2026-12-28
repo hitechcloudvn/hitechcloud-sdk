@@ -89,7 +89,8 @@ fn assert_not_available(r: Result<Value, Error>) {
                 .to_string()
                 .contains("not available in the HiTechCloud User API"));
         }
-        other => panic!("expected EndpointNotAvailable, got {other:?}"),
+        Ok(_) => panic!("expected EndpointNotAvailable, got Ok"),
+        Err(_) => panic!("expected EndpointNotAvailable, got another error"),
     }
 }
 
