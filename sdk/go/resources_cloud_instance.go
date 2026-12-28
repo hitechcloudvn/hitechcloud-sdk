@@ -63,8 +63,11 @@ func (r *CloudInstanceResource) ListIps(serviceId int, vmId int) (map[string]int
 }
 
 // AddIp - Add IP
+//
+// Deprecated: POST service/{id}/vms/{}/ips is not part of the HiTechCloud User API; this method
+// returns an *EndpointNotAvailableError (errors.Is(err, ErrEndpointNotAvailable)) without sending a request.
 func (r *CloudInstanceResource) AddIp(serviceId int, vmId int, data map[string]interface{}) (map[string]interface{}, error) {
-	return r.client.Post(fmt.Sprintf("/service/%d/vms/%d/ips", serviceId, vmId), data)
+	return notAvailable("CloudInstance.AddIp", "POST service/{id}/vms/{}/ips", "IPs are listed with CloudInstance.ListIps; add/remove them in the client area")
 }
 
 // ListInterfaces - List interfaces
@@ -83,51 +86,78 @@ func (r *CloudInstanceResource) GetNetUsage(serviceId int, vmId int) (map[string
 }
 
 // GetDiskUsage - Get disk usage
+//
+// Deprecated: GET service/{id}/vms/{}/usage/disk is not part of the HiTechCloud User API; this method
+// returns an *EndpointNotAvailableError (errors.Is(err, ErrEndpointNotAvailable)) without sending a request.
 func (r *CloudInstanceResource) GetDiskUsage(serviceId int, vmId int) (map[string]interface{}, error) {
-	return r.client.Get(fmt.Sprintf("/service/%d/vms/%d/usage/disk", serviceId, vmId), nil)
+	return notAvailable("CloudInstance.GetDiskUsage", "GET service/{id}/vms/{}/usage/disk", "use the client area")
 }
 
 // ListStorage - List storage
+//
+// Deprecated: GET service/{id}/vms/{}/storage is not part of the HiTechCloud User API; this method
+// returns an *EndpointNotAvailableError (errors.Is(err, ErrEndpointNotAvailable)) without sending a request.
 func (r *CloudInstanceResource) ListStorage(serviceId int, vmId int) (map[string]interface{}, error) {
-	return r.client.Get(fmt.Sprintf("/service/%d/vms/%d/storage", serviceId, vmId), nil)
+	return notAvailable("CloudInstance.ListStorage", "GET service/{id}/vms/{}/storage", "use the client area")
 }
 
 // ResizeStorage - Resize storage
+//
+// Deprecated: PUT service/{id}/vms/{}/storage/{} is not part of the HiTechCloud User API; this method
+// returns an *EndpointNotAvailableError (errors.Is(err, ErrEndpointNotAvailable)) without sending a request.
 func (r *CloudInstanceResource) ResizeStorage(serviceId int, vmId int, diskId int, data map[string]interface{}) (map[string]interface{}, error) {
-	return r.client.Put(fmt.Sprintf("/service/%d/vms/%d/storage/%d", serviceId, vmId, diskId), data)
+	return notAvailable("CloudInstance.ResizeStorage", "PUT service/{id}/vms/{}/storage/{}", "use the client area")
 }
 
 // ListImages - List images
+//
+// Deprecated: GET service/{id}/images is not part of the HiTechCloud User API; this method
+// returns an *EndpointNotAvailableError (errors.Is(err, ErrEndpointNotAvailable)) without sending a request.
 func (r *CloudInstanceResource) ListImages(serviceId int) (map[string]interface{}, error) {
-	return r.client.Get(fmt.Sprintf("/service/%d/images", serviceId), nil)
+	return notAvailable("CloudInstance.ListImages", "GET service/{id}/images", "use the client area")
 }
 
 // CreateImage - Create image
+//
+// Deprecated: POST service/{id}/images is not part of the HiTechCloud User API; this method
+// returns an *EndpointNotAvailableError (errors.Is(err, ErrEndpointNotAvailable)) without sending a request.
 func (r *CloudInstanceResource) CreateImage(serviceId int, data map[string]interface{}) (map[string]interface{}, error) {
-	return r.client.Post(fmt.Sprintf("/service/%d/images", serviceId), data)
+	return notAvailable("CloudInstance.CreateImage", "POST service/{id}/images", "use the client area")
 }
 
-// GetInterfaceIps - Get interface IPs
+// GetInterfaceIps - Get interface IPs: GET /service/{id}/vms/{vmid}/ips?iface={iface}
 func (r *CloudInstanceResource) GetInterfaceIps(serviceId int, vmId int, iface string) (map[string]interface{}, error) {
-	return r.client.Get(fmt.Sprintf("/service/%d/vms/%d/interfaces/%s/ips", serviceId, vmId, iface), nil)
+	return r.client.Get(fmt.Sprintf("/service/%d/vms/%d/ips", serviceId, vmId), map[string]string{"iface": iface})
 }
 
 // DeleteIp - Delete IP
+//
+// Deprecated: DELETE service/{id}/vms/{}/ips/{} is not part of the HiTechCloud User API; this method
+// returns an *EndpointNotAvailableError (errors.Is(err, ErrEndpointNotAvailable)) without sending a request.
 func (r *CloudInstanceResource) DeleteIp(serviceId int, vmId int, ipId int) (map[string]interface{}, error) {
-	return r.client.Delete(fmt.Sprintf("/service/%d/vms/%d/ips/%d", serviceId, vmId, ipId))
+	return notAvailable("CloudInstance.DeleteIp", "DELETE service/{id}/vms/{}/ips/{}", "IPs are listed with CloudInstance.ListIps; add/remove them in the client area")
 }
 
 // GetRdns - Get rDNS
+//
+// Deprecated: GET service/{id}/vms/{}/rdns is not part of the HiTechCloud User API; this method
+// returns an *EndpointNotAvailableError (errors.Is(err, ErrEndpointNotAvailable)) without sending a request.
 func (r *CloudInstanceResource) GetRdns(serviceId int, vmId int) (map[string]interface{}, error) {
-	return r.client.Get(fmt.Sprintf("/service/%d/vms/%d/rdns", serviceId, vmId), nil)
+	return notAvailable("CloudInstance.GetRdns", "GET service/{id}/vms/{}/rdns", "use NetworkServices.GetRdns/SetRdns (service/{id}/rdns)")
 }
 
 // SetRdns - Set rDNS
+//
+// Deprecated: POST service/{id}/vms/{}/rdns is not part of the HiTechCloud User API; this method
+// returns an *EndpointNotAvailableError (errors.Is(err, ErrEndpointNotAvailable)) without sending a request.
 func (r *CloudInstanceResource) SetRdns(serviceId int, vmId int, data map[string]interface{}) (map[string]interface{}, error) {
-	return r.client.Post(fmt.Sprintf("/service/%d/vms/%d/rdns", serviceId, vmId), data)
+	return notAvailable("CloudInstance.SetRdns", "POST service/{id}/vms/{}/rdns", "use NetworkServices.GetRdns/SetRdns (service/{id}/rdns)")
 }
 
 // RebuildNetwork - Rebuild network
+//
+// Deprecated: POST service/{id}/vms/{}/rebuild_network is not part of the HiTechCloud User API; this method
+// returns an *EndpointNotAvailableError (errors.Is(err, ErrEndpointNotAvailable)) without sending a request.
 func (r *CloudInstanceResource) RebuildNetwork(serviceId int, vmId int) (map[string]interface{}, error) {
-	return r.client.Post(fmt.Sprintf("/service/%d/vms/%d/rebuild_network", serviceId, vmId), nil)
+	return notAvailable("CloudInstance.RebuildNetwork", "POST service/{id}/vms/{}/rebuild_network", "use the client area")
 }

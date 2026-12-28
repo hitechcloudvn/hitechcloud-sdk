@@ -4,38 +4,38 @@ namespace HiTechCloud.SDK
 type HostingResource(httpClient: HttpClient) =
 
     /// GET /api/service/{id}/reinstall - Return installation options
-    member this.GetReinstallDetails() =
+    member this.GetReinstallDetails(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/service/{id}/reinstall")
+            return! httpClient.RequestAsync("GET", "/api/service/{id}/reinstall", defaultArg parameters Map.empty)
         }
 
     /// POST /api/service/{id}/reinstall - Reinstall server
-    member this.Reinstall() =
+    member this.Reinstall(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/service/{id}/reinstall")
+            return! httpClient.RequestAsync("POST", "/api/service/{id}/reinstall", defaultArg parameters Map.empty)
         }
 
     /// GET /api/service/{id}/status - Return server power status
-    member this.GetStatus() =
+    member this.GetStatus(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/service/{id}/status")
+            return! httpClient.RequestAsync("GET", "/api/service/{id}/status", defaultArg parameters Map.empty)
         }
 
-    /// GET /api/service/{id}/bandwidth-graphs - Return bandwidth usage graphs
-    member this.GetBandwidthGraphs() =
+    /// GET /api/service/{id}/bandwidth - Return bandwidth usage graphs
+    member this.GetBandwidthGraphs(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/service/{id}/bandwidth-graphs")
+            return! httpClient.RequestAsync("GET", "/api/service/{id}/bandwidth", defaultArg parameters Map.empty)
         }
 
     /// GET /api/service/{id}/bandwidth - Return bandwidth usage and billing
-    member this.GetBandwidthUsage() =
+    member this.GetBandwidthUsage(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/service/{id}/bandwidth")
+            return! httpClient.RequestAsync("GET", "/api/service/{id}/bandwidth", defaultArg parameters Map.empty)
         }
 
     /// POST /api/service/{id}/reset - Reset server
-    member this.Reset() =
+    member this.Reset(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/service/{id}/reset")
+            return! httpClient.RequestAsync("POST", "/api/service/{id}/reset", defaultArg parameters Map.empty)
         }
 

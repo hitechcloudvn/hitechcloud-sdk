@@ -44,7 +44,7 @@ func (r *DomainsResource) GetEppCode(domainId int) (map[string]interface{}, erro
 
 // Sync - Sync domain
 func (r *DomainsResource) Sync(domainId int) (map[string]interface{}, error) {
-	return r.client.Get(fmt.Sprintf("/domain/%d/sync", domainId), nil)
+	return r.client.Post(fmt.Sprintf("/domain/%d/sync", domainId), nil)
 }
 
 // GetRegLock - Get registrar lock
@@ -74,17 +74,17 @@ func (r *DomainsResource) SetContacts(domainId int, data map[string]interface{})
 
 // GetEmailForwarding - Get email forwarding
 func (r *DomainsResource) GetEmailForwarding(domainId int) (map[string]interface{}, error) {
-	return r.client.Get(fmt.Sprintf("/domain/%d/email/forwarding", domainId), nil)
+	return r.client.Get(fmt.Sprintf("/domain/%d/emforwarding", domainId), nil)
 }
 
 // SetEmailForwarding - Set email forwarding
 func (r *DomainsResource) SetEmailForwarding(domainId int, data map[string]interface{}) (map[string]interface{}, error) {
-	return r.client.Put(fmt.Sprintf("/domain/%d/email/forwarding", domainId), data)
+	return r.client.Put(fmt.Sprintf("/domain/%d/emforwarding", domainId), data)
 }
 
-// CheckAvailability - Check availability
+// CheckAvailability - Check availability (POST /domain/lookup with {"name": domain})
 func (r *DomainsResource) CheckAvailability(domain string) (map[string]interface{}, error) {
-	return r.client.Get(fmt.Sprintf("/domain/availability/%s", domain), nil)
+	return r.client.Post("/domain/lookup", map[string]interface{}{"name": domain})
 }
 
 // ListOrders - List domain orders

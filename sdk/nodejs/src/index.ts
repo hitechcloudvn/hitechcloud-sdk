@@ -15,6 +15,7 @@ export {
 export {
   AuthenticationError,
   AuthorizationError,
+  EndpointNotAvailableError,
   HiTechCloudError,
   NetworkError,
   NotFoundError,

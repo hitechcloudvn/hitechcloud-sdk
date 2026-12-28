@@ -44,7 +44,7 @@ public class Domains : BaseResource
 
     public async Task<Dictionary<string, object?>> SyncDomainAsync(int id)
     {
-        return await Http.GetAsync(string.Format("/domain/{0}/sync", id));
+        return await Http.PostAsync(string.Format("/domain/{0}/sync", id));
     }
 
     public async Task<Dictionary<string, object?>> ReglockAsync(int id)
@@ -74,17 +74,17 @@ public class Domains : BaseResource
 
     public async Task<Dictionary<string, object?>> EmailForwardingAsync(int id)
     {
-        return await Http.GetAsync(string.Format("/domain/{0}/email/forwarding", id));
+        return await Http.GetAsync(string.Format("/domain/{0}/emforwarding", id));
     }
 
     public async Task<Dictionary<string, object?>> UpdateEmailForwardingAsync(int id, Dictionary<string, object> data)
     {
-        return await Http.PutAsync(string.Format("/domain/{0}/email/forwarding", id), data);
+        return await Http.PutAsync(string.Format("/domain/{0}/emforwarding", id), data);
     }
 
     public async Task<Dictionary<string, object?>> AvailabilityAsync(string domain)
     {
-        return await Http.GetAsync(string.Format("/domain/availability/{0}", domain));
+        return await Http.PostAsync("/domain/lookup", new Dictionary<string, object> { ["name"] = domain });
     }
 
     public async Task<Dictionary<string, object?>> OrdersAsync()

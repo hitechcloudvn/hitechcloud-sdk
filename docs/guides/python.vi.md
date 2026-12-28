@@ -5,7 +5,7 @@
 ## Cài đặt
 
 ```bash
-pip install hitechcloud
+pip install "hitechcloud-sdk @ git+https://github.com/hitechcloudvn/hitechcloud-sdk@v2.3.0#subdirectory=sdk/python"
 ```
 
 ## Khởi tạo

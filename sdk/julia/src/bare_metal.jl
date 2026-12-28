@@ -93,10 +93,10 @@ function get_ip_details(r::BareMetalResource; kwargs...)
     http_get(r.http, "/api/service/{id}/ips/{ip}"; params = params)
 end
 
-# PUT /api/service/{id}/ips/{ip} - Edit IP
+# POST /api/service/{id}/ips/{ip} - Edit IP
 function edit_ip(r::BareMetalResource; kwargs...)
     params = Dict(kwargs)
-    http_put(r.http, "/api/service/{id}/ips/{ip}"; params = params)
+    http_post(r.http, "/api/service/{id}/ips/{ip}"; params = params)
 end
 
 # GET /api/service/{id}/reinstall - Return installation options
@@ -117,10 +117,10 @@ function get_status(r::BareMetalResource; kwargs...)
     http_get(r.http, "/api/service/{id}/status"; params = params)
 end
 
-# POST /api/service/{id}/power/{action} - Power action (start/stop/reboot/reset/shutdown)
+# POST /api/service/{id}/{action} (action: poweron, poweroff, reboot) - Power action (start/stop/reboot/reset/shutdown)
 function power_action(r::BareMetalResource; kwargs...)
     params = Dict(kwargs)
-    http_post(r.http, "/api/service/{id}/power/{action}"; params = params)
+    http_post(r.http, "/api/service/{id}/{action}"; params = params)
 end
 
 # GET /api/serverstock - List servers in stock

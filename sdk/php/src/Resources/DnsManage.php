@@ -81,7 +81,11 @@ class DnsManage extends BaseResource
      */
     public function deleteDnssec(int $domainId, array $data): array
     {
-        $key = rawurlencode((string) ($data['key'] ?? $data['id'] ?? ''));
+        $key = (string) ($data['key'] ?? $data['id'] ?? '');
+        if ($key === '') {
+            throw new \InvalidArgumentException('deleteDnssec needs $data[\'key\'] (DELETE domain/{id}/dnssec/{key})');
+        }
+        $key = rawurlencode($key);
         return $this->http->delete('/domain/' . $domainId . '/dnssec/' . $key);
     }
 

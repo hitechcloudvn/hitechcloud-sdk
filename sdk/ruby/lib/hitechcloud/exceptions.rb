@@ -25,6 +25,19 @@ module HiTechCloud
   class ServerError < HiTechCloudError; end
   class NetworkError < HiTechCloudError; end
 
+  # The SDK method has no endpoint in the HiTechCloud User API (not in openapi.json); no request was sent.
+  class EndpointNotAvailableError < HiTechCloudError
+    attr_reader :operation, :endpoint
+
+    def initialize(operation, endpoint, hint = nil)
+      message = "#{operation} is not available in the HiTechCloud User API (#{endpoint})"
+      message += "; #{hint}" if hint && !hint.empty?
+      super(message)
+      @operation = operation
+      @endpoint = endpoint
+    end
+  end
+
   class RateLimitError < HiTechCloudError
     # Seconds to wait, or nil when unknown.
     attr_reader :retry_after

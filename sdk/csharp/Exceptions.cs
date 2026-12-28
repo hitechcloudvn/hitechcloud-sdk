@@ -60,3 +60,12 @@ public class TwoFactorRequiredException : AuthenticationException
     public TwoFactorRequiredException(string message, int statusCode, object? data)
         : base(message, statusCode, data) { }
 }
+
+/// <summary>
+/// Raised without any HTTP request by SDK methods whose endpoint is not part of the HiTechCloud User API
+/// (openapi.json). The methods are kept so older code fails with a clear message instead of a 404.
+/// </summary>
+public class EndpointNotAvailableException : HiTechCloudException
+{
+    public EndpointNotAvailableException(string message) : base(message) { }
+}

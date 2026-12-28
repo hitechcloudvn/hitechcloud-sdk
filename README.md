@@ -5,7 +5,7 @@
 [![CI](https://github.com/hitechcloudvn/hitechcloud-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-sdk/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Official multi-language SDK for the [HiTechCloud User API](https://developers.hitechcloud.vn/user-api): services, domains, DNS, billing, support tickets, SSL certificates and more (348 endpoints in 38 groups).
+Official multi-language SDK for the [HiTechCloud User API](https://developers.hitechcloud.vn/user-api): services, domains, DNS, billing, support tickets, SSL certificates and more (353 operations on 297 paths in 51 groups, matching `openapi.json`).
 
 Documentation: <https://developers.hitechcloud.vn/sdk>
 
@@ -53,10 +53,12 @@ export HITECHCLOUD_TOKEN=hbuat_xxx                          # my.hitechcloud.vn 
 curl -s "$HITECHCLOUD_API_URL/details" -H "Authorization: Bearer $HITECHCLOUD_TOKEN"
 ```
 
+> **Install from GitHub.** The npm and PyPI packages are not published yet: install Node.js from the tarball attached to each [GitHub release](https://github.com/hitechcloudvn/hitechcloud-sdk/releases) and Python from the git tag, as shown below. PHP (Packagist), Rust (crates.io) and Go (module proxy) come from their registries; Java, Kotlin, C# and Ruby packages are on GitHub Packages (needs a GitHub token) or build from source; Swift and Dart resolve straight from the git tag.
+
 ### TypeScript / JavaScript
 
 ```bash
-npm install hitechcloud-sdk
+npm install https://github.com/hitechcloudvn/hitechcloud-sdk/releases/download/v2.3.0/hitechcloud-sdk-2.3.0.tgz
 ```
 
 ```ts
@@ -75,7 +77,7 @@ const ote = new HiTechCloud({ baseUrl: "ote", username: "demo@ote.hitechcloud.vn
 ### Python
 
 ```bash
-pip install hitechcloud-sdk
+pip install "hitechcloud-sdk @ git+https://github.com/hitechcloudvn/hitechcloud-sdk@v2.3.0#subdirectory=sdk/python"
 ```
 
 ```python
@@ -90,7 +92,7 @@ for ticket in client.paginate("/tickets", "tickets", per_page=50):
 ### Go
 
 ```bash
-go get github.com/hitechcloudvn/hitechcloud-sdk/sdk/go/v2
+go get github.com/hitechcloudvn/hitechcloud-sdk/sdk/go/v2@v2.3.0
 ```
 
 ```go
@@ -113,7 +115,7 @@ $services = $client->services->list();
 ### Rust
 
 ```toml
-hitechcloud-sdk = "2.1"   # features = ["blocking"] for a synchronous client
+hitechcloud-sdk = "2.3"   # features = ["blocking"] for a synchronous client
 ```
 
 ```rust
@@ -124,7 +126,7 @@ let details = client.users.get_details().await?;
 ### Kotlin (JVM, Android)
 
 ```kotlin
-implementation("vn.hitechcloud:hitechcloud-sdk-kotlin:2.2.0") // GitHub Packages; see sdk/kotlin
+implementation("vn.hitechcloud:hitechcloud-sdk-kotlin:2.3.0") // GitHub Packages; see sdk/kotlin
 ```
 
 ```kotlin
@@ -137,7 +139,7 @@ val details = api.users.getDetails()
 `Package.swift` is at the repository root, so SwiftPM resolves the package from a tag:
 
 ```swift
-.package(url: "https://github.com/hitechcloudvn/hitechcloud-sdk.git", from: "2.2.0")
+.package(url: "https://github.com/hitechcloudvn/hitechcloud-sdk.git", from: "2.3.0")
 // .product(name: "HiTechCloudSDK", package: "hitechcloud-sdk")
 ```
 
@@ -150,7 +152,7 @@ let details = try await api.users.getDetails()
 
 ```yaml
 hitechcloud_sdk:
-  git: { url: https://github.com/hitechcloudvn/hitechcloud-sdk.git, path: sdk/dart, ref: v2.2.0 }
+  git: { url: https://github.com/hitechcloudvn/hitechcloud-sdk.git, path: sdk/dart, ref: v2.3.0 }
 ```
 
 ```dart
@@ -160,21 +162,25 @@ final details = await api.users.getDetails();
 
 Java, C# and Ruby follow the same model; see each folder under [`sdk/`](sdk).
 
+### Endpoints that are not in the User API
+
+Every call an SDK makes is checked in CI against [`openapi.json`](openapi.json), a copy of the production spec <https://api.hitechcloud.vn/openapi.json> (`tools/check_spec_paths.py`). Since 2.3.0 the methods whose endpoint does not exist (Proxmox Backup `service/{id}/pbs*`, VM storage/images/rDNS/hostname/rebuild-network, `EmailMfaV2`, `PasskeyV2`, `Vneidekyc`) keep their names but raise an *EndpointNotAvailable* error without sending a request; see [CHANGELOG.md](CHANGELOG.md).
+
 ## Supported Languages
 
 | Language | Package | Status |
 |----------|---------|--------|
-| Python | `hitechcloud-sdk` (PyPI) | ✅ v2 (retry, refresh, 2FA) |
-| TypeScript / Node.js | `hitechcloud-sdk` (npm) | ✅ v2 (retry, refresh, 2FA) |
+| Python | `hitechcloud-sdk` (git tag; PyPI later) | ✅ v2 (retry, refresh, 2FA) |
+| TypeScript / Node.js | `hitechcloud-sdk` (release tarball; npm later) | ✅ v2 (retry, refresh, 2FA) |
 | PHP | `hitechcloud/sdk` (Composer) | ✅ v2 (retry, refresh, 2FA) |
 | Go | `github.com/hitechcloudvn/hitechcloud-sdk/sdk/go/v2` | ✅ v2 (retry, refresh, 2FA) |
-| Ruby | `hitechcloud` (RubyGems) | ✅ v2 (retry, refresh, 2FA) |
-| Java | `vn.hitechcloud:hitechcloud-sdk` (Maven) | ✅ v2 (retry, refresh, 2FA) |
-| C# | `HiTechCloud.SDK` (NuGet) | ✅ v2 (retry, refresh, 2FA) |
-| Kotlin | `vn.hitechcloud:hitechcloud-sdk-kotlin` (Maven) | ✅ v2 (retry, refresh, 2FA) |
+| Ruby | `hitechcloud` (GitHub Packages / git) | ✅ v2 (retry, refresh, 2FA) |
+| Java | `vn.hitechcloud:hitechcloud-sdk` (GitHub Packages) | ✅ v2 (retry, refresh, 2FA) |
+| C# | `HiTechCloud.SDK` (build from source) | ✅ v2 (retry, refresh, 2FA) |
+| Kotlin | `vn.hitechcloud:hitechcloud-sdk-kotlin` (GitHub Packages) | ✅ v2 (retry, refresh, 2FA) |
 | Swift | `HiTechCloudSDK` (SwiftPM, root `Package.swift`) | ✅ v2 (retry, refresh, 2FA) |
 | Rust | `hitechcloud-sdk` (crates.io) | ✅ v2 (retry, refresh, 2FA) |
-| Dart/Flutter | `hitechcloud_sdk` (pub.dev) | ✅ v2 (retry, refresh, 2FA) |
+| Dart/Flutter | `hitechcloud_sdk` (git; pub.dev later) | ✅ v2 (retry, refresh, 2FA) |
 | R | `hitechcloudsdk` (CRAN) | ✅ |
 | Julia | `HiTechCloudSDK.jl` | ✅ |
 | Clojure | `hitechcloud/sdk` (Clojars) | ✅ |
@@ -184,27 +190,65 @@ Java, C# and Ruby follow the same model; see each folder under [`sdk/`](sdk).
 | PowerShell | `HiTechCloud.SDK` | ✅ |
 | C (libcurl) | `libhitechcloud` | ✅ |
 
-The other languages are community-grade ports of the v1 surface; their endpoint paths may still carry the old `/api` prefix (use them with base URL `https://api.hitechcloud.vn`, without `/api`, or prefer one of the v2 SDKs).
+The other languages (R, Julia, Clojure, OCaml, Objective-C, Shell, PowerShell, C, F#) are **v1, community-maintained and not tested in CI**: no retry/refresh/2FA, and their paths carry `/api`, so use the base URL without it (`https://api.hitechcloud.vn`, OTE `https://ote.hitechcloud.vn`, available as a preset since 2.3.0). Path parameters are passed by name, e.g. `id=123` fills `{id}`; before 2.3.0 the placeholders were sent literally and those calls failed. Prefer a v2 SDK for production use.
 
 ## API Groups
 
-| Group | Endpoints | Description |
-|-------|-----------|-------------|
-| Account Authentication | 6 | Login, logout, token refresh, signup |
-| User Profile | 3 | View/update account details, logs |
-| Affiliate | 6 | Summary, campaigns, commissions, payouts |
-| Billing & Contracts | 6 | Balance, invoices, payment methods |
-| Support | 13 | Tickets, departments, news, knowledgebase |
-| Contacts | 5 | CRUD contacts, privileges |
-| Domains | 25 | WHOIS, nameservers, EPP, registration |
-| DNS Manage | 10 | DNS records, DNSSEC, nameserver registration |
-| SSL Certificates | 6 | List, order, download certificates |
-| Services | 9 | List, details, cancel, renew, billing cycle |
-| Cart | 6 | Categories, products, orders, quotes |
-| DNS | 8 | DNS zones and records management |
-| Notifications | 3 | Portal notifications |
-| Virtualizor Services | 4 | VM suspend, unsuspend, rebuild, SSH keys |
-| Cloud GPU | 6 | VM reboot, start, stop, firewall rules |
+Generated from `openapi.json` (353 operations):
+
+| Group | Operations |
+|-------|-----------:|
+| HiTechCloud AI Factory | 36 |
+| Domains | 26 |
+| Bare Metal & Colocation | 21 |
+| Cloud Virtual Machine | 20 |
+| AffiliatesAdvanced | 14 |
+| Partner | 13 |
+| Support | 13 |
+| Ceph S3 | 11 |
+| Cloud Service | 11 |
+| Billing & Contracts | 10 |
+| DNS Manage | 10 |
+| HiTechCloudProxmox | 10 |
+| WillExpired | 10 |
+| DNS | 9 |
+| Services | 9 |
+| WebNIC SSL | 9 |
+| Account Authentication | 6 |
+| Affiliate | 6 |
+| Cart | 6 |
+| Cloud GPU | 6 |
+| SSL Certificates | 6 |
+| URL Shortener | 6 |
+| ClouDNS | 5 |
+| Contacts | 5 |
+| Hosting Services | 5 |
+| Virtualizor Services | 5 |
+| Clientarea | 4 |
+| HiTechCloudIPAM | 4 |
+| HiTechCloudPMG | 4 |
+| LocationV2 | 4 |
+| vCloudStack Public Cloud | 4 |
+| Collocation Services | 3 |
+| DaouSign SSL | 3 |
+| DaouSign SSL v2 | 3 |
+| FibaCloud | 3 |
+| HiTechCloudVirtualizor | 3 |
+| Network Services | 3 |
+| Notifications | 3 |
+| User Profile | 3 |
+| UserApiTokens | 3 |
+| WebNIC SSL v3 | 3 |
+| OpenClaw Management | 2 |
+| OpenProvider Licenses | 2 |
+| Service Status | 2 |
+| Shadeform | 2 |
+| Software Licensing | 2 |
+| EasyDCIM | 1 |
+| EasyDCIMColocation | 1 |
+| IPProvisioningSingle | 1 |
+| InventoryManagerProvisioning | 1 |
+| Single Sign-On | 1 |
 
 ## Related tools
 
@@ -227,6 +271,7 @@ cd sdk/python && pip install -e ".[dev]" && ruff check . && pytest
 cd sdk/go && go vet ./... && go test ./...
 cd sdk/php && composer install && vendor/bin/phpunit
 cd sdk/rust && cargo fmt --check && cargo clippy --all-targets --all-features -- -D warnings && cargo test --all-features
+python3 tools/check_spec_paths.py   # every SDK call must exist in openapi.json
 ```
 
 Live read-only tests run only when `HITECHCLOUD_TOKEN` (or `HITECHCLOUD_USERNAME`/`HITECHCLOUD_PASSWORD`) is set; CI skips them.

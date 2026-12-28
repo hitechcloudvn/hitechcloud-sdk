@@ -24,4 +24,3 @@ function Get-HCVcloudstackGetUsage {
     Invoke-HCRequest -Method "GET" -Path "/api/service/{id}/vms/{vmid}/usage" -Params $Params
 }
 
-Export-ModuleMember -Function *

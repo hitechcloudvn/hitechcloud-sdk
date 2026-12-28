@@ -86,7 +86,7 @@ public class BareMetal extends BaseResource {
 
     /** Update IP */
     public Map<String, Object> updateIp(int id, String ip, Map<String, Object> data) throws Exception {
-        return http.put(String.format("/service/%s/ips/%s", id, ip), data);
+        return http.post(String.format("/service/%s/ips/%s", id, ip), data);
     }
 
     /** Get reinstall info */
@@ -104,9 +104,23 @@ public class BareMetal extends BaseResource {
         return http.get(String.format("/service/%s/status", id));
     }
 
-    /** Power action */
+    /**
+     * Power action: POST /service/{id}/poweron, /poweroff or /reboot.
+     * Accepted actions (case-insensitive): poweron, on, start; poweroff, off, stop, shutdown; reboot, restart, reset.
+     */
     public Map<String, Object> power(int id, String action, Map<String, Object> data) throws Exception {
-        return http.post(String.format("/service/%s/power/%s", id, action), data);
+        return http.post(String.format("/service/%s/%s", id, powerRoute(action)), data);
+    }
+
+    /** Maps a power action or alias to its User API route; throws IllegalArgumentException for anything else. */
+    static String powerRoute(String action) {
+        String a = action == null ? "" : action.trim().toLowerCase(java.util.Locale.ROOT);
+        switch (a) {
+            case "poweron": case "on": case "start": return "poweron";
+            case "poweroff": case "off": case "stop": case "shutdown": return "poweroff";
+            case "reboot": case "restart": case "reset": return "reboot";
+            default: throw new IllegalArgumentException("Unsupported power action: " + action + " (use poweron, poweroff or reboot)");
+        }
     }
 
     /** Get server stock */

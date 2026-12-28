@@ -41,11 +41,11 @@
 }
 
 - (void)createDnssecRecord:(nullable NSDictionary *)params completion:(HCCompletionBlock)completion {
-    [self.httpClient post:@"/api/domain/{id}/dnssec" params:params completion:completion];
+    [self.httpClient put:@"/api/domain/{id}/dnssec" params:params completion:completion];
 }
 
 - (void)deleteDnssecRecord:(nullable NSDictionary *)params completion:(HCCompletionBlock)completion {
-    [self.httpClient delete:@"/api/domain/{id}/dnssec" params:params completion:completion];
+    [self.httpClient delete:@"/api/domain/{id}/dnssec/{key}" params:params completion:completion];
 }
 
 - (void)registerNameserver:(nullable NSDictionary *)params completion:(HCCompletionBlock)completion {

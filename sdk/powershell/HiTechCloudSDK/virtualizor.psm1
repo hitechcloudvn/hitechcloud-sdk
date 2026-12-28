@@ -24,4 +24,3 @@ function Get-HCVirtualizorChangeSshKey {
     Invoke-HCRequest -Method "POST" -Path "/api/service/{id}/vms/{vmid}/addsshkey" -Params $Params
 }
 
-Export-ModuleMember -Function *

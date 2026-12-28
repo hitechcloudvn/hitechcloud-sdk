@@ -12,4 +12,3 @@ function Get-HCServiceStatusGet {
     Invoke-HCRequest -Method "PUT" -Path "/api/statuses/{id}" -Params $Params
 }
 
-Export-ModuleMember -Function *

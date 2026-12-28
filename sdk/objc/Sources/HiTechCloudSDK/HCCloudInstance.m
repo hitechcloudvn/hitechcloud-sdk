@@ -57,7 +57,7 @@
 }
 
 - (void)assignIp:(nullable NSDictionary *)params completion:(HCCompletionBlock)completion {
-    [self.httpClient post:@"/api/service/{id}/vms/{vmid}/ips" params:params completion:completion];
+    [HCHTTPClient unavailable:@"not available in the HiTechCloud User API: POST service/{id}/vms/{vmid}/ips (list IPs with GET service/{id}/vms/{vmid}/ips; add or remove them in the client area)" completion:completion];
 }
 
 - (void)listInterfaces:(nullable NSDictionary *)params completion:(HCCompletionBlock)completion {
@@ -73,43 +73,43 @@
 }
 
 - (void)getDiskUsage:(nullable NSDictionary *)params completion:(HCCompletionBlock)completion {
-    [self.httpClient get:@"/api/service/{id}/vms/{vmid}/usage/disk" params:params completion:completion];
+    [HCHTTPClient unavailable:@"not available in the HiTechCloud User API: GET service/{id}/vms/{vmid}/usage/disk (use the client area)" completion:completion];
 }
 
 - (void)listDisks:(nullable NSDictionary *)params completion:(HCCompletionBlock)completion {
-    [self.httpClient get:@"/api/service/{id}/vms/{vmid}/storage" params:params completion:completion];
+    [HCHTTPClient unavailable:@"not available in the HiTechCloud User API: GET service/{id}/vms/{vmid}/storage (use the client area)" completion:completion];
 }
 
 - (void)resizeDisk:(nullable NSDictionary *)params completion:(HCCompletionBlock)completion {
-    [self.httpClient put:@"/api/service/{id}/vms/{vmid}/storage/{diskid}" params:params completion:completion];
+    [HCHTTPClient unavailable:@"not available in the HiTechCloud User API: PUT service/{id}/vms/{vmid}/storage/{diskid} (use the client area)" completion:completion];
 }
 
 - (void)listIsoImages:(nullable NSDictionary *)params completion:(HCCompletionBlock)completion {
-    [self.httpClient get:@"/api/service/{id}/images" params:params completion:completion];
+    [HCHTTPClient unavailable:@"not available in the HiTechCloud User API: GET service/{id}/images (use the client area)" completion:completion];
 }
 
 - (void)addIsoImage:(nullable NSDictionary *)params completion:(HCCompletionBlock)completion {
-    [self.httpClient post:@"/api/service/{id}/images" params:params completion:completion];
+    [HCHTTPClient unavailable:@"not available in the HiTechCloud User API: POST service/{id}/images (use the client area)" completion:completion];
 }
 
 - (void)listAvailableIps:(nullable NSDictionary *)params completion:(HCCompletionBlock)completion {
-    [self.httpClient get:@"/api/service/{id}/vms/{vmid}/interfaces/{iface}/ips" params:params completion:completion];
+    [self.httpClient get:@"/api/service/{id}/vms/{vmid}/ips" params:params completion:completion];
 }
 
 - (void)removeIp:(nullable NSDictionary *)params completion:(HCCompletionBlock)completion {
-    [self.httpClient delete:@"/api/service/{id}/vms/{vmid}/ips/{ipid}" params:params completion:completion];
+    [HCHTTPClient unavailable:@"not available in the HiTechCloud User API: DELETE service/{id}/vms/{vmid}/ips/{ipid} (list IPs with GET service/{id}/vms/{vmid}/ips; add or remove them in the client area)" completion:completion];
 }
 
 - (void)getRdns:(nullable NSDictionary *)params completion:(HCCompletionBlock)completion {
-    [self.httpClient get:@"/api/service/{id}/vms/{vmid}/rdns" params:params completion:completion];
+    [HCHTTPClient unavailable:@"not available in the HiTechCloud User API: GET service/{id}/vms/{vmid}/rdns (use the Network Services rDNS call (service/{id}/rdns))" completion:completion];
 }
 
 - (void)updateRdns:(nullable NSDictionary *)params completion:(HCCompletionBlock)completion {
-    [self.httpClient post:@"/api/service/{id}/vms/{vmid}/rdns" params:params completion:completion];
+    [HCHTTPClient unavailable:@"not available in the HiTechCloud User API: POST service/{id}/vms/{vmid}/rdns (use the Network Services rDNS call (service/{id}/rdns))" completion:completion];
 }
 
 - (void)rebuildNetwork:(nullable NSDictionary *)params completion:(HCCompletionBlock)completion {
-    [self.httpClient post:@"/api/service/{id}/vms/{vmid}/rebuild_network" params:params completion:completion];
+    [HCHTTPClient unavailable:@"not available in the HiTechCloud User API: POST service/{id}/vms/{vmid}/rebuild_network (use the client area)" completion:completion];
 }
 
 @end

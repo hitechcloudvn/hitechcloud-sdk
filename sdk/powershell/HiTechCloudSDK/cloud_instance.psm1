@@ -69,7 +69,7 @@ function Get-HCCloudInstanceListVmIps {
 function Get-HCCloudInstanceAssignIp {
     [CmdletBinding()]
     param([hashtable]$Params = @{})
-    Invoke-HCRequest -Method "POST" -Path "/api/service/{id}/vms/{vmid}/ips" -Params $Params
+    throw "not available in the HiTechCloud User API: POST service/{id}/vms/{vmid}/ips (list IPs with GET service/{id}/vms/{vmid}/ips; add or remove them in the client area)"
 }
 
 function Get-HCCloudInstanceListInterfaces {
@@ -93,61 +93,60 @@ function Get-HCCloudInstanceGetNetworkUsage {
 function Get-HCCloudInstanceGetDiskUsage {
     [CmdletBinding()]
     param([hashtable]$Params = @{})
-    Invoke-HCRequest -Method "GET" -Path "/api/service/{id}/vms/{vmid}/usage/disk" -Params $Params
+    throw "not available in the HiTechCloud User API: GET service/{id}/vms/{vmid}/usage/disk (use the client area)"
 }
 
 function Get-HCCloudInstanceListDisks {
     [CmdletBinding()]
     param([hashtable]$Params = @{})
-    Invoke-HCRequest -Method "GET" -Path "/api/service/{id}/vms/{vmid}/storage" -Params $Params
+    throw "not available in the HiTechCloud User API: GET service/{id}/vms/{vmid}/storage (use the client area)"
 }
 
 function Get-HCCloudInstanceResizeDisk {
     [CmdletBinding()]
     param([hashtable]$Params = @{})
-    Invoke-HCRequest -Method "PUT" -Path "/api/service/{id}/vms/{vmid}/storage/{diskid}" -Params $Params
+    throw "not available in the HiTechCloud User API: PUT service/{id}/vms/{vmid}/storage/{diskid} (use the client area)"
 }
 
 function Get-HCCloudInstanceListIsoImages {
     [CmdletBinding()]
     param([hashtable]$Params = @{})
-    Invoke-HCRequest -Method "GET" -Path "/api/service/{id}/images" -Params $Params
+    throw "not available in the HiTechCloud User API: GET service/{id}/images (use the client area)"
 }
 
 function Get-HCCloudInstanceAddIsoImage {
     [CmdletBinding()]
     param([hashtable]$Params = @{})
-    Invoke-HCRequest -Method "POST" -Path "/api/service/{id}/images" -Params $Params
+    throw "not available in the HiTechCloud User API: POST service/{id}/images (use the client area)"
 }
 
 function Get-HCCloudInstanceListAvailableIps {
     [CmdletBinding()]
     param([hashtable]$Params = @{})
-    Invoke-HCRequest -Method "GET" -Path "/api/service/{id}/vms/{vmid}/interfaces/{iface}/ips" -Params $Params
+    Invoke-HCRequest -Method "GET" -Path "/api/service/{id}/vms/{vmid}/ips" -Params $Params
 }
 
 function Get-HCCloudInstanceRemoveIp {
     [CmdletBinding()]
     param([hashtable]$Params = @{})
-    Invoke-HCRequest -Method "DELETE" -Path "/api/service/{id}/vms/{vmid}/ips/{ipid}" -Params $Params
+    throw "not available in the HiTechCloud User API: DELETE service/{id}/vms/{vmid}/ips/{ipid} (list IPs with GET service/{id}/vms/{vmid}/ips; add or remove them in the client area)"
 }
 
 function Get-HCCloudInstanceGetRdns {
     [CmdletBinding()]
     param([hashtable]$Params = @{})
-    Invoke-HCRequest -Method "GET" -Path "/api/service/{id}/vms/{vmid}/rdns" -Params $Params
+    throw "not available in the HiTechCloud User API: GET service/{id}/vms/{vmid}/rdns (use the Network Services rDNS call (service/{id}/rdns))"
 }
 
 function Get-HCCloudInstanceUpdateRdns {
     [CmdletBinding()]
     param([hashtable]$Params = @{})
-    Invoke-HCRequest -Method "POST" -Path "/api/service/{id}/vms/{vmid}/rdns" -Params $Params
+    throw "not available in the HiTechCloud User API: POST service/{id}/vms/{vmid}/rdns (use the Network Services rDNS call (service/{id}/rdns))"
 }
 
 function Get-HCCloudInstanceRebuildNetwork {
     [CmdletBinding()]
     param([hashtable]$Params = @{})
-    Invoke-HCRequest -Method "POST" -Path "/api/service/{id}/vms/{vmid}/rebuild_network" -Params $Params
+    throw "not available in the HiTechCloud User API: POST service/{id}/vms/{vmid}/rebuild_network (use the client area)"
 }
 
-Export-ModuleMember -Function *

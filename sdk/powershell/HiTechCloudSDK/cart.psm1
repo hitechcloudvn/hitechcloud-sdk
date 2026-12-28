@@ -36,4 +36,3 @@ function Get-HCCartGetQuote {
     Invoke-HCRequest -Method "POST" -Path "/api/quote" -Params $Params
 }
 
-Export-ModuleMember -Function *

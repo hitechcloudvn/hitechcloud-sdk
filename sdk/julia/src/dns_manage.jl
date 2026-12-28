@@ -45,16 +45,16 @@ function get_dnssec_records(r::DnsManageResource; kwargs...)
     http_get(r.http, "/api/domain/{id}/dnssec"; params = params)
 end
 
-# POST /api/domain/{id}/dnssec - Create DNSSEC record
+# PUT /api/domain/{id}/dnssec - Create DNSSEC record
 function create_dnssec_record(r::DnsManageResource; kwargs...)
     params = Dict(kwargs)
-    http_post(r.http, "/api/domain/{id}/dnssec"; params = params)
+    http_put(r.http, "/api/domain/{id}/dnssec"; params = params)
 end
 
-# DELETE /api/domain/{id}/dnssec - Remove DNSSEC record
+# DELETE /api/domain/{id}/dnssec/{key} - Remove DNSSEC record
 function delete_dnssec_record(r::DnsManageResource; kwargs...)
     params = Dict(kwargs)
-    http_delete(r.http, "/api/domain/{id}/dnssec"; params = params)
+    http_delete(r.http, "/api/domain/{id}/dnssec/{key}"; params = params)
 end
 
 # POST /api/domain/{id}/reg - Register domain nameserver

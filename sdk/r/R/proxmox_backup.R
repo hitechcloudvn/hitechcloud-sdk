@@ -14,7 +14,7 @@ ProxmoxBackupResource <- function(http) {
 #' @param ... Additional parameters
 #' @return API response
 getConnectionInfo <- function(self, ...) {
-  self$http$get("/api/service/{id}/pbs", list(...))
+  hc_unavailable("not available in the HiTechCloud User API: GET service/{id}/pbs (use the client area)")
 }
 
 #' GET /api/service/{id}/pbs/credentials - Get backup credentials
@@ -22,7 +22,7 @@ getConnectionInfo <- function(self, ...) {
 #' @param ... Additional parameters
 #' @return API response
 getCredentials <- function(self, ...) {
-  self$http$get("/api/service/{id}/pbs/credentials", list(...))
+  hc_unavailable("not available in the HiTechCloud User API: GET service/{id}/pbs/credentials (use the client area)")
 }
 
 #' GET /api/service/{id}/pbs/usage - Get backup usage
@@ -30,7 +30,7 @@ getCredentials <- function(self, ...) {
 #' @param ... Additional parameters
 #' @return API response
 getUsage <- function(self, ...) {
-  self$http$get("/api/service/{id}/pbs/usage", list(...))
+  hc_unavailable("not available in the HiTechCloud User API: GET service/{id}/pbs/usage (use the client area)")
 }
 
 #' GET /api/service/{id}/pbs/metrics - Get backup metrics
@@ -38,7 +38,7 @@ getUsage <- function(self, ...) {
 #' @param ... Additional parameters
 #' @return API response
 getMetrics <- function(self, ...) {
-  self$http$get("/api/service/{id}/pbs/metrics", list(...))
+  hc_unavailable("not available in the HiTechCloud User API: GET service/{id}/pbs/metrics (use the client area)")
 }
 
 #' GET /api/service/{id}/pbs/snapshots - List snapshots
@@ -46,7 +46,7 @@ getMetrics <- function(self, ...) {
 #' @param ... Additional parameters
 #' @return API response
 listSnapshots <- function(self, ...) {
-  self$http$get("/api/service/{id}/pbs/snapshots", list(...))
+  hc_unavailable("not available in the HiTechCloud User API: GET service/{id}/pbs/snapshots (use the client area)")
 }
 
 #' GET /api/service/{id}/pbs/groups - List backup groups
@@ -54,7 +54,7 @@ listSnapshots <- function(self, ...) {
 #' @param ... Additional parameters
 #' @return API response
 listGroups <- function(self, ...) {
-  self$http$get("/api/service/{id}/pbs/groups", list(...))
+  hc_unavailable("not available in the HiTechCloud User API: GET service/{id}/pbs/groups (use the client area)")
 }
 
 #' POST /api/service/{id}/pbs/password - Change backup password
@@ -62,7 +62,7 @@ listGroups <- function(self, ...) {
 #' @param ... Additional parameters
 #' @return API response
 changePassword <- function(self, ...) {
-  self$http$post("/api/service/{id}/pbs/password", list(...))
+  hc_unavailable("not available in the HiTechCloud User API: POST service/{id}/pbs/password (use the client area)")
 }
 
 #' POST /api/service/{id}/pbs/token - Rotate API token
@@ -70,7 +70,7 @@ changePassword <- function(self, ...) {
 #' @param ... Additional parameters
 #' @return API response
 rotateToken <- function(self, ...) {
-  self$http$post("/api/service/{id}/pbs/token", list(...))
+  hc_unavailable("not available in the HiTechCloud User API: POST service/{id}/pbs/token (use the client area)")
 }
 
 #' DELETE /api/service/{id}/pbs/token - Revoke API token
@@ -78,6 +78,6 @@ rotateToken <- function(self, ...) {
 #' @param ... Additional parameters
 #' @return API response
 revokeToken <- function(self, ...) {
-  self$http$delete("/api/service/{id}/pbs/token", list(...))
+  hc_unavailable("not available in the HiTechCloud User API: DELETE service/{id}/pbs/token (use the client area)")
 }
 

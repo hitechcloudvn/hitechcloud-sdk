@@ -5,7 +5,7 @@
 [![CI](https://github.com/hitechcloudvn/hitechcloud-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-sdk/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-SDK đa ngôn ngữ chính thức cho [HiTechCloud User API](https://developers.hitechcloud.vn/user-api): dịch vụ, tên miền, DNS, hoá đơn, phiếu hỗ trợ, chứng chỉ SSL và nhiều hơn nữa (348 endpoint, 38 nhóm).
+SDK đa ngôn ngữ chính thức cho [HiTechCloud User API](https://developers.hitechcloud.vn/user-api): dịch vụ, tên miền, DNS, hoá đơn, phiếu hỗ trợ, chứng chỉ SSL và nhiều hơn nữa (353 thao tác trên 297 path, 51 nhóm, khớp `openapi.json`).
 
 Tài liệu: <https://developers.hitechcloud.vn/sdk>
 
@@ -53,10 +53,12 @@ export HITECHCLOUD_TOKEN=hbuat_xxx                          # my.hitechcloud.vn 
 curl -s "$HITECHCLOUD_API_URL/details" -H "Authorization: Bearer $HITECHCLOUD_TOKEN"
 ```
 
+> **Cài từ GitHub.** Gói npm và PyPI chưa đăng: Node.js cài từ tệp .tgz gắn ở mỗi [GitHub release](https://github.com/hitechcloudvn/hitechcloud-sdk/releases), Python cài từ git tag như dưới đây. PHP (Packagist), Rust (crates.io) và Go (module proxy) lấy từ registry; Java, Kotlin, C# và Ruby có trên GitHub Packages (cần GitHub token) hoặc build từ mã nguồn; Swift và Dart lấy thẳng từ git tag.
+
 ### TypeScript / JavaScript
 
 ```bash
-npm install hitechcloud-sdk
+npm install https://github.com/hitechcloudvn/hitechcloud-sdk/releases/download/v2.3.0/hitechcloud-sdk-2.3.0.tgz
 ```
 
 ```ts
@@ -75,7 +77,7 @@ const ote = new HiTechCloud({ baseUrl: "ote", username: "demo@ote.hitechcloud.vn
 ### Python
 
 ```bash
-pip install hitechcloud-sdk
+pip install "hitechcloud-sdk @ git+https://github.com/hitechcloudvn/hitechcloud-sdk@v2.3.0#subdirectory=sdk/python"
 ```
 
 ```python
@@ -90,7 +92,7 @@ for ticket in client.paginate("/tickets", "tickets", per_page=50):
 ### Go
 
 ```bash
-go get github.com/hitechcloudvn/hitechcloud-sdk/sdk/go/v2
+go get github.com/hitechcloudvn/hitechcloud-sdk/sdk/go/v2@v2.3.0
 ```
 
 ```go
@@ -113,7 +115,7 @@ $services = $client->services->list();
 ### Rust
 
 ```toml
-hitechcloud-sdk = "2.1"   # features = ["blocking"] cho client đồng bộ
+hitechcloud-sdk = "2.3"   # features = ["blocking"] cho client đồng bộ
 ```
 
 ```rust
@@ -124,7 +126,7 @@ let details = client.users.get_details().await?;
 ### Kotlin (JVM, Android)
 
 ```kotlin
-implementation("vn.hitechcloud:hitechcloud-sdk-kotlin:2.2.0") // GitHub Packages; xem sdk/kotlin
+implementation("vn.hitechcloud:hitechcloud-sdk-kotlin:2.3.0") // GitHub Packages; xem sdk/kotlin
 ```
 
 ```kotlin
@@ -137,7 +139,7 @@ val details = api.users.getDetails()
 `Package.swift` nằm ở gốc repo nên SwiftPM lấy gói thẳng theo tag:
 
 ```swift
-.package(url: "https://github.com/hitechcloudvn/hitechcloud-sdk.git", from: "2.2.0")
+.package(url: "https://github.com/hitechcloudvn/hitechcloud-sdk.git", from: "2.3.0")
 // .product(name: "HiTechCloudSDK", package: "hitechcloud-sdk")
 ```
 
@@ -150,7 +152,7 @@ let details = try await api.users.getDetails()
 
 ```yaml
 hitechcloud_sdk:
-  git: { url: https://github.com/hitechcloudvn/hitechcloud-sdk.git, path: sdk/dart, ref: v2.2.0 }
+  git: { url: https://github.com/hitechcloudvn/hitechcloud-sdk.git, path: sdk/dart, ref: v2.3.0 }
 ```
 
 ```dart
@@ -160,21 +162,25 @@ final details = await api.users.getDetails();
 
 Java, C# và Ruby theo cùng mô hình; xem từng thư mục trong [`sdk/`](sdk).
 
+### Endpoint không có trong User API
+
+Mọi lời gọi của SDK được CI đối chiếu với [`openapi.json`](openapi.json), bản sao đặc tả production <https://api.hitechcloud.vn/openapi.json> (`tools/check_spec_paths.py`). Từ 2.3.0, các hàm mà endpoint không tồn tại (Proxmox Backup `service/{id}/pbs*`, storage/images/rDNS/hostname/rebuild-network của VM, `EmailMfaV2`, `PasskeyV2`, `Vneidekyc`) giữ nguyên tên nhưng báo lỗi *EndpointNotAvailable* mà không gửi request; xem [CHANGELOG.vi.md](CHANGELOG.vi.md).
+
 ## Ngôn ngữ được hỗ trợ
 
 | Ngôn ngữ | Gói | Trạng thái |
 |----------|-----|-----------|
-| Python | `hitechcloud-sdk` (PyPI) | ✅ v2 (thử lại, làm mới, 2FA) |
-| TypeScript / Node.js | `hitechcloud-sdk` (npm) | ✅ v2 (thử lại, làm mới, 2FA) |
+| Python | `hitechcloud-sdk` (git tag; PyPI sau) | ✅ v2 (thử lại, làm mới, 2FA) |
+| TypeScript / Node.js | `hitechcloud-sdk` (tệp .tgz trong release; npm sau) | ✅ v2 (thử lại, làm mới, 2FA) |
 | PHP | `hitechcloud/sdk` (Composer) | ✅ v2 (thử lại, làm mới, 2FA) |
 | Go | `github.com/hitechcloudvn/hitechcloud-sdk/sdk/go/v2` | ✅ v2 (thử lại, làm mới, 2FA) |
-| Ruby | `hitechcloud` (RubyGems) | ✅ v2 (thử lại, làm mới, 2FA) |
-| Java | `vn.hitechcloud:hitechcloud-sdk` (Maven) | ✅ v2 (thử lại, làm mới, 2FA) |
-| C# | `HiTechCloud.SDK` (NuGet) | ✅ v2 (thử lại, làm mới, 2FA) |
-| Kotlin | `vn.hitechcloud:hitechcloud-sdk-kotlin` (Maven) | ✅ v2 (retry, refresh, 2FA) |
+| Ruby | `hitechcloud` (GitHub Packages / git) | ✅ v2 (thử lại, làm mới, 2FA) |
+| Java | `vn.hitechcloud:hitechcloud-sdk` (GitHub Packages) | ✅ v2 (thử lại, làm mới, 2FA) |
+| C# | `HiTechCloud.SDK` (build từ mã nguồn) | ✅ v2 (thử lại, làm mới, 2FA) |
+| Kotlin | `vn.hitechcloud:hitechcloud-sdk-kotlin` (GitHub Packages) | ✅ v2 (retry, refresh, 2FA) |
 | Swift | `HiTechCloudSDK` (SwiftPM, root `Package.swift`) | ✅ v2 (retry, refresh, 2FA) |
 | Rust | `hitechcloud-sdk` (crates.io) | ✅ v2 (thử lại, làm mới, 2FA) |
-| Dart/Flutter | `hitechcloud_sdk` (pub.dev) | ✅ v2 (retry, refresh, 2FA) |
+| Dart/Flutter | `hitechcloud_sdk` (git; pub.dev sau) | ✅ v2 (retry, refresh, 2FA) |
 | R | `hitechcloudsdk` (CRAN) | ✅ |
 | Julia | `HiTechCloudSDK.jl` | ✅ |
 | Clojure | `hitechcloud/sdk` (Clojars) | ✅ |
@@ -184,27 +190,65 @@ Java, C# và Ruby theo cùng mô hình; xem từng thư mục trong [`sdk/`](sdk
 | PowerShell | `HiTechCloud.SDK` | ✅ |
 | C (libcurl) | `libhitechcloud` | ✅ |
 
-Các ngôn ngữ còn lại là bản chuyển thể giao diện v1; đường dẫn endpoint có thể còn tiền tố `/api` cũ (dùng chúng với URL `https://my.hitechcloud.vn` không kèm `/api`, hoặc ưu tiên một SDK v2).
+Các ngôn ngữ còn lại (R, Julia, Clojure, OCaml, Objective-C, Shell, PowerShell, C, F#) là **v1, cộng đồng duy trì, không được kiểm trong CI**: không có thử lại/làm mới/2FA, path đã kèm `/api` nên dùng URL gốc không có `/api` (`https://api.hitechcloud.vn`, OTE `https://ote.hitechcloud.vn`, có sẵn preset từ 2.3.0). Tham số path truyền theo tên, ví dụ `id=123` điền vào `{id}`; trước 2.3.0 placeholder bị gửi nguyên văn nên các lời gọi đó hỏng. Nên dùng SDK v2 cho môi trường thật.
 
 ## Nhóm API
 
-| Nhóm | Endpoint | Mô tả |
-|------|----------|-------|
-| Xác thực tài khoản | 6 | Đăng nhập, đăng xuất, làm mới token, đăng ký |
-| Hồ sơ người dùng | 3 | Xem/cập nhật thông tin tài khoản, nhật ký |
-| Tiếp thị liên kết (Affiliate) | 6 | Tổng quan, chiến dịch, hoa hồng, chi trả |
-| Thanh toán & Hợp đồng | 6 | Số dư, hóa đơn, phương thức thanh toán |
-| Hỗ trợ | 13 | Phiếu hỗ trợ, phòng ban, tin tức, kho kiến thức |
-| Liên hệ | 5 | CRUD liên hệ, phân quyền |
-| Miền (Domains) | 25 | WHOIS, nameserver, EPP, đăng ký miền |
-| Quản lý DNS | 10 | Bản ghi DNS, DNSSEC, đăng ký nameserver |
-| Chứng chỉ SSL | 6 | Danh sách, đặt mua, tải chứng chỉ |
-| Dịch vụ | 9 | Danh sách, chi tiết, hủy, gia hạn, chu kỳ thanh toán |
-| Giỏ hàng | 6 | Danh mục, sản phẩm, đơn hàng, báo giá |
-| DNS | 8 | Quản lý vùng DNS và bản ghi |
-| Thông báo | 3 | Thông báo cổng thông tin |
-| Dịch vụ Virtualizor | 4 | Tạm ngưng, mở lại, dựng lại VM, khóa SSH |
-| Cloud GPU | 6 | Khởi động lại, bật, tắt VM, quy tắc tường lửa |
+Sinh từ `openapi.json` (353 thao tác):
+
+| Nhóm | Thao tác |
+|------|---------:|
+| HiTechCloud AI Factory | 36 |
+| Domains | 26 |
+| Bare Metal & Colocation | 21 |
+| Cloud Virtual Machine | 20 |
+| AffiliatesAdvanced | 14 |
+| Partner | 13 |
+| Support | 13 |
+| Ceph S3 | 11 |
+| Cloud Service | 11 |
+| Billing & Contracts | 10 |
+| DNS Manage | 10 |
+| HiTechCloudProxmox | 10 |
+| WillExpired | 10 |
+| DNS | 9 |
+| Services | 9 |
+| WebNIC SSL | 9 |
+| Account Authentication | 6 |
+| Affiliate | 6 |
+| Cart | 6 |
+| Cloud GPU | 6 |
+| SSL Certificates | 6 |
+| URL Shortener | 6 |
+| ClouDNS | 5 |
+| Contacts | 5 |
+| Hosting Services | 5 |
+| Virtualizor Services | 5 |
+| Clientarea | 4 |
+| HiTechCloudIPAM | 4 |
+| HiTechCloudPMG | 4 |
+| LocationV2 | 4 |
+| vCloudStack Public Cloud | 4 |
+| Collocation Services | 3 |
+| DaouSign SSL | 3 |
+| DaouSign SSL v2 | 3 |
+| FibaCloud | 3 |
+| HiTechCloudVirtualizor | 3 |
+| Network Services | 3 |
+| Notifications | 3 |
+| User Profile | 3 |
+| UserApiTokens | 3 |
+| WebNIC SSL v3 | 3 |
+| OpenClaw Management | 2 |
+| OpenProvider Licenses | 2 |
+| Service Status | 2 |
+| Shadeform | 2 |
+| Software Licensing | 2 |
+| EasyDCIM | 1 |
+| EasyDCIMColocation | 1 |
+| IPProvisioningSingle | 1 |
+| InventoryManagerProvisioning | 1 |
+| Single Sign-On | 1 |
 
 ## Công cụ liên quan
 
@@ -227,6 +271,7 @@ cd sdk/python && pip install -e ".[dev]" && ruff check . && pytest
 cd sdk/go && go vet ./... && go test ./...
 cd sdk/php && composer install && vendor/bin/phpunit
 cd sdk/rust && cargo fmt --check && cargo clippy --all-targets --all-features -- -D warnings && cargo test --all-features
+python3 tools/check_spec_paths.py   # every SDK call must exist in openapi.json
 ```
 
 Kiểm thử thật (chỉ đọc) chỉ chạy khi có `HITECHCLOUD_TOKEN` (hoặc `HITECHCLOUD_USERNAME`/`HITECHCLOUD_PASSWORD`); CI bỏ qua.

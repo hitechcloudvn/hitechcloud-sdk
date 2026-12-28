@@ -39,7 +39,7 @@ module HiTechCloud
 
         # Update template
         def update_template(id, template_id, data)
-          @http.post("/service/%{id}/templates/%{template_id}" % { id: id, template_id: template_id }, data)
+          @http.post("/service/%{id}/templates/%{template_id}/update" % { id: id, template_id: template_id }, data)
         end
 
         # Delete template

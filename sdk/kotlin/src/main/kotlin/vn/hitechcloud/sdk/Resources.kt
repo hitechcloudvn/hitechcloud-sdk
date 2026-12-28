@@ -87,9 +87,9 @@ class DomainsResource internal constructor(private val s: Session) {
     suspend fun getEppCode(domainId: Any): JsonObject =
         s.request("GET", "/domain/${seg(domainId)}/epp")
 
-    /** GET /domain/{id}/sync - Sync domain */
+    /** POST /domain/{id}/sync - Sync domain */
     suspend fun sync(domainId: Any): JsonObject =
-        s.request("GET", "/domain/${seg(domainId)}/sync")
+        s.request("POST", "/domain/${seg(domainId)}/sync")
 
     /** GET /domain/{id}/reglock - Get registrar lock */
     suspend fun getRegLock(domainId: Any): JsonObject =
@@ -111,17 +111,17 @@ class DomainsResource internal constructor(private val s: Session) {
     suspend fun setContacts(domainId: Any, data: Map<String, Any?> = emptyMap()): JsonObject =
         s.request("PUT", "/domain/${seg(domainId)}/contact", RequestOptions(body = toJsonElement(data)))
 
-    /** GET /domain/{id}/email/forwarding - Get email forwarding */
+    /** GET /domain/{id}/emforwarding - Get email forwarding */
     suspend fun getEmailForwarding(domainId: Any): JsonObject =
-        s.request("GET", "/domain/${seg(domainId)}/email/forwarding")
+        s.request("GET", "/domain/${seg(domainId)}/emforwarding")
 
-    /** PUT /domain/{id}/email/forwarding - Set email forwarding */
+    /** PUT /domain/{id}/emforwarding - Set email forwarding */
     suspend fun setEmailForwarding(domainId: Any, data: Map<String, Any?> = emptyMap()): JsonObject =
-        s.request("PUT", "/domain/${seg(domainId)}/email/forwarding", RequestOptions(body = toJsonElement(data)))
+        s.request("PUT", "/domain/${seg(domainId)}/emforwarding", RequestOptions(body = toJsonElement(data)))
 
-    /** GET /domain/availability/{domain} - Check availability */
+    /** POST /domain/lookup - Check availability (body {"name": domain}) */
     suspend fun checkAvailability(domain: Any): JsonObject =
-        s.request("GET", "/domain/availability/${seg(domain)}")
+        s.request("POST", "/domain/lookup", RequestOptions(body = toJsonElement(mapOf("name" to domain.toString()))))
 
     /** GET /domain/order - List domain orders */
     suspend fun listOrders(params: Map<String, Any?> = emptyMap()): JsonObject =
@@ -182,13 +182,19 @@ class DnsManageResource internal constructor(private val s: Session) {
     suspend fun getDnssec(domainId: Any): JsonObject =
         s.request("GET", "/domain/${seg(domainId)}/dnssec")
 
-    /** POST /domain/{id}/dnssec - Create DNSSEC record */
+    /** PUT /domain/{id}/dnssec - Add DNSSEC key */
     suspend fun createDnssec(domainId: Any, data: Map<String, Any?> = emptyMap()): JsonObject =
-        s.request("POST", "/domain/${seg(domainId)}/dnssec", RequestOptions(body = toJsonElement(data)))
+        s.request("PUT", "/domain/${seg(domainId)}/dnssec", RequestOptions(body = toJsonElement(data)))
 
-    /** DELETE /domain/{id}/dnssec - Delete DNSSEC record */
-    suspend fun deleteDnssec(domainId: Any, data: Map<String, Any?> = emptyMap()): JsonObject =
-        s.request("DELETE", "/domain/${seg(domainId)}/dnssec", RequestOptions(body = toJsonElement(data)))
+    /**
+     * DELETE /domain/{id}/dnssec/{key} - Remove one DNSSEC key. The key is `data["key"]` (or `data["id"]`);
+     * without it an [IllegalArgumentException] is thrown and no request is sent.
+     */
+    suspend fun deleteDnssec(domainId: Any, data: Map<String, Any?> = emptyMap()): JsonObject {
+        val key = data["key"] ?: data["id"]
+            ?: throw IllegalArgumentException("deleteDnssec needs data[\"key\"] (DELETE domain/{id}/dnssec/{key})")
+        return s.request("DELETE", "/domain/${seg(domainId)}/dnssec/${seg(key)}")
+    }
 }
 
 /** Dns endpoints. */
@@ -484,8 +490,9 @@ class CloudServiceResource internal constructor(private val s: Session) {
         s.request("POST", "/service/${seg(serviceId)}/vms/${seg(vmId)}/reset")
 
     /** POST /service/{id}/vms/{vmid}/hostname - Set hostname */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun setHostname(serviceId: Any, vmId: Any, data: Map<String, Any?> = emptyMap()): JsonObject =
-        s.request("POST", "/service/${seg(serviceId)}/vms/${seg(vmId)}/hostname", RequestOptions(body = toJsonElement(data)))
+        notAvailable("CloudServiceResource.setHostname", "POST service/{id}/vms/{vmid}/hostname", "use BareMetalResource.setHostname (service/{id}/hostname)")
 
     /** GET /service/{id}/vms/{vmid}/ippool - Get IP pool */
     suspend fun getIpPool(serviceId: Any, vmId: Any): JsonObject =
@@ -604,9 +611,9 @@ class BareMetalResource internal constructor(private val s: Session) {
     suspend fun getIp(serviceId: Any, ip: Any): JsonObject =
         s.request("GET", "/service/${seg(serviceId)}/ips/${seg(ip)}")
 
-    /** PUT /service/{id}/ips/{ip} - Update IP */
+    /** POST /service/{id}/ips/{ip} - Update IP */
     suspend fun updateIp(serviceId: Any, ip: Any, data: Map<String, Any?> = emptyMap()): JsonObject =
-        s.request("PUT", "/service/${seg(serviceId)}/ips/${seg(ip)}", RequestOptions(body = toJsonElement(data)))
+        s.request("POST", "/service/${seg(serviceId)}/ips/${seg(ip)}", RequestOptions(body = toJsonElement(data)))
 
     /** GET /service/{id}/reinstall - Get reinstall info */
     suspend fun getReinstall(serviceId: Any): JsonObject =
@@ -620,9 +627,12 @@ class BareMetalResource internal constructor(private val s: Session) {
     suspend fun getStatus(serviceId: Any): JsonObject =
         s.request("GET", "/service/${seg(serviceId)}/status")
 
-    /** POST /service/{id}/power/{action} - Power action */
+    /**
+     * POST /service/{id}/poweron | poweroff | reboot - Power action. Accepted (case-insensitive): poweron, on, start;
+     * poweroff, off, stop, shutdown; reboot, restart, reset. Anything else throws [IllegalArgumentException].
+     */
     suspend fun powerAction(serviceId: Any, action: Any): JsonObject =
-        s.request("POST", "/service/${seg(serviceId)}/power/${seg(action)}")
+        s.request("POST", "/service/${seg(serviceId)}/${powerRoute(action)}")
 
     /** GET /serverstock - Get server stock */
     suspend fun getServerStock(params: Map<String, Any?> = emptyMap()): JsonObject =
@@ -677,9 +687,9 @@ class HostingResource internal constructor(private val s: Session) {
     suspend fun getStatus(serviceId: Any): JsonObject =
         s.request("GET", "/service/${seg(serviceId)}/status")
 
-    /** GET /service/{id}/bandwidth-graphs - Get bandwidth graphs */
+    /** GET /service/{id}/bandwidth - Get bandwidth graphs (same data as getBandwidth) */
     suspend fun getBandwidthGraphs(serviceId: Any): JsonObject =
-        s.request("GET", "/service/${seg(serviceId)}/bandwidth-graphs")
+        s.request("GET", "/service/${seg(serviceId)}/bandwidth")
 
     /** GET /service/{id}/bandwidth - Get bandwidth */
     suspend fun getBandwidth(serviceId: Any): JsonObject =
@@ -756,8 +766,9 @@ class CloudInstanceResource internal constructor(private val s: Session) {
         s.request("GET", "/service/${seg(serviceId)}/vms/${seg(vmId)}/ips")
 
     /** POST /service/{id}/vms/{vmid}/ips - Add IP */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun addIp(serviceId: Any, vmId: Any, data: Map<String, Any?> = emptyMap()): JsonObject =
-        s.request("POST", "/service/${seg(serviceId)}/vms/${seg(vmId)}/ips", RequestOptions(body = toJsonElement(data)))
+        notAvailable("CloudInstanceResource.addIp", "POST service/{id}/vms/{vmid}/ips", "IPs are listed with CloudInstanceResource.listIps; add/remove them in the client area")
 
     /** GET /service/{id}/vms/{vmid}/interfaces - List interfaces */
     suspend fun listInterfaces(serviceId: Any, vmId: Any): JsonObject =
@@ -772,44 +783,53 @@ class CloudInstanceResource internal constructor(private val s: Session) {
         s.request("GET", "/service/${seg(serviceId)}/vms/${seg(vmId)}/usage/net")
 
     /** GET /service/{id}/vms/{vmid}/usage/disk - Get disk usage */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun getDiskUsage(serviceId: Any, vmId: Any): JsonObject =
-        s.request("GET", "/service/${seg(serviceId)}/vms/${seg(vmId)}/usage/disk")
+        notAvailable("CloudInstanceResource.getDiskUsage", "GET service/{id}/vms/{vmid}/usage/disk", "use the client area")
 
     /** GET /service/{id}/vms/{vmid}/storage - List storage */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun listStorage(serviceId: Any, vmId: Any): JsonObject =
-        s.request("GET", "/service/${seg(serviceId)}/vms/${seg(vmId)}/storage")
+        notAvailable("CloudInstanceResource.listStorage", "GET service/{id}/vms/{vmid}/storage", "use the client area")
 
     /** PUT /service/{id}/vms/{vmid}/storage/{diskid} - Resize storage */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun resizeStorage(serviceId: Any, vmId: Any, diskId: Any, data: Map<String, Any?> = emptyMap()): JsonObject =
-        s.request("PUT", "/service/${seg(serviceId)}/vms/${seg(vmId)}/storage/${seg(diskId)}", RequestOptions(body = toJsonElement(data)))
+        notAvailable("CloudInstanceResource.resizeStorage", "PUT service/{id}/vms/{vmid}/storage/{disk_id}", "use the client area")
 
     /** GET /service/{id}/images - List images */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun listImages(serviceId: Any): JsonObject =
-        s.request("GET", "/service/${seg(serviceId)}/images")
+        notAvailable("CloudInstanceResource.listImages", "GET service/{id}/images", "use the client area")
 
     /** POST /service/{id}/images - Create image */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun createImage(serviceId: Any, data: Map<String, Any?> = emptyMap()): JsonObject =
-        s.request("POST", "/service/${seg(serviceId)}/images", RequestOptions(body = toJsonElement(data)))
+        notAvailable("CloudInstanceResource.createImage", "POST service/{id}/images", "use the client area")
 
-    /** GET /service/{id}/vms/{vmid}/interfaces/{iface}/ips - Get interface IPs */
+    /** GET /service/{id}/vms/{vmid}/ips?iface={iface} - Get interface IPs */
     suspend fun getInterfaceIps(serviceId: Any, vmId: Any, iface: Any): JsonObject =
-        s.request("GET", "/service/${seg(serviceId)}/vms/${seg(vmId)}/interfaces/${seg(iface)}/ips")
+        s.request("GET", "/service/${seg(serviceId)}/vms/${seg(vmId)}/ips", RequestOptions(query = mapOf("iface" to iface)))
 
     /** DELETE /service/{id}/vms/{vmid}/ips/{ipid} - Delete IP */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun deleteIp(serviceId: Any, vmId: Any, ipId: Any): JsonObject =
-        s.request("DELETE", "/service/${seg(serviceId)}/vms/${seg(vmId)}/ips/${seg(ipId)}")
+        notAvailable("CloudInstanceResource.deleteIp", "DELETE service/{id}/vms/{vmid}/ips/{ip_id}", "IPs are listed with CloudInstanceResource.listIps; add/remove them in the client area")
 
     /** GET /service/{id}/vms/{vmid}/rdns - Get rDNS */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun getRdns(serviceId: Any, vmId: Any): JsonObject =
-        s.request("GET", "/service/${seg(serviceId)}/vms/${seg(vmId)}/rdns")
+        notAvailable("CloudInstanceResource.getRdns", "GET service/{id}/vms/{vmid}/rdns", "use NetworkServicesResource.getRdns/setRdns (service/{id}/rdns)")
 
     /** POST /service/{id}/vms/{vmid}/rdns - Set rDNS */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun setRdns(serviceId: Any, vmId: Any, data: Map<String, Any?> = emptyMap()): JsonObject =
-        s.request("POST", "/service/${seg(serviceId)}/vms/${seg(vmId)}/rdns", RequestOptions(body = toJsonElement(data)))
+        notAvailable("CloudInstanceResource.setRdns", "POST service/{id}/vms/{vmid}/rdns", "use NetworkServicesResource.getRdns/setRdns (service/{id}/rdns)")
 
     /** POST /service/{id}/vms/{vmid}/rebuild_network - Rebuild network */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun rebuildNetwork(serviceId: Any, vmId: Any): JsonObject =
-        s.request("POST", "/service/${seg(serviceId)}/vms/${seg(vmId)}/rebuild_network")
+        notAvailable("CloudInstanceResource.rebuildNetwork", "POST service/{id}/vms/{vmid}/rebuild_network", "use the client area")
 }
 
 /** CloudVm endpoints. */
@@ -1060,122 +1080,150 @@ class AiFactoryResource internal constructor(private val s: Session) {
 /** PasskeyV2 endpoints. */
 class PasskeyV2Resource internal constructor(private val s: Session) {
     /** GET /passkeyv2/status/{user_type}/{user_id} - Get MFA status */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun getMfaStatus(userType: Any, userId: Any): JsonObject =
-        s.request("GET", "/passkeyv2/status/${seg(userType)}/${seg(userId)}")
+        notAvailable("PasskeyV2Resource.getMfaStatus", "GET passkeyv2/status/{user_type}/{user_id}", "use the client area")
 
     /** GET /passkeyv2/credentials/{user_type}/{user_id} - List credentials */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun listCredentials(userType: Any, userId: Any): JsonObject =
-        s.request("GET", "/passkeyv2/credentials/${seg(userType)}/${seg(userId)}")
+        notAvailable("PasskeyV2Resource.listCredentials", "GET passkeyv2/credentials/{user_type}/{user_id}", "use the client area")
 
     /** POST /passkeyv2/credentials/{user_type}/{user_id}/delete - Delete credential */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun deleteCredential(userType: Any, userId: Any, data: Map<String, Any?> = emptyMap()): JsonObject =
-        s.request("POST", "/passkeyv2/credentials/${seg(userType)}/${seg(userId)}/delete", RequestOptions(body = toJsonElement(data)))
+        notAvailable("PasskeyV2Resource.deleteCredential", "POST passkeyv2/credentials/{user_type}/{user_id}/delete", "use the client area")
 
     /** POST /passkeyv2/email_otp/send - Send email OTP */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun sendEmailOtp(data: Map<String, Any?> = emptyMap()): JsonObject =
-        s.request("POST", "/passkeyv2/email_otp/send", RequestOptions(body = toJsonElement(data)))
+        notAvailable("PasskeyV2Resource.sendEmailOtp", "POST passkeyv2/email_otp/send", "use the client area")
 
     /** POST /passkeyv2/email_otp/verify - Verify email OTP */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun verifyEmailOtp(data: Map<String, Any?> = emptyMap()): JsonObject =
-        s.request("POST", "/passkeyv2/email_otp/verify", RequestOptions(body = toJsonElement(data)))
+        notAvailable("PasskeyV2Resource.verifyEmailOtp", "POST passkeyv2/email_otp/verify", "use the client area")
 
     /** POST /passkeyv2/disable/{user_type}/{user_id} - Disable MFA */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun disableMfa(userType: Any, userId: Any): JsonObject =
-        s.request("POST", "/passkeyv2/disable/${seg(userType)}/${seg(userId)}")
+        notAvailable("PasskeyV2Resource.disableMfa", "POST passkeyv2/disable/{user_type}/{user_id}", "use the client area")
 }
 
 /** EmailMfaV2 endpoints. */
 class EmailMfaV2Resource internal constructor(private val s: Session) {
     /** GET /email_mfa_v2/status/{user_type}/{user_id} - Get MFA status */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun getMfaStatus(userType: Any, userId: Any): JsonObject =
-        s.request("GET", "/email_mfa_v2/status/${seg(userType)}/${seg(userId)}")
+        notAvailable("EmailMfaV2Resource.getMfaStatus", "GET email_mfa_v2/status/{user_type}/{user_id}", "use the client area")
 
     /** POST /email_mfa_v2/send - Send code */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun sendCode(data: Map<String, Any?> = emptyMap()): JsonObject =
-        s.request("POST", "/email_mfa_v2/send", RequestOptions(body = toJsonElement(data)))
+        notAvailable("EmailMfaV2Resource.sendCode", "POST email_mfa_v2/send", "use the client area")
 
     /** POST /email_mfa_v2/verify - Verify code */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun verifyCode(data: Map<String, Any?> = emptyMap()): JsonObject =
-        s.request("POST", "/email_mfa_v2/verify", RequestOptions(body = toJsonElement(data)))
+        notAvailable("EmailMfaV2Resource.verifyCode", "POST email_mfa_v2/verify", "use the client area")
 
     /** GET /email_mfa_v2/list/{user_type}/{user_id} - List active codes */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun listActiveCodes(userType: Any, userId: Any): JsonObject =
-        s.request("GET", "/email_mfa_v2/list/${seg(userType)}/${seg(userId)}")
+        notAvailable("EmailMfaV2Resource.listActiveCodes", "GET email_mfa_v2/list/{user_type}/{user_id}", "use the client area")
 
     /** POST /email_mfa_v2/revokeall - Revoke all codes */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun revokeAllCodes(data: Map<String, Any?> = emptyMap()): JsonObject =
-        s.request("POST", "/email_mfa_v2/revokeall", RequestOptions(body = toJsonElement(data)))
+        notAvailable("EmailMfaV2Resource.revokeAllCodes", "POST email_mfa_v2/revokeall", "use the client area")
 
     /** POST /email_mfa_v2/disable - Disable MFA */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun disableMfa(): JsonObject =
-        s.request("POST", "/email_mfa_v2/disable")
+        notAvailable("EmailMfaV2Resource.disableMfa", "POST email_mfa_v2/disable", "use the client area")
 }
 
 /** VNeIdeKyc endpoints. */
 class VNeIdeKycResource internal constructor(private val s: Session) {
     /** GET /vneidekyc/ekyc/session - Start personal eKYC */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun startPersonalEkyc(params: Map<String, Any?> = emptyMap()): JsonObject =
-        s.request("GET", "/vneidekyc/ekyc/session", RequestOptions(query = params))
+        notAvailable("VNeIdeKycResource.startPersonalEkyc", "GET vneidekyc/ekyc/session", "use the client area")
 
     /** GET /vneidekyc/ekyc/session/{session_hash} - Get eKYC session */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun getEkycSession(sessionHash: Any): JsonObject =
-        s.request("GET", "/vneidekyc/ekyc/session/${seg(sessionHash)}")
+        notAvailable("VNeIdeKycResource.getEkycSession", "GET vneidekyc/ekyc/session/{id}", "use the client area")
 
     /** GET /vneidekyc/ekyc/list/{client_id} - List client sessions */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun listClientSessions(clientId: Any): JsonObject =
-        s.request("GET", "/vneidekyc/ekyc/list/${seg(clientId)}")
+        notAvailable("VNeIdeKycResource.listClientSessions", "GET vneidekyc/ekyc/list/{id}", "use the client area")
 
     /** POST /vneidekyc/ekyc/{session_hash}/upload - Upload file */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun uploadFile(sessionHash: Any, data: Map<String, Any?> = emptyMap()): JsonObject =
-        s.request("POST", "/vneidekyc/ekyc/${seg(sessionHash)}/upload", RequestOptions(body = toJsonElement(data)))
+        notAvailable("VNeIdeKycResource.uploadFile", "POST vneidekyc/ekyc/{id}/upload", "use the client area")
 
     /** POST /vneidekyc/ekyc/{session_hash}/submit - Submit eKYC */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun submitEkyc(sessionHash: Any, data: Map<String, Any?> = emptyMap()): JsonObject =
-        s.request("POST", "/vneidekyc/ekyc/${seg(sessionHash)}/submit", RequestOptions(body = toJsonElement(data)))
+        notAvailable("VNeIdeKycResource.submitEkyc", "POST vneidekyc/ekyc/{id}/submit", "use the client area")
 
     /** POST /vneidekyc/ekyc/{session_hash}/cancel - Cancel session */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun cancelSession(sessionHash: Any): JsonObject =
-        s.request("POST", "/vneidekyc/ekyc/${seg(sessionHash)}/cancel")
+        notAvailable("VNeIdeKycResource.cancelSession", "POST vneidekyc/ekyc/{id}/cancel", "use the client area")
 
     /** POST /vneidekyc/ekyc/{session_hash}/accept - Accept eKYC */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun acceptEkyc(sessionHash: Any): JsonObject =
-        s.request("POST", "/vneidekyc/ekyc/${seg(sessionHash)}/accept")
+        notAvailable("VNeIdeKycResource.acceptEkyc", "POST vneidekyc/ekyc/{id}/accept", "use the client area")
 
     /** POST /vneidekyc/ekyc/{session_hash}/reject - Reject eKYC */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun rejectEkyc(sessionHash: Any, data: Map<String, Any?> = emptyMap()): JsonObject =
-        s.request("POST", "/vneidekyc/ekyc/${seg(sessionHash)}/reject", RequestOptions(body = toJsonElement(data)))
+        notAvailable("VNeIdeKycResource.rejectEkyc", "POST vneidekyc/ekyc/{id}/reject", "use the client area")
 
     /** POST /vneidekyc/org/lookup - Lookup organization */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun lookupOrganization(data: Map<String, Any?> = emptyMap()): JsonObject =
-        s.request("POST", "/vneidekyc/org/lookup", RequestOptions(body = toJsonElement(data)))
+        notAvailable("VNeIdeKycResource.lookupOrganization", "POST vneidekyc/org/lookup", "use the client area")
 
     /** POST /vneidekyc/org/start - Start org verification */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun startOrgVerification(data: Map<String, Any?> = emptyMap()): JsonObject =
-        s.request("POST", "/vneidekyc/org/start", RequestOptions(body = toJsonElement(data)))
+        notAvailable("VNeIdeKycResource.startOrgVerification", "POST vneidekyc/org/start", "use the client area")
 
     /** GET /vneidekyc/org/{org_hash} - Get organization */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun getOrganization(orgHash: Any): JsonObject =
-        s.request("GET", "/vneidekyc/org/${seg(orgHash)}")
+        notAvailable("VNeIdeKycResource.getOrganization", "GET vneidekyc/org/{id}", "use the client area")
 
     /** POST /vneidekyc/org/{org_hash}/accept - Accept organization */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun acceptOrganization(orgHash: Any): JsonObject =
-        s.request("POST", "/vneidekyc/org/${seg(orgHash)}/accept")
+        notAvailable("VNeIdeKycResource.acceptOrganization", "POST vneidekyc/org/{id}/accept", "use the client area")
 
     /** POST /vneidekyc/org/{org_hash}/reject - Reject organization */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun rejectOrganization(orgHash: Any, data: Map<String, Any?> = emptyMap()): JsonObject =
-        s.request("POST", "/vneidekyc/org/${seg(orgHash)}/reject", RequestOptions(body = toJsonElement(data)))
+        notAvailable("VNeIdeKycResource.rejectOrganization", "POST vneidekyc/org/{id}/reject", "use the client area")
 
     /** POST /vneidekyc/pdf/upload - Upload signed PDF */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun uploadSignedPdf(data: Map<String, Any?> = emptyMap()): JsonObject =
-        s.request("POST", "/vneidekyc/pdf/upload", RequestOptions(body = toJsonElement(data)))
+        notAvailable("VNeIdeKycResource.uploadSignedPdf", "POST vneidekyc/pdf/upload", "use the client area")
 
     /** GET /vneidekyc/pdf/{pdf_hash} - Get signed PDF */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun getSignedPdf(pdfHash: Any): JsonObject =
-        s.request("GET", "/vneidekyc/pdf/${seg(pdfHash)}")
+        notAvailable("VNeIdeKycResource.getSignedPdf", "GET vneidekyc/pdf/{id}", "use the client area")
 
     /** GET /vneidekyc/client/{client_id}/status - Get client status */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun getClientStatus(clientId: Any): JsonObject =
-        s.request("GET", "/vneidekyc/client/${seg(clientId)}/status")
+        notAvailable("VNeIdeKycResource.getClientStatus", "GET vneidekyc/client/{id}/status", "use the client area")
 }
 
 /** WillExpired endpoints. */
@@ -1251,40 +1299,49 @@ class UrlShortenerResource internal constructor(private val s: Session) {
 /** ProxmoxBackup endpoints. */
 class ProxmoxBackupResource internal constructor(private val s: Session) {
     /** GET /service/{id}/pbs - Get connection info */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun getConnectionInfo(serviceId: Any): JsonObject =
-        s.request("GET", "/service/${seg(serviceId)}/pbs")
+        notAvailable("ProxmoxBackupResource.getConnectionInfo", "GET service/{id}/pbs", "use the client area")
 
     /** GET /service/{id}/pbs/credentials - Get credentials */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun getCredentials(serviceId: Any): JsonObject =
-        s.request("GET", "/service/${seg(serviceId)}/pbs/credentials")
+        notAvailable("ProxmoxBackupResource.getCredentials", "GET service/{id}/pbs/credentials", "use the client area")
 
     /** GET /service/{id}/pbs/usage - Get usage */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun getUsage(serviceId: Any): JsonObject =
-        s.request("GET", "/service/${seg(serviceId)}/pbs/usage")
+        notAvailable("ProxmoxBackupResource.getUsage", "GET service/{id}/pbs/usage", "use the client area")
 
     /** GET /service/{id}/pbs/metrics - Get metrics */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun getMetrics(serviceId: Any): JsonObject =
-        s.request("GET", "/service/${seg(serviceId)}/pbs/metrics")
+        notAvailable("ProxmoxBackupResource.getMetrics", "GET service/{id}/pbs/metrics", "use the client area")
 
     /** GET /service/{id}/pbs/snapshots - List snapshots */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun listSnapshots(serviceId: Any): JsonObject =
-        s.request("GET", "/service/${seg(serviceId)}/pbs/snapshots")
+        notAvailable("ProxmoxBackupResource.listSnapshots", "GET service/{id}/pbs/snapshots", "use the client area")
 
     /** GET /service/{id}/pbs/groups - List groups */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun listGroups(serviceId: Any): JsonObject =
-        s.request("GET", "/service/${seg(serviceId)}/pbs/groups")
+        notAvailable("ProxmoxBackupResource.listGroups", "GET service/{id}/pbs/groups", "use the client area")
 
     /** POST /service/{id}/pbs/password - Change password */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun changePassword(serviceId: Any, data: Map<String, Any?> = emptyMap()): JsonObject =
-        s.request("POST", "/service/${seg(serviceId)}/pbs/password", RequestOptions(body = toJsonElement(data)))
+        notAvailable("ProxmoxBackupResource.changePassword", "POST service/{id}/pbs/password", "use the client area")
 
     /** POST /service/{id}/pbs/token - Rotate token */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun rotateToken(serviceId: Any): JsonObject =
-        s.request("POST", "/service/${seg(serviceId)}/pbs/token")
+        notAvailable("ProxmoxBackupResource.rotateToken", "POST service/{id}/pbs/token", "use the client area")
 
     /** DELETE /service/{id}/pbs/token - Revoke token */
+    @Deprecated("Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.")
     suspend fun revokeToken(serviceId: Any): JsonObject =
-        s.request("DELETE", "/service/${seg(serviceId)}/pbs/token")
+        notAvailable("ProxmoxBackupResource.revokeToken", "DELETE service/{id}/pbs/token", "use the client area")
 }
 
 /** CephS3 endpoints. */
@@ -1469,3 +1526,15 @@ class PartnerResource internal constructor(private val s: Session) {
     suspend fun getRates(): JsonObject =
         s.request("GET", "/partner/rates")
 }
+
+/** Maps a power action or alias to its User API route (poweron, poweroff, reboot). */
+internal fun powerRoute(action: Any): String = when (action.toString().trim().lowercase()) {
+    "poweron", "on", "start" -> "poweron"
+    "poweroff", "off", "stop", "shutdown" -> "poweroff"
+    "reboot", "restart", "reset" -> "reboot"
+    else -> throw IllegalArgumentException("Unsupported power action: $action (use poweron, poweroff or reboot)")
+}
+
+/** Throws [EndpointNotAvailableException]: the endpoint is not part of the HiTechCloud User API. */
+internal fun notAvailable(method: String, route: String, hint: String): Nothing =
+    throw EndpointNotAvailableException("$method is not available in the HiTechCloud User API ($route); $hint")

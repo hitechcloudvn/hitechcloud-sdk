@@ -4,26 +4,26 @@ namespace HiTechCloud.SDK
 type IpamResource(httpClient: HttpClient) =
 
     /// GET /api/service/{id}/htcipam/ips - List IP addresses
-    member this.ListIps() =
+    member this.ListIps(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/service/{id}/htcipam/ips")
+            return! httpClient.RequestAsync("GET", "/api/service/{id}/htcipam/ips", defaultArg parameters Map.empty)
         }
 
     /// GET /api/service/{id}/htcipam/subnets - List subnets
-    member this.ListSubnets() =
+    member this.ListSubnets(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/service/{id}/htcipam/subnets")
+            return! httpClient.RequestAsync("GET", "/api/service/{id}/htcipam/subnets", defaultArg parameters Map.empty)
         }
 
     /// GET /api/service/{id}/htcipam/rdns - List reverse DNS records
-    member this.ListRdns() =
+    member this.ListRdns(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/service/{id}/htcipam/rdns")
+            return! httpClient.RequestAsync("GET", "/api/service/{id}/htcipam/rdns", defaultArg parameters Map.empty)
         }
 
     /// POST /api/service/{id}/htcipam/rdns - Set reverse DNS
-    member this.SetRdns() =
+    member this.SetRdns(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/service/{id}/htcipam/rdns")
+            return! httpClient.RequestAsync("POST", "/api/service/{id}/htcipam/rdns", defaultArg parameters Map.empty)
         }
 

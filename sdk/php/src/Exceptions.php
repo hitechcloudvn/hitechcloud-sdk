@@ -119,3 +119,11 @@ class ServerException extends HiTechCloudException
 class NetworkException extends HiTechCloudException
 {
 }
+
+/**
+ * Thrown without any HTTP request by SDK methods whose endpoint is not part of the HiTechCloud User API
+ * (openapi.json). The methods are kept so older code fails with a clear message instead of a 404.
+ */
+class EndpointNotAvailableException extends HiTechCloudException
+{
+}

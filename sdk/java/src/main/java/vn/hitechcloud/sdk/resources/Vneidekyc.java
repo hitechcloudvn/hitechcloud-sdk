@@ -9,84 +9,100 @@ public class Vneidekyc extends BaseResource {
         super(http);
     }
 
-    /** Create eKYC session */
+    /** Create eKYC session @deprecated not available in the HiTechCloud User API; always throws EndpointNotAvailableException. */
+    @Deprecated
     public Map<String, Object> ekycSession() throws Exception {
-        return http.get("/vneidekyc/ekyc/session");
+        return notAvailable("Vneidekyc.ekycSession", "GET vneidekyc/ekyc/session", "use the client area");
     }
 
-    /** Get session */
+    /** Get session @deprecated not available in the HiTechCloud User API; always throws EndpointNotAvailableException. */
+    @Deprecated
     public Map<String, Object> getSession(String sessionHash) throws Exception {
-        return http.get(String.format("/vneidekyc/ekyc/session/%s", sessionHash));
+        return notAvailable("Vneidekyc.getSession", "GET vneidekyc/ekyc/session/{id}", "use the client area");
     }
 
-    /** List sessions */
+    /** List sessions @deprecated not available in the HiTechCloud User API; always throws EndpointNotAvailableException. */
+    @Deprecated
     public Map<String, Object> listSessions(int clientId) throws Exception {
-        return http.get(String.format("/vneidekyc/ekyc/list/%s", clientId));
+        return notAvailable("Vneidekyc.listSessions", "GET vneidekyc/ekyc/list/{id}", "use the client area");
     }
 
-    /** Upload document */
+    /** Upload document @deprecated not available in the HiTechCloud User API; always throws EndpointNotAvailableException. */
+    @Deprecated
     public Map<String, Object> upload(String sessionHash, Map<String, Object> data) throws Exception {
-        return http.post(String.format("/vneidekyc/ekyc/%s/upload", sessionHash), data);
+        return notAvailable("Vneidekyc.upload", "POST vneidekyc/ekyc/{id}/upload", "use the client area");
     }
 
-    /** Submit */
+    /** Submit @deprecated not available in the HiTechCloud User API; always throws EndpointNotAvailableException. */
+    @Deprecated
     public Map<String, Object> submit(String sessionHash) throws Exception {
-        return http.post(String.format("/vneidekyc/ekyc/%s/submit", sessionHash), null);
+        return notAvailable("Vneidekyc.submit", "POST vneidekyc/ekyc/{id}/submit", "use the client area");
     }
 
-    /** Cancel */
+    /** Cancel @deprecated not available in the HiTechCloud User API; always throws EndpointNotAvailableException. */
+    @Deprecated
     public Map<String, Object> cancel(String sessionHash) throws Exception {
-        return http.post(String.format("/vneidekyc/ekyc/%s/cancel", sessionHash), null);
+        return notAvailable("Vneidekyc.cancel", "POST vneidekyc/ekyc/{id}/cancel", "use the client area");
     }
 
-    /** Accept */
+    /** Accept @deprecated not available in the HiTechCloud User API; always throws EndpointNotAvailableException. */
+    @Deprecated
     public Map<String, Object> accept(String sessionHash) throws Exception {
-        return http.post(String.format("/vneidekyc/ekyc/%s/accept", sessionHash), null);
+        return notAvailable("Vneidekyc.accept", "POST vneidekyc/ekyc/{id}/accept", "use the client area");
     }
 
-    /** Reject */
+    /** Reject @deprecated not available in the HiTechCloud User API; always throws EndpointNotAvailableException. */
+    @Deprecated
     public Map<String, Object> reject(String sessionHash) throws Exception {
-        return http.post(String.format("/vneidekyc/ekyc/%s/reject", sessionHash), null);
+        return notAvailable("Vneidekyc.reject", "POST vneidekyc/ekyc/{id}/reject", "use the client area");
     }
 
-    /** Org lookup */
+    /** Org lookup @deprecated not available in the HiTechCloud User API; always throws EndpointNotAvailableException. */
+    @Deprecated
     public Map<String, Object> orgLookup(Map<String, Object> data) throws Exception {
-        return http.post("/vneidekyc/org/lookup", data);
+        return notAvailable("Vneidekyc.orgLookup", "POST vneidekyc/org/lookup", "use the client area");
     }
 
-    /** Start org verification */
+    /** Start org verification @deprecated not available in the HiTechCloud User API; always throws EndpointNotAvailableException. */
+    @Deprecated
     public Map<String, Object> orgStart(Map<String, Object> data) throws Exception {
-        return http.post("/vneidekyc/org/start", data);
+        return notAvailable("Vneidekyc.orgStart", "POST vneidekyc/org/start", "use the client area");
     }
 
-    /** Get org session */
+    /** Get org session @deprecated not available in the HiTechCloud User API; always throws EndpointNotAvailableException. */
+    @Deprecated
     public Map<String, Object> orgSession(String orgHash) throws Exception {
-        return http.get(String.format("/vneidekyc/org/%s", orgHash));
+        return notAvailable("Vneidekyc.orgSession", "GET vneidekyc/org/{id}", "use the client area");
     }
 
-    /** Accept org */
+    /** Accept org @deprecated not available in the HiTechCloud User API; always throws EndpointNotAvailableException. */
+    @Deprecated
     public Map<String, Object> orgAccept(String orgHash) throws Exception {
-        return http.post(String.format("/vneidekyc/org/%s/accept", orgHash), null);
+        return notAvailable("Vneidekyc.orgAccept", "POST vneidekyc/org/{id}/accept", "use the client area");
     }
 
-    /** Reject org */
+    /** Reject org @deprecated not available in the HiTechCloud User API; always throws EndpointNotAvailableException. */
+    @Deprecated
     public Map<String, Object> orgReject(String orgHash) throws Exception {
-        return http.post(String.format("/vneidekyc/org/%s/reject", orgHash), null);
+        return notAvailable("Vneidekyc.orgReject", "POST vneidekyc/org/{id}/reject", "use the client area");
     }
 
-    /** Upload PDF */
+    /** Upload PDF @deprecated not available in the HiTechCloud User API; always throws EndpointNotAvailableException. */
+    @Deprecated
     public Map<String, Object> pdfUpload(Map<String, Object> data) throws Exception {
-        return http.post("/vneidekyc/pdf/upload", data);
+        return notAvailable("Vneidekyc.pdfUpload", "POST vneidekyc/pdf/upload", "use the client area");
     }
 
-    /** Get PDF status */
+    /** Get PDF status @deprecated not available in the HiTechCloud User API; always throws EndpointNotAvailableException. */
+    @Deprecated
     public Map<String, Object> pdfStatus(String pdfHash) throws Exception {
-        return http.get(String.format("/vneidekyc/pdf/%s", pdfHash));
+        return notAvailable("Vneidekyc.pdfStatus", "GET vneidekyc/pdf/{id}", "use the client area");
     }
 
-    /** Get client status */
+    /** Get client status @deprecated not available in the HiTechCloud User API; always throws EndpointNotAvailableException. */
+    @Deprecated
     public Map<String, Object> clientStatus(int clientId) throws Exception {
-        return http.get(String.format("/vneidekyc/client/%s/status", clientId));
+        return notAvailable("Vneidekyc.clientStatus", "GET vneidekyc/client/{id}/status", "use the client area");
     }
 
 }

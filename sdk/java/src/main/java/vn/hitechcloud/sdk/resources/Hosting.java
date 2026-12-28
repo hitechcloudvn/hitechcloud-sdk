@@ -26,7 +26,7 @@ public class Hosting extends BaseResource {
 
     /** Get bandwidth graphs */
     public Map<String, Object> bandwidthGraphs(int id) throws Exception {
-        return http.get(String.format("/service/%s/bandwidth-graphs", id));
+        return http.get(String.format("/service/%s/bandwidth", id));
     }
 
     /** Get bandwidth */

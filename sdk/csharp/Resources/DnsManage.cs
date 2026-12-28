@@ -49,11 +49,14 @@ public class DnsManage : BaseResource
 
     public async Task<Dictionary<string, object?>> CreateDnssecAsync(int id, Dictionary<string, object> data)
     {
-        return await Http.PostAsync(string.Format("/domain/{0}/dnssec", id), data);
+        return await Http.PutAsync(string.Format("/domain/{0}/dnssec", id), data);
     }
 
-    public async Task<Dictionary<string, object?>> DeleteDnssecAsync(int id)
+    /// <summary>DELETE /domain/{id}/dnssec/{key}: removes one DNSSEC key. A missing key throws <see cref="ArgumentException"/>.</summary>
+    public async Task<Dictionary<string, object?>> DeleteDnssecAsync(int id, string? key = null)
     {
-        return await Http.DeleteAsync(string.Format("/domain/{0}/dnssec", id));
+        if (string.IsNullOrEmpty(key))
+            throw new ArgumentException("DeleteDnssecAsync needs the DNSSEC key (DELETE domain/{id}/dnssec/{key})", nameof(key));
+        return await Http.DeleteAsync(string.Format("/domain/{0}/dnssec/{1}", id, Uri.EscapeDataString(key)));
     }
 }

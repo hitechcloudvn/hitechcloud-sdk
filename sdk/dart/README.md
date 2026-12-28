@@ -10,7 +10,7 @@ From pub.dev (once published):
 
 ```yaml
 dependencies:
-  hitechcloud_sdk: ^2.2.0
+  hitechcloud_sdk: ^2.3.0
 ```
 
 Straight from git (works today):
@@ -21,7 +21,7 @@ dependencies:
     git:
       url: https://github.com/hitechcloudvn/hitechcloud-sdk.git
       path: sdk/dart
-      ref: v2.2.0
+      ref: v2.3.0
 ```
 
 ## Quick start
@@ -61,8 +61,11 @@ Test environment: `HiTechCloud(baseUrl: 'ote')` or `HITECHCLOUD_API_URL=ote`. En
 | 429 | `RateLimitException` (`retryAfter` seconds) |
 | 5xx | `ServerException` |
 | no response | `NetworkException`, `RequestTimeoutException` |
+| no request sent | `EndpointNotAvailableException`: the method has no endpoint in the User API (deprecated in 2.3.0) |
 
 All extend `HiTechCloudException` (`status`, `code`, `body`, `headers`). 429 is retried for every method and 502/503/504 and network errors only for GET/HEAD, up to 3 times, honouring `Retry-After` (at most 30 s per wait).
+
+Since 2.3.0 the methods whose endpoint is not in the User API (`proxmoxBackup`, `passkeyV2`, `emailMfaV2`, `vneidekyc`, and `cloudInstance` storage/images/rDNS/IP add-remove/rebuildNetwork, `cloudService.setHostname`) are deprecated and fail with `EndpointNotAvailableException` without sending a request.
 
 ## Any endpoint
 

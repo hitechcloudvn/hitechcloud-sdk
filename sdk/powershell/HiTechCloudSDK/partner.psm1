@@ -78,4 +78,3 @@ function Get-HCPartnerGetRates {
     Invoke-HCRequest -Method "GET" -Path "/api/partner/rates" -Params $Params
 }
 
-Export-ModuleMember -Function *

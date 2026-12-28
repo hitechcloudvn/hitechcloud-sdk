@@ -52,6 +52,37 @@ jobs:
 
             **Tiếng Việt** — SDK đa ngôn ngữ chính thức cho HiTechCloud User API. Xem [CHANGELOG.vi.md](https://github.com/hitechcloudvn/hitechcloud-sdk/blob/main/CHANGELOG.vi.md) và https://developers.hitechcloud.vn/sdk.
 
+  assets:
+    # Installable packages attached to the GitHub Release (npm/PyPI are not published yet):
+    #   npm install https://github.com/hitechcloudvn/hitechcloud-sdk/releases/download/vX.Y.Z/hitechcloud-sdk-X.Y.Z.tgz
+    # Gói cài được gắn vào GitHub Release (chưa đăng npm/PyPI).
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.release.outputs.tag }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build npm tarball
+        working-directory: sdk/nodejs
+        run: mkdir -p "$GITHUB_WORKSPACE/dist-assets" && npm ci && npm run build && npm pack --pack-destination "$GITHUB_WORKSPACE/dist-assets"
+      - name: Build Python sdist and wheel
+        working-directory: sdk/python
+        run: pip install build && python -m build --outdir "$GITHUB_WORKSPACE/dist-assets"
+      - name: Checksums
+        run: cd dist-assets && sha256sum * > SHA256SUMS-packages.txt && cat SHA256SUMS-packages.txt
+      - name: Upload to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ needs.release.outputs.tag }}" dist-assets/* --clobber -R "$GITHUB_REPOSITORY"
+
   npm:
     needs: release
     runs-on: ubuntu-latest

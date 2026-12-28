@@ -51,12 +51,22 @@ public class DnsManage extends BaseResource {
 
     /** Create DNSSEC */
     public Map<String, Object> createDnssec(int id, Map<String, Object> data) throws Exception {
-        return http.post(String.format("/domain/%s/dnssec", id), data);
+        return http.put(String.format("/domain/%s/dnssec", id), data);
     }
 
     /** Delete DNSSEC */
+    public Map<String, Object> deleteDnssec(int id, String key) throws Exception {
+        if (key == null || key.isEmpty()) throw new IllegalArgumentException("deleteDnssec needs the DNSSEC key (DELETE domain/{id}/dnssec/{key})");
+        return http.delete(String.format("/domain/%s/dnssec/%s", id, java.net.URLEncoder.encode(key, "UTF-8").replace("+", "%20")));
+    }
+
+    /**
+     * @deprecated the User API deletes one DNSSEC key at a time: use {@link #deleteDnssec(int, String)}.
+     * Always throws IllegalArgumentException.
+     */
+    @Deprecated
     public Map<String, Object> deleteDnssec(int id) throws Exception {
-        return http.delete(String.format("/domain/%s/dnssec", id));
+        return deleteDnssec(id, null);
     }
 
 }

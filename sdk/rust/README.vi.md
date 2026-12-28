@@ -10,16 +10,16 @@ Bất đồng bộ (`reqwest` + `tokio`), có thêm client đồng bộ (blockin
 
 ```toml
 [dependencies]
-hitechcloud-sdk = "2.1"
+hitechcloud-sdk = "2.3"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 # Client đồng bộ:
-# hitechcloud-sdk = { version = "2.1", features = ["blocking"] }
+# hitechcloud-sdk = { version = "2.3", features = ["blocking"] }
 ```
 
-Trong lúc crate chưa đăng lên crates.io, dùng trực tiếp kho Git:
+Crate có trên [crates.io](https://crates.io/crates/hitechcloud-sdk); muốn ghim theo tag Git thì dùng:
 
 ```toml
-hitechcloud-sdk = { git = "https://github.com/hitechcloudvn/hitechcloud-sdk" }
+hitechcloud-sdk = { git = "https://github.com/hitechcloudvn/hitechcloud-sdk", tag = "v2.3.0" }
 ```
 
 Thư viện được import với tên `hitechcloud_sdk`.
@@ -122,6 +122,8 @@ match client.services.get(1).await {
 `ErrorKind`: `Authentication` (401), `Authorization` (403), `NotFound` (404), `Validation` (400/422), `RateLimit` (429), `Server` (5xx), `Other`.
 
 `429` được thử lại với mọi method; `502`/`503`/`504`/lỗi mạng chỉ thử lại với `GET`/`HEAD`/`OPTIONS`; tôn trọng `Retry-After` (nếu không có thì backoff luỹ thừa kèm jitter), tối đa `max_retries` lần và không bao giờ chờ lâu hơn trần thời gian chờ.
+
+Các hàm có endpoint không nằm trong User API (`openapi.json`): toàn bộ `ProxmoxBackup`, `EmailMfaV2`, `PasskeyV2`, `VNeIdeKyc`, và ở `CloudInstance` các hàm dung lượng đĩa, storage, images, thêm/xoá IP, rDNS của VM, rebuild network cùng hostname VM của `CloudService`, bị đánh dấu deprecated từ 2.3.0: không gửi request và báo lỗi `Error::EndpointNotAvailable` (invalid arguments such as an unknown power action give `Error::InvalidArgument`). Các hàm đã chuyển sang đúng path của spec (đồng bộ tên miền, chuyển tiếp email, kiểm tra tên miền, DNSSEC, bật/tắt nguồn, băng thông, sửa IP) xem CHANGELOG.
 
 ## Client đồng bộ
 

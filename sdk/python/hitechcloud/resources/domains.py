@@ -34,8 +34,8 @@ class DomainsResource(BaseResource):
         return self._http.get(f"/whoislookup/{domain}")
 
     def check_availability(self, domain: str) -> dict:
-        """GET /domain/availability/{domain} - Check domain availability"""
-        return self._http.get(f"/domain/availability/{domain}")
+        """POST /domain/lookup - Check domain availability (body {"name": domain})"""
+        return self._http.post("/domain/lookup", {"name": domain})
 
     def get_nameservers(self, domain_id: int) -> dict:
         """GET /domain/{id}/ns - Get domain nameservers"""
@@ -60,8 +60,8 @@ class DomainsResource(BaseResource):
         return self._http.get(f"/domain/{domain_id}/epp")
 
     def sync(self, domain_id: int) -> dict:
-        """GET /domain/{id}/sync - Synchronize domain"""
-        return self._http.get(f"/domain/{domain_id}/sync")
+        """POST /domain/{id}/sync - Synchronize domain"""
+        return self._http.post(f"/domain/{domain_id}/sync")
 
     def get_lock(self, domain_id: int) -> dict:
         """GET /domain/{id}/reglock - Get domain lock status"""
@@ -86,12 +86,12 @@ class DomainsResource(BaseResource):
         return self._http.put(f"/domain/{domain_id}/contact", kwargs)
 
     def get_email_forwarding(self, domain_id: int) -> dict:
-        """GET /domain/{id}/email/forwarding - Get email forwarding"""
-        return self._http.get(f"/domain/{domain_id}/email/forwarding")
+        """GET /domain/{id}/emforwarding - Get email forwarding"""
+        return self._http.get(f"/domain/{domain_id}/emforwarding")
 
     def update_email_forwarding(self, domain_id: int, entries: List[dict]) -> dict:
-        """PUT /domain/{id}/email/forwarding - Update email forwarding"""
-        return self._http.put(f"/domain/{domain_id}/email/forwarding", {
+        """PUT /domain/{id}/emforwarding - Update email forwarding"""
+        return self._http.put(f"/domain/{domain_id}/emforwarding", {
             "entries": entries,
         })
 

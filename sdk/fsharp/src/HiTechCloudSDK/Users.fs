@@ -4,20 +4,20 @@ namespace HiTechCloud.SDK
 type UsersResource(httpClient: HttpClient) =
 
     /// GET /api/details - Return registration details for my account
-    member this.GetDetails() =
+    member this.GetDetails(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/details")
+            return! httpClient.RequestAsync("GET", "/api/details", defaultArg parameters Map.empty)
         }
 
     /// PUT /api/details - Update registration details
-    member this.UpdateDetails() =
+    member this.UpdateDetails(?parameters: Map<string, string>) =
         async {
-            return! httpClient.putAsync("/api/details")
+            return! httpClient.RequestAsync("PUT", "/api/details", defaultArg parameters Map.empty)
         }
 
     /// GET /api/logs - Returns logs from history
-    member this.GetLogs() =
+    member this.GetLogs(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/logs")
+            return! httpClient.RequestAsync("GET", "/api/logs", defaultArg parameters Map.empty)
         }
 

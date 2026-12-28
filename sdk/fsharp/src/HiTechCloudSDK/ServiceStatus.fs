@@ -4,14 +4,14 @@ namespace HiTechCloud.SDK
 type ServiceStatusResource(httpClient: HttpClient) =
 
     /// GET /api/statuses - Returns a list of all statuses
-    member this.List() =
+    member this.List(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/statuses")
+            return! httpClient.RequestAsync("GET", "/api/statuses", defaultArg parameters Map.empty)
         }
 
     /// PUT /api/statuses/{id} - Returns details of status
-    member this.Get() =
+    member this.Get(?parameters: Map<string, string>) =
         async {
-            return! httpClient.putAsync("/api/statuses/{id}")
+            return! httpClient.RequestAsync("PUT", "/api/statuses/{id}", defaultArg parameters Map.empty)
         }
 

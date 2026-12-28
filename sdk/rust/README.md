@@ -10,16 +10,16 @@ Async (`reqwest` + `tokio`), with an optional blocking client. Stable Rust.
 
 ```toml
 [dependencies]
-hitechcloud-sdk = "2.1"
+hitechcloud-sdk = "2.3"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 # Blocking client:
-# hitechcloud-sdk = { version = "2.1", features = ["blocking"] }
+# hitechcloud-sdk = { version = "2.3", features = ["blocking"] }
 ```
 
-Until the crate is published on crates.io, use the Git repository:
+The crate is on [crates.io](https://crates.io/crates/hitechcloud-sdk); to pin a Git tag instead:
 
 ```toml
-hitechcloud-sdk = { git = "https://github.com/hitechcloudvn/hitechcloud-sdk" }
+hitechcloud-sdk = { git = "https://github.com/hitechcloudvn/hitechcloud-sdk", tag = "v2.3.0" }
 ```
 
 The library is imported as `hitechcloud_sdk`.
@@ -122,6 +122,8 @@ match client.services.get(1).await {
 `ErrorKind`: `Authentication` (401), `Authorization` (403), `NotFound` (404), `Validation` (400/422), `RateLimit` (429), `Server` (5xx), `Other`.
 
 `429` is retried for every method and `502`/`503`/`504`/network errors only for `GET`/`HEAD`/`OPTIONS`, honouring `Retry-After` (else exponential backoff with jitter), at most `max_retries` times and never waiting longer than the retry-delay cap.
+
+Methods whose endpoint is not part of the User API (`openapi.json`): every `ProxmoxBackup`, `EmailMfaV2`, `PasskeyV2` and `VNeIdeKyc` method, and on `CloudInstance` the disk usage, storage, images, add/delete IP, VM rDNS and rebuild-network calls plus `CloudService` VM hostname, are deprecated since 2.3.0: they send no request and fail with `Error::EndpointNotAvailable` (invalid arguments such as an unknown power action give `Error::InvalidArgument`). See the CHANGELOG for the calls that moved to the spec path (domain sync, email forwarding, availability, DNSSEC, power actions, bandwidth, IP edit).
 
 ## Blocking client
 

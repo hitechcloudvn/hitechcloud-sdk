@@ -5,7 +5,7 @@
 ## Cài đặt
 
 ```csharp
-dotnet add package HiTechCloud.SDK
+git clone --depth 1 -b v2.3.0 https://github.com/hitechcloudvn/hitechcloud-sdk && dotnet add reference hitechcloud-sdk/sdk/csharp/HiTechCloud.SDK.csproj
 ```
 
 ## Khởi tạo

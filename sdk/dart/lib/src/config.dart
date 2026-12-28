@@ -2,10 +2,10 @@
 import 'errors.dart';
 
 /// SDK version.
-const String sdkVersion = '2.2.0';
+const String sdkVersion = '2.3.0';
 
 /// Default User-Agent.
-const String defaultUserAgent = 'hitechcloud-sdk-dart/2.2.0';
+const String defaultUserAgent = 'hitechcloud-sdk-dart/2.3.0';
 
 /// Named base URL presets for the HiTechCloud User API.
 const Map<String, String> presets = {

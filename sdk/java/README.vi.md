@@ -15,22 +15,38 @@ client.login("demo@ote.hitechcloud.vn", "ote-demo-2026", null);     // JWT + ref
 Map<String, Object> raw = client.request("GET", "/details", null, null);
 ```
 
-JWT được làm mới một lần khi gặp `401` (`POST /token`); bước 2FA gửi mã trong `code`/`mfa` theo phản hồi của máy chủ. `429` được thử lại cho mọi phương thức, `502`/`503`/`504` chỉ cho GET, theo `Retry-After`. User-Agent: `hitechcloud-sdk-java/2.1.0`. Tài liệu: <https://developers.hitechcloud.vn/sdk>
+JWT được làm mới một lần khi gặp `401` (`POST /token`); bước 2FA gửi mã trong `code`/`mfa` theo phản hồi của máy chủ. `429` được thử lại cho mọi phương thức, `502`/`503`/`504` chỉ cho GET, theo `Retry-After`. User-Agent: `hitechcloud-sdk-java/2.3.0`. Tài liệu: <https://developers.hitechcloud.vn/sdk>
 
 ## Cài đặt
 
+Gói có trên GitHub Packages (`maven.pkg.github.com/hitechcloudvn/hitechcloud-sdk`, cần token GitHub quyền `read:packages`); Maven Central sẽ bật khi tài khoản được cấu hình. Có thể build từ mã nguồn: `cd sdk/java && mvn -B package`.
+
 ### Maven
 ```xml
+<repositories>
+    <repository>
+        <id>github</id>
+        <url>https://maven.pkg.github.com/hitechcloudvn/hitechcloud-sdk</url>
+    </repository>
+</repositories>
+
 <dependency>
     <groupId>vn.hitechcloud</groupId>
     <artifactId>hitechcloud-sdk</artifactId>
-    <version>1.0.0</version>
+    <version>2.3.0</version>
 </dependency>
 ```
+(đặt token cho server id `github` trong `~/.m2/settings.xml`)
 
 ### Gradle
 ```groovy
-implementation 'vn.hitechcloud:hitechcloud-sdk:1.0.0'
+repositories {
+    maven {
+        url 'https://maven.pkg.github.com/hitechcloudvn/hitechcloud-sdk'
+        credentials { username = System.getenv('GITHUB_ACTOR'); password = System.getenv('GITHUB_TOKEN') }
+    }
+}
+implementation 'vn.hitechcloud:hitechcloud-sdk:2.3.0'
 ```
 
 ## Bắt đầu nhanh
@@ -248,6 +264,10 @@ try {
 
 - Java 11+
 - Gson 2.10.1+
+
+## Endpoint không có trong User API (2.3.0)
+
+Mọi lời gọi khớp spec User API (`openapi.json`, CI kiểm bằng `tools/check_spec_paths.py`). Các hàm có endpoint không tồn tại trong User API vẫn giữ để tương thích nhưng đã deprecated và ném `EndpointNotAvailableException` (lớp con của `HiTechCloudException`) mà không gửi request: Proxmox Backup (`pbs*`), Email MFA v2, Passkey v2, VNeID eKYC, và các lệnh mức VM của Cloud Instance / Cloud Service: dung lượng đĩa, storage, images, thêm/xoá IP, rDNS, hostname, rebuild network. Dùng lệnh mức dịch vụ nếu có (rDNS của Network Services, hostname của Bare Metal). Đã sửa theo spec: đồng bộ tên miền (POST), chuyển tiếp email (`/domain/{id}/emforwarding`), kiểm tra tên miền (`POST /domain/lookup`), thêm DNSSEC (PUT) và xoá (`/dnssec/{key}`), cập nhật IP bare metal (POST), nguồn (`/service/{id}/poweron|poweroff|reboot`), biểu đồ băng thông (`/service/{id}/bandwidth`), IP theo interface (`/vms/{vmid}/ips?iface=`).
 
 ## Giấy phép
 

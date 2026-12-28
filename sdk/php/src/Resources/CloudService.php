@@ -22,10 +22,11 @@ class CloudService extends BaseResource
 
     /**
      * Set hostname
+     * @deprecated Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.
      */
     public function setHostname(int $serviceId, int $vmId, array $data): array
     {
-        return $this->http->post('/service/' . $serviceId . '/vms/' . $vmId . '/hostname', $data);
+        return $this->notAvailable('CloudService::setHostname', 'POST service/{id}/vms/{vmid}/hostname', 'use BareMetal::setHostname (service/{id}/hostname)');
     }
 
     /**

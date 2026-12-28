@@ -15,21 +15,19 @@ await client.LoginAsync("demo@ote.hitechcloud.vn", "ote-demo-2026"); // JWT + re
 var raw = await client.RequestAsync("GET", "/details");
 ```
 
-JWTs are refreshed once on `401` (`POST /token`); a second factor is sent in `code`/`mfa` when the server asks for it. `429` is retried for every method, `502`/`503`/`504` only for GET, honouring `Retry-After`. User-Agent: `hitechcloud-sdk-csharp/2.1.0`. Docs: <https://developers.hitechcloud.vn/sdk>
+JWTs are refreshed once on `401` (`POST /token`); a second factor is sent in `code`/`mfa` when the server asks for it. `429` is retried for every method, `502`/`503`/`504` only for GET, honouring `Retry-After`. User-Agent: `hitechcloud-sdk-csharp/2.3.0`. Docs: <https://developers.hitechcloud.vn/sdk>
 
 ## Installation
 
-### NuGet
+The package is not on nuget.org yet (publishing switches on once that account is configured). Build it from the git tag and reference the local package:
 
-```
-dotnet add package HiTechCloud.SDK
+```bash
+git clone --branch v2.3.0 --depth 1 https://github.com/hitechcloudvn/hitechcloud-sdk.git
+dotnet pack hitechcloud-sdk/sdk/csharp/HiTechCloud.SDK.csproj -c Release -o ./nupkgs
+dotnet add package HiTechCloud.SDK --version 2.3.0 --source ./nupkgs
 ```
 
-Or add a package reference directly:
-
-```xml
-<PackageReference Include="HiTechCloud.SDK" Version="1.0.0" />
-```
+Or reference the project directly: `<ProjectReference Include="path/to/hitechcloud-sdk/sdk/csharp/HiTechCloud.SDK.csproj" />`.
 
 ## Quick Start
 
@@ -160,6 +158,10 @@ dotnet test
 - Repository: https://github.com/hitechcloudvn/hitechcloud-sdk
 - API endpoint: https://api.hitechcloud.vn/api
 - Sandbox (OTE): https://ote.hitechcloud.vn/api
+
+## Endpoints not in the User API (2.3.0)
+
+Every call matches the User API spec (`openapi.json`, checked in CI by `tools/check_spec_paths.py`). Methods whose endpoint does not exist in the User API are kept for compatibility but are deprecated and throw `EndpointNotAvailableException` (a subclass of `HiTechCloudException`) without sending a request: Proxmox Backup (`pbs*`), Email MFA v2, Passkey v2, VNeID eKYC, and the VM-level disk usage, storage, images, add/delete IP, rDNS, hostname and rebuild-network calls of Cloud Instance / Cloud Service. Use the service-level calls instead where they exist (Network Services rDNS, Bare Metal hostname). Remapped to the spec: domain sync (POST), email forwarding (`/domain/{id}/emforwarding`), availability (`POST /domain/lookup`), DNSSEC add (PUT) and delete (`/dnssec/{key}`), bare-metal IP update (POST), power (`/service/{id}/poweron|poweroff|reboot`), bandwidth graphs (`/service/{id}/bandwidth`), interface IPs (`/vms/{vmid}/ips?iface=`).
 
 ## License
 

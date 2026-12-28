@@ -4,6 +4,7 @@ using HTTP
 using JSON
 
 export Client
+export EndpointNotAvailableError, BASE_URL_PRODUCTION, BASE_URL_OTE, SDK_VERSION
 export AffiliateResource
 export AffiliatesAdvancedResource
 export AiFactoryResource

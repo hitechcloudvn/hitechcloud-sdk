@@ -9,7 +9,7 @@ Go 1.21+, chỉ dùng thư viện chuẩn.
 ## Cài đặt
 
 ```bash
-go get github.com/hitechcloudvn/hitechcloud-sdk/sdk/go/v2
+go get github.com/hitechcloudvn/hitechcloud-sdk/sdk/go/v2@v2.3.0
 ```
 
 ## Base URL
@@ -74,6 +74,8 @@ default:
 ```
 
 `429` được thử lại cho mọi phương thức, `502`/`503`/`504`/lỗi mạng chỉ cho `GET`/`HEAD`, theo `Retry-After` (nếu không có thì backoff mũ kèm jitter), tối đa `maxRetries` lần và không chờ quá mức trần.
+
+Các hàm có endpoint không nằm trong User API (`openapi.json`): toàn bộ `ProxmoxBackup`, `EmailMfaV2`, `PasskeyV2`, `VNeIdeKyc`, và ở `CloudInstance` các hàm dung lượng đĩa, storage, images, thêm/xoá IP, rDNS của VM, rebuild network cùng hostname VM của `CloudService`, bị đánh dấu deprecated từ 2.3.0: không gửi request và báo lỗi `*hitechcloud.EndpointNotAvailableError` (`errors.Is(err, hitechcloud.ErrEndpointNotAvailable)`). Các hàm đã chuyển sang đúng path của spec (đồng bộ tên miền, chuyển tiếp email, kiểm tra tên miền, DNSSEC, bật/tắt nguồn, băng thông, sửa IP) xem CHANGELOG.
 
 ## Tuỳ chọn
 

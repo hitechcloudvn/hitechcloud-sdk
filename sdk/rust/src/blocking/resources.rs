@@ -462,7 +462,7 @@ impl BareMetalResource {
         self.rt.block_on(self.inner.get_ip(service_id, ip))
     }
 
-    /// Update IP. `PUT /service/{service_id}/ips/{ip}`
+    /// Update IP. `POST /service/{service_id}/ips/{ip}`
     pub fn update_ip(
         &self,
         service_id: i64,
@@ -487,7 +487,7 @@ impl BareMetalResource {
         self.rt.block_on(self.inner.get_status(service_id))
     }
 
-    /// Power action. `POST /service/{service_id}/power/{action}`
+    /// Power action. `POST /service/{service_id}/poweron|poweroff|reboot`
     pub fn power_action(&self, service_id: i64, action: &str) -> Result<Value> {
         self.rt
             .block_on(self.inner.power_action(service_id, action))
@@ -783,6 +783,8 @@ impl CloudInstanceResource {
     }
 
     /// Add IP. `POST /service/{service_id}/vms/{vm_id}/ips`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn add_ip(
         &self,
         service_id: i64,
@@ -811,17 +813,23 @@ impl CloudInstanceResource {
     }
 
     /// Get disk usage. `GET /service/{service_id}/vms/{vm_id}/usage/disk`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn get_disk_usage(&self, service_id: i64, vm_id: i64) -> Result<Value> {
         self.rt
             .block_on(self.inner.get_disk_usage(service_id, vm_id))
     }
 
     /// List storage. `GET /service/{service_id}/vms/{vm_id}/storage`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn list_storage(&self, service_id: i64, vm_id: i64) -> Result<Value> {
         self.rt.block_on(self.inner.list_storage(service_id, vm_id))
     }
 
     /// Resize storage. `PUT /service/{service_id}/vms/{vm_id}/storage/{disk_id}`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn resize_storage(
         &self,
         service_id: i64,
@@ -834,33 +842,43 @@ impl CloudInstanceResource {
     }
 
     /// List images. `GET /service/{service_id}/images`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn list_images(&self, service_id: i64) -> Result<Value> {
         self.rt.block_on(self.inner.list_images(service_id))
     }
 
     /// Create image. `POST /service/{service_id}/images`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn create_image(&self, service_id: i64, data: &(impl Serialize + ?Sized)) -> Result<Value> {
         self.rt.block_on(self.inner.create_image(service_id, data))
     }
 
-    /// Get interface IPs. `GET /service/{service_id}/vms/{vm_id}/interfaces/{iface}/ips`
+    /// Get interface IPs. `GET /service/{service_id}/vms/{vm_id}/ips?iface={iface}`
     pub fn get_interface_ips(&self, service_id: i64, vm_id: i64, iface: &str) -> Result<Value> {
         self.rt
             .block_on(self.inner.get_interface_ips(service_id, vm_id, iface))
     }
 
     /// Delete IP. `DELETE /service/{service_id}/vms/{vm_id}/ips/{ip_id}`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn delete_ip(&self, service_id: i64, vm_id: i64, ip_id: i64) -> Result<Value> {
         self.rt
             .block_on(self.inner.delete_ip(service_id, vm_id, ip_id))
     }
 
     /// Get rDNS. `GET /service/{service_id}/vms/{vm_id}/rdns`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn get_rdns(&self, service_id: i64, vm_id: i64) -> Result<Value> {
         self.rt.block_on(self.inner.get_rdns(service_id, vm_id))
     }
 
     /// Set rDNS. `POST /service/{service_id}/vms/{vm_id}/rdns`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn set_rdns(
         &self,
         service_id: i64,
@@ -872,6 +890,8 @@ impl CloudInstanceResource {
     }
 
     /// Rebuild network. `POST /service/{service_id}/vms/{vm_id}/rebuild_network`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn rebuild_network(&self, service_id: i64, vm_id: i64) -> Result<Value> {
         self.rt
             .block_on(self.inner.rebuild_network(service_id, vm_id))
@@ -897,6 +917,8 @@ impl CloudServiceResource {
     }
 
     /// Set hostname. `POST /service/{service_id}/vms/{vm_id}/hostname`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn set_hostname(
         &self,
         service_id: i64,
@@ -1223,12 +1245,12 @@ impl DnsManageResource {
         self.rt.block_on(self.inner.get_dnssec(domain_id))
     }
 
-    /// Create DNSSEC record. `POST /domain/{domain_id}/dnssec`
+    /// Create DNSSEC record. `PUT /domain/{domain_id}/dnssec`
     pub fn create_dnssec(&self, domain_id: i64, data: &(impl Serialize + ?Sized)) -> Result<Value> {
         self.rt.block_on(self.inner.create_dnssec(domain_id, data))
     }
 
-    /// Delete DNSSEC record. `DELETE /domain/{domain_id}/dnssec`
+    /// Delete DNSSEC record. `DELETE /domain/{domain_id}/dnssec/{key}`
     pub fn delete_dnssec(&self, domain_id: i64, data: &(impl Serialize + ?Sized)) -> Result<Value> {
         self.rt.block_on(self.inner.delete_dnssec(domain_id, data))
     }
@@ -1282,7 +1304,7 @@ impl DomainsResource {
         self.rt.block_on(self.inner.get_epp_code(domain_id))
     }
 
-    /// Sync domain. `GET /domain/{domain_id}/sync`
+    /// Sync domain. `POST /domain/{domain_id}/sync`
     pub fn sync(&self, domain_id: i64) -> Result<Value> {
         self.rt.block_on(self.inner.sync(domain_id))
     }
@@ -1317,12 +1339,12 @@ impl DomainsResource {
         self.rt.block_on(self.inner.set_contacts(domain_id, data))
     }
 
-    /// Get email forwarding. `GET /domain/{domain_id}/email/forwarding`
+    /// Get email forwarding. `GET /domain/{domain_id}/emforwarding`
     pub fn get_email_forwarding(&self, domain_id: i64) -> Result<Value> {
         self.rt.block_on(self.inner.get_email_forwarding(domain_id))
     }
 
-    /// Set email forwarding. `PUT /domain/{domain_id}/email/forwarding`
+    /// Set email forwarding. `PUT /domain/{domain_id}/emforwarding`
     pub fn set_email_forwarding(
         &self,
         domain_id: i64,
@@ -1332,7 +1354,7 @@ impl DomainsResource {
             .block_on(self.inner.set_email_forwarding(domain_id, data))
     }
 
-    /// Check availability. `GET /domain/availability/{domain}`
+    /// Check availability. `POST /domain/lookup`
     pub fn check_availability(&self, domain: &str) -> Result<Value> {
         self.rt.block_on(self.inner.check_availability(domain))
     }
@@ -1377,33 +1399,45 @@ pub struct EmailMfaV2Resource {
 
 impl EmailMfaV2Resource {
     /// Get MFA status. `GET /email_mfa_v2/status/{user_type}/{user_id}`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn get_mfa_status(&self, user_type: &str, user_id: i64) -> Result<Value> {
         self.rt
             .block_on(self.inner.get_mfa_status(user_type, user_id))
     }
 
     /// Send code. `POST /email_mfa_v2/send`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn send_code(&self, data: &(impl Serialize + ?Sized)) -> Result<Value> {
         self.rt.block_on(self.inner.send_code(data))
     }
 
     /// Verify code. `POST /email_mfa_v2/verify`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn verify_code(&self, data: &(impl Serialize + ?Sized)) -> Result<Value> {
         self.rt.block_on(self.inner.verify_code(data))
     }
 
     /// List active codes. `GET /email_mfa_v2/list/{user_type}/{user_id}`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn list_active_codes(&self, user_type: &str, user_id: i64) -> Result<Value> {
         self.rt
             .block_on(self.inner.list_active_codes(user_type, user_id))
     }
 
     /// Revoke all codes. `POST /email_mfa_v2/revokeall`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn revoke_all_codes(&self, data: &(impl Serialize + ?Sized)) -> Result<Value> {
         self.rt.block_on(self.inner.revoke_all_codes(data))
     }
 
     /// Disable MFA. `POST /email_mfa_v2/disable`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn disable_mfa(&self) -> Result<Value> {
         self.rt.block_on(self.inner.disable_mfa())
     }
@@ -1432,7 +1466,7 @@ impl HostingResource {
         self.rt.block_on(self.inner.get_status(service_id))
     }
 
-    /// Get bandwidth graphs. `GET /service/{service_id}/bandwidth-graphs`
+    /// Get bandwidth graphs. `GET /service/{service_id}/bandwidth`
     pub fn get_bandwidth_graphs(&self, service_id: i64) -> Result<Value> {
         self.rt
             .block_on(self.inner.get_bandwidth_graphs(service_id))
@@ -1638,18 +1672,24 @@ pub struct PasskeyV2Resource {
 
 impl PasskeyV2Resource {
     /// Get MFA status. `GET /passkeyv2/status/{user_type}/{user_id}`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn get_mfa_status(&self, user_type: &str, user_id: i64) -> Result<Value> {
         self.rt
             .block_on(self.inner.get_mfa_status(user_type, user_id))
     }
 
     /// List credentials. `GET /passkeyv2/credentials/{user_type}/{user_id}`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn list_credentials(&self, user_type: &str, user_id: i64) -> Result<Value> {
         self.rt
             .block_on(self.inner.list_credentials(user_type, user_id))
     }
 
     /// Delete credential. `POST /passkeyv2/credentials/{user_type}/{user_id}/delete`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn delete_credential(
         &self,
         user_type: &str,
@@ -1661,16 +1701,22 @@ impl PasskeyV2Resource {
     }
 
     /// Send email OTP. `POST /passkeyv2/email_otp/send`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn send_email_otp(&self, data: &(impl Serialize + ?Sized)) -> Result<Value> {
         self.rt.block_on(self.inner.send_email_otp(data))
     }
 
     /// Verify email OTP. `POST /passkeyv2/email_otp/verify`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn verify_email_otp(&self, data: &(impl Serialize + ?Sized)) -> Result<Value> {
         self.rt.block_on(self.inner.verify_email_otp(data))
     }
 
     /// Disable MFA. `POST /passkeyv2/disable/{user_type}/{user_id}`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn disable_mfa(&self, user_type: &str, user_id: i64) -> Result<Value> {
         self.rt.block_on(self.inner.disable_mfa(user_type, user_id))
     }
@@ -1786,36 +1832,50 @@ pub struct ProxmoxBackupResource {
 
 impl ProxmoxBackupResource {
     /// Get connection info. `GET /service/{service_id}/pbs`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn get_connection_info(&self, service_id: i64) -> Result<Value> {
         self.rt.block_on(self.inner.get_connection_info(service_id))
     }
 
     /// Get credentials. `GET /service/{service_id}/pbs/credentials`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn get_credentials(&self, service_id: i64) -> Result<Value> {
         self.rt.block_on(self.inner.get_credentials(service_id))
     }
 
     /// Get usage. `GET /service/{service_id}/pbs/usage`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn get_usage(&self, service_id: i64) -> Result<Value> {
         self.rt.block_on(self.inner.get_usage(service_id))
     }
 
     /// Get metrics. `GET /service/{service_id}/pbs/metrics`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn get_metrics(&self, service_id: i64) -> Result<Value> {
         self.rt.block_on(self.inner.get_metrics(service_id))
     }
 
     /// List snapshots. `GET /service/{service_id}/pbs/snapshots`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn list_snapshots(&self, service_id: i64) -> Result<Value> {
         self.rt.block_on(self.inner.list_snapshots(service_id))
     }
 
     /// List groups. `GET /service/{service_id}/pbs/groups`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn list_groups(&self, service_id: i64) -> Result<Value> {
         self.rt.block_on(self.inner.list_groups(service_id))
     }
 
     /// Change password. `POST /service/{service_id}/pbs/password`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn change_password(
         &self,
         service_id: i64,
@@ -1826,11 +1886,15 @@ impl ProxmoxBackupResource {
     }
 
     /// Rotate token. `POST /service/{service_id}/pbs/token`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn rotate_token(&self, service_id: i64) -> Result<Value> {
         self.rt.block_on(self.inner.rotate_token(service_id))
     }
 
     /// Revoke token. `DELETE /service/{service_id}/pbs/token`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn revoke_token(&self, service_id: i64) -> Result<Value> {
         self.rt.block_on(self.inner.revoke_token(service_id))
     }
@@ -2130,21 +2194,29 @@ pub struct VNeIdeKycResource {
 
 impl VNeIdeKycResource {
     /// Start personal eKYC. `GET /vneidekyc/ekyc/session`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn start_personal_ekyc(&self, params: &[(&str, &str)]) -> Result<Value> {
         self.rt.block_on(self.inner.start_personal_ekyc(params))
     }
 
     /// Get eKYC session. `GET /vneidekyc/ekyc/session/{session_hash}`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn get_ekyc_session(&self, session_hash: &str) -> Result<Value> {
         self.rt.block_on(self.inner.get_ekyc_session(session_hash))
     }
 
     /// List client sessions. `GET /vneidekyc/ekyc/list/{client_id}`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn list_client_sessions(&self, client_id: i64) -> Result<Value> {
         self.rt.block_on(self.inner.list_client_sessions(client_id))
     }
 
     /// Upload file. `POST /vneidekyc/ekyc/{session_hash}/upload`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn upload_file(
         &self,
         session_hash: &str,
@@ -2154,6 +2226,8 @@ impl VNeIdeKycResource {
     }
 
     /// Submit eKYC. `POST /vneidekyc/ekyc/{session_hash}/submit`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn submit_ekyc(
         &self,
         session_hash: &str,
@@ -2163,16 +2237,22 @@ impl VNeIdeKycResource {
     }
 
     /// Cancel session. `POST /vneidekyc/ekyc/{session_hash}/cancel`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn cancel_session(&self, session_hash: &str) -> Result<Value> {
         self.rt.block_on(self.inner.cancel_session(session_hash))
     }
 
     /// Accept eKYC. `POST /vneidekyc/ekyc/{session_hash}/accept`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn accept_ekyc(&self, session_hash: &str) -> Result<Value> {
         self.rt.block_on(self.inner.accept_ekyc(session_hash))
     }
 
     /// Reject eKYC. `POST /vneidekyc/ekyc/{session_hash}/reject`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn reject_ekyc(
         &self,
         session_hash: &str,
@@ -2182,26 +2262,36 @@ impl VNeIdeKycResource {
     }
 
     /// Lookup organization. `POST /vneidekyc/org/lookup`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn lookup_organization(&self, data: &(impl Serialize + ?Sized)) -> Result<Value> {
         self.rt.block_on(self.inner.lookup_organization(data))
     }
 
     /// Start org verification. `POST /vneidekyc/org/start`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn start_org_verification(&self, data: &(impl Serialize + ?Sized)) -> Result<Value> {
         self.rt.block_on(self.inner.start_org_verification(data))
     }
 
     /// Get organization. `GET /vneidekyc/org/{org_hash}`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn get_organization(&self, org_hash: &str) -> Result<Value> {
         self.rt.block_on(self.inner.get_organization(org_hash))
     }
 
     /// Accept organization. `POST /vneidekyc/org/{org_hash}/accept`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn accept_organization(&self, org_hash: &str) -> Result<Value> {
         self.rt.block_on(self.inner.accept_organization(org_hash))
     }
 
     /// Reject organization. `POST /vneidekyc/org/{org_hash}/reject`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn reject_organization(
         &self,
         org_hash: &str,
@@ -2212,16 +2302,22 @@ impl VNeIdeKycResource {
     }
 
     /// Upload signed PDF. `POST /vneidekyc/pdf/upload`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn upload_signed_pdf(&self, data: &(impl Serialize + ?Sized)) -> Result<Value> {
         self.rt.block_on(self.inner.upload_signed_pdf(data))
     }
 
     /// Get signed PDF. `GET /vneidekyc/pdf/{pdf_hash}`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn get_signed_pdf(&self, pdf_hash: &str) -> Result<Value> {
         self.rt.block_on(self.inner.get_signed_pdf(pdf_hash))
     }
 
     /// Get client status. `GET /vneidekyc/client/{client_id}/status`
+    ///
+    /// **Deprecated:** not part of the User API; returns [`crate::Error::EndpointNotAvailable`].
     pub fn get_client_status(&self, client_id: i64) -> Result<Value> {
         self.rt.block_on(self.inner.get_client_status(client_id))
     }

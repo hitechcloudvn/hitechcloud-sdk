@@ -93,7 +93,7 @@ function Get-HCBareMetalGetIpDetails {
 function Get-HCBareMetalEditIp {
     [CmdletBinding()]
     param([hashtable]$Params = @{})
-    Invoke-HCRequest -Method "PUT" -Path "/api/service/{id}/ips/{ip}" -Params $Params
+    Invoke-HCRequest -Method "POST" -Path "/api/service/{id}/ips/{ip}" -Params $Params
 }
 
 function Get-HCBareMetalGetReinstallDetails {
@@ -117,7 +117,7 @@ function Get-HCBareMetalGetStatus {
 function Get-HCBareMetalPowerAction {
     [CmdletBinding()]
     param([hashtable]$Params = @{})
-    Invoke-HCRequest -Method "POST" -Path "/api/service/{id}/power/{action}" -Params $Params
+    Invoke-HCRequest -Method "POST" -Path "/api/service/{id}/{action}" -Params $Params
 }
 
 function Get-HCBareMetalListServersInStock {
@@ -126,4 +126,3 @@ function Get-HCBareMetalListServersInStock {
     Invoke-HCRequest -Method "GET" -Path "/api/serverstock" -Params $Params
 }
 
-Export-ModuleMember -Function *

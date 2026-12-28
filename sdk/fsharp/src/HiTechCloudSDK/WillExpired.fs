@@ -4,62 +4,62 @@ namespace HiTechCloud.SDK
 type WillExpiredResource(httpClient: HttpClient) =
 
     /// GET /api/willexpired - List expiring services and domains
-    member this.ListExpiring() =
+    member this.ListExpiring(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/willexpired")
+            return! httpClient.RequestAsync("GET", "/api/willexpired", defaultArg parameters Map.empty)
         }
 
     /// GET /api/willexpired/summary - Expiring summary
-    member this.GetSummary() =
+    member this.GetSummary(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/willexpired/summary")
+            return! httpClient.RequestAsync("GET", "/api/willexpired/summary", defaultArg parameters Map.empty)
         }
 
     /// GET /api/willexpired/config - Module configuration
-    member this.GetConfig() =
+    member this.GetConfig(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/willexpired/config")
+            return! httpClient.RequestAsync("GET", "/api/willexpired/config", defaultArg parameters Map.empty)
         }
 
     /// GET /api/willexpired/invoices - Open renewal invoices
-    member this.ListOpenInvoices() =
+    member this.ListOpenInvoices(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/willexpired/invoices")
+            return! httpClient.RequestAsync("GET", "/api/willexpired/invoices", defaultArg parameters Map.empty)
         }
 
     /// GET /api/willexpired/requests - Renewal request log
-    member this.ListRequests() =
+    member this.ListRequests(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/willexpired/requests")
+            return! httpClient.RequestAsync("GET", "/api/willexpired/requests", defaultArg parameters Map.empty)
         }
 
     /// GET /api/willexpired/export - Export all expiring items
-    member this.ExportAll() =
+    member this.ExportAll(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/willexpired/export")
+            return! httpClient.RequestAsync("GET", "/api/willexpired/export", defaultArg parameters Map.empty)
         }
 
     /// GET /api/willexpired/{type}/{id} - Get item detail
-    member this.GetItem() =
+    member this.GetItem(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/willexpired/{type}/{id}")
+            return! httpClient.RequestAsync("GET", "/api/willexpired/{type}/{id}", defaultArg parameters Map.empty)
         }
 
     /// POST /api/willexpired/{type}/{id}/renew - Renew item
-    member this.Renew() =
+    member this.Renew(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/willexpired/{type}/{id}/renew")
+            return! httpClient.RequestAsync("POST", "/api/willexpired/{type}/{id}/renew", defaultArg parameters Map.empty)
         }
 
     /// GET /api/willexpired/{type}/{id}/autorenew - Get auto-renew status
-    member this.GetAutorenew() =
+    member this.GetAutorenew(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/willexpired/{type}/{id}/autorenew")
+            return! httpClient.RequestAsync("GET", "/api/willexpired/{type}/{id}/autorenew", defaultArg parameters Map.empty)
         }
 
     /// PUT /api/willexpired/{type}/{id}/autorenew - Set auto-renew
-    member this.SetAutorenew() =
+    member this.SetAutorenew(?parameters: Map<string, string>) =
         async {
-            return! httpClient.putAsync("/api/willexpired/{type}/{id}/autorenew")
+            return! httpClient.RequestAsync("PUT", "/api/willexpired/{type}/{id}/autorenew", defaultArg parameters Map.empty)
         }
 

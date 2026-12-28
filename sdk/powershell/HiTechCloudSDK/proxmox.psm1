@@ -60,4 +60,3 @@ function Get-HCProxmoxGetBandwidthUsage {
     Invoke-HCRequest -Method "GET" -Path "/api/service/{id}/htcpve/usage" -Params $Params
 }
 
-Export-ModuleMember -Function *

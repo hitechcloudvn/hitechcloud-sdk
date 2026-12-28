@@ -36,4 +36,3 @@ function Get-HCAuthSignup {
     Invoke-HCRequest -Method "POST" -Path "/api/signup" -Params $Params
 }
 
-Export-ModuleMember -Function *

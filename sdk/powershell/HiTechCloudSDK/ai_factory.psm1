@@ -216,4 +216,3 @@ function Get-HCAiFactoryDeleteCluster {
     Invoke-HCRequest -Method "POST" -Path "/api/service/{id}/clusters/{cluster_id}/delete" -Params $Params
 }
 
-Export-ModuleMember -Function *

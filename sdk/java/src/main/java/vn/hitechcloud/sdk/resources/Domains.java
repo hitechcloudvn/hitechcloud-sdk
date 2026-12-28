@@ -46,7 +46,7 @@ public class Domains extends BaseResource {
 
     /** Sync domain */
     public Map<String, Object> syncDomain(int id) throws Exception {
-        return http.get(String.format("/domain/%s/sync", id));
+        return http.post(String.format("/domain/%s/sync", id), null);
     }
 
     /** Get reglock */
@@ -76,17 +76,17 @@ public class Domains extends BaseResource {
 
     /** Get email forwarding */
     public Map<String, Object> emailForwarding(int id) throws Exception {
-        return http.get(String.format("/domain/%s/email/forwarding", id));
+        return http.get(String.format("/domain/%s/emforwarding", id));
     }
 
     /** Update email forwarding */
     public Map<String, Object> updateEmailForwarding(int id, Map<String, Object> data) throws Exception {
-        return http.put(String.format("/domain/%s/email/forwarding", id), data);
+        return http.put(String.format("/domain/%s/emforwarding", id), data);
     }
 
     /** Check availability */
     public Map<String, Object> availability(String domain) throws Exception {
-        return http.get(String.format("/domain/availability/%s", domain));
+        return http.post("/domain/lookup", java.util.Collections.singletonMap("name", domain));
     }
 
     /** List domain orders */

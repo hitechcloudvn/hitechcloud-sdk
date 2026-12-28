@@ -18,4 +18,3 @@ function Get-HCNetworkServicesUpdateRdns {
     Invoke-HCRequest -Method "POST" -Path "/api/service/{id}/rdns" -Params $Params
 }
 
-Export-ModuleMember -Function *

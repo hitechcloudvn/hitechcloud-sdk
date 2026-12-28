@@ -10,7 +10,7 @@ Official Swift SDK for the HiTechCloud User API: 345 methods in 38 resources, th
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/hitechcloudvn/hitechcloud-sdk.git", from: "2.2.0"),
+    .package(url: "https://github.com/hitechcloudvn/hitechcloud-sdk.git", from: "2.3.0"),
 ],
 targets: [
     .target(name: "App", dependencies: [.product(name: "HiTechCloudSDK", package: "hitechcloud-sdk")]),
@@ -45,7 +45,9 @@ Results are `JSONValue` (subscripts plus `stringValue`, `intValue`, `arrayValue`
 
 ## Errors and retries
 
-Every failure is a `HiTechCloudError` with `kind` (`.authentication`, `.twoFactorRequired`, `.authorization`, `.notFound`, `.validation`, `.rateLimit`, `.server`, `.api`, `.network`, `.timeout`, `.configuration`), `status`, `code`, `message`, `body`, `headers` and `retryAfter`. 429 is retried for every method and 502/503/504 and network errors only for GET/HEAD, up to 3 times, honouring `Retry-After` (at most 30 s per wait).
+Every failure is a `HiTechCloudError` with `kind` (`.authentication`, `.twoFactorRequired`, `.authorization`, `.notFound`, `.validation`, `.rateLimit`, `.server`, `.api`, `.network`, `.timeout`, `.configuration`, `.endpointNotAvailable`), `status`, `code`, `message`, `body`, `headers` and `retryAfter`. 429 is retried for every method and 502/503/504 and network errors only for GET/HEAD, up to 3 times, honouring `Retry-After` (at most 30 s per wait).
+
+Since 2.3.0 the methods whose endpoint is not in the User API (`proxmoxBackup`, `passkeyV2`, `emailMfaV2`, `vneidekyc`, and `cloudInstance` storage/images/rDNS/IP add-remove/rebuildNetwork, `cloudService.setHostname`) are deprecated and throw kind `.endpointNotAvailable` without sending a request.
 
 ## Any endpoint
 

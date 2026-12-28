@@ -10,8 +10,9 @@ def validate():
     errors = []
     
     # Check required fields
-    if 'openapi' not in spec:
-        errors.append("Missing 'openapi' version")
+    # openapi.json is the production User API spec (https://api.hitechcloud.vn/openapi.json, Swagger 2.0)
+    if 'openapi' not in spec and spec.get('swagger') != '2.0':
+        errors.append("Missing 'openapi' / 'swagger' version")
     if 'info' not in spec:
         errors.append("Missing 'info' object")
     elif 'title' not in spec['info']:

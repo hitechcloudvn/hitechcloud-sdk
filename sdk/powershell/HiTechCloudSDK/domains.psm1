@@ -33,7 +33,7 @@ function Get-HCDomainsWhoisLookup {
 function Get-HCDomainsCheckAvailability {
     [CmdletBinding()]
     param([hashtable]$Params = @{})
-    Invoke-HCRequest -Method "GET" -Path "/api/domain/availability/{domain}" -Params $Params
+    Invoke-HCRequest -Method "POST" -Path "/api/domain/lookup" -Params $Params
 }
 
 function Get-HCDomainsGetNameservers {
@@ -57,7 +57,7 @@ function Get-HCDomainsGetEppCode {
 function Get-HCDomainsSync {
     [CmdletBinding()]
     param([hashtable]$Params = @{})
-    Invoke-HCRequest -Method "GET" -Path "/api/domain/{id}/sync" -Params $Params
+    Invoke-HCRequest -Method "POST" -Path "/api/domain/{id}/sync" -Params $Params
 }
 
 function Get-HCDomainsGetLock {
@@ -93,13 +93,13 @@ function Get-HCDomainsUpdateContact {
 function Get-HCDomainsGetEmailForwarding {
     [CmdletBinding()]
     param([hashtable]$Params = @{})
-    Invoke-HCRequest -Method "GET" -Path "/api/domain/{id}/email/forwarding" -Params $Params
+    Invoke-HCRequest -Method "GET" -Path "/api/domain/{id}/emforwarding" -Params $Params
 }
 
 function Get-HCDomainsUpdateEmailForwarding {
     [CmdletBinding()]
     param([hashtable]$Params = @{})
-    Invoke-HCRequest -Method "PUT" -Path "/api/domain/{id}/email/forwarding" -Params $Params
+    Invoke-HCRequest -Method "PUT" -Path "/api/domain/{id}/emforwarding" -Params $Params
 }
 
 function Get-HCDomainsGetAvailableTlds {
@@ -132,4 +132,3 @@ function Get-HCDomainsGetDocuments {
     Invoke-HCRequest -Method "GET" -Path "/api/domain/{id}/documents" -Params $Params
 }
 
-Export-ModuleMember -Function *

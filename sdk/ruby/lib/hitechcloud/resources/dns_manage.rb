@@ -42,14 +42,16 @@ module HiTechCloud
           @http.get("/domain/%{id}/dnssec" % { id: id })
         end
 
-        # Create DNSSEC
+        # Add a DNSSEC key (PUT /domain/{id}/dnssec)
         def create_dnssec(id, data)
-          @http.post("/domain/%{id}/dnssec" % { id: id }, data)
+          @http.put("/domain/%{id}/dnssec" % { id: id }, data)
         end
 
-        # Delete DNSSEC
-        def delete_dnssec(id)
-          @http.delete("/domain/%{id}/dnssec" % { id: id })
+        # Remove a DNSSEC key (DELETE /domain/{id}/dnssec/{key}); key is the DNSSEC key id
+        def delete_dnssec(id, key = nil)
+          raise ArgumentError, 'DnsManage#delete_dnssec needs the DNSSEC key id' if key.nil? || key.to_s.empty?
+
+          @http.delete("/domain/%{id}/dnssec/%{key}" % { id: id, key: key })
       end
     end
   end

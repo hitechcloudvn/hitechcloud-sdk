@@ -8,7 +8,7 @@
                      maxRetries:(NSInteger)maxRetries {
     self = [super init];
     if (self) {
-        HCHTTPClient *httpClient = [[HCHTTPClient alloc] initWithBaseUrl:(baseUrl ?: @"https://api.hitechcloud.vn")
+        HCHTTPClient *httpClient = [[HCHTTPClient alloc] initWithBaseUrl:(baseUrl ?: HCBaseURLProduction)
                                                                   token:token
                                                                  timeout:timeout
                                                               maxRetries:maxRetries];

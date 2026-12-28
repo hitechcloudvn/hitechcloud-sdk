@@ -4,98 +4,98 @@ namespace HiTechCloud.SDK
 type VNeIdeKycResource(httpClient: HttpClient) =
 
     /// GET /api/vneidekyc/ekyc/session - Start personal eKYC session
-    member this.StartPersonalEkyc() =
+    member this.StartPersonalEkyc(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/vneidekyc/ekyc/session")
+            return (raise (EndpointNotAvailableException "not available in the HiTechCloud User API: GET vneidekyc/ekyc/session (use the client area)") : System.Text.Json.JsonElement)
         }
 
     /// GET /api/vneidekyc/ekyc/session/{session_hash} - Get eKYC session
-    member this.GetEkycSession() =
+    member this.GetEkycSession(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/vneidekyc/ekyc/session/{session_hash}")
+            return (raise (EndpointNotAvailableException "not available in the HiTechCloud User API: GET vneidekyc/ekyc/session/{session_hash} (use the client area)") : System.Text.Json.JsonElement)
         }
 
     /// GET /api/vneidekyc/ekyc/list/{client_id} - List client eKYC sessions
-    member this.ListClientSessions() =
+    member this.ListClientSessions(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/vneidekyc/ekyc/list/{client_id}")
+            return (raise (EndpointNotAvailableException "not available in the HiTechCloud User API: GET vneidekyc/ekyc/list/{client_id} (use the client area)") : System.Text.Json.JsonElement)
         }
 
     /// POST /api/vneidekyc/ekyc/{session_hash}/upload - Upload eKYC file
-    member this.UploadFile() =
+    member this.UploadFile(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/vneidekyc/ekyc/{session_hash}/upload")
+            return (raise (EndpointNotAvailableException "not available in the HiTechCloud User API: POST vneidekyc/ekyc/{session_hash}/upload (use the client area)") : System.Text.Json.JsonElement)
         }
 
     /// POST /api/vneidekyc/ekyc/{session_hash}/submit - Submit eKYC
-    member this.SubmitEkyc() =
+    member this.SubmitEkyc(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/vneidekyc/ekyc/{session_hash}/submit")
+            return (raise (EndpointNotAvailableException "not available in the HiTechCloud User API: POST vneidekyc/ekyc/{session_hash}/submit (use the client area)") : System.Text.Json.JsonElement)
         }
 
     /// POST /api/vneidekyc/ekyc/{session_hash}/cancel - Cancel eKYC session
-    member this.CancelSession() =
+    member this.CancelSession(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/vneidekyc/ekyc/{session_hash}/cancel")
+            return (raise (EndpointNotAvailableException "not available in the HiTechCloud User API: POST vneidekyc/ekyc/{session_hash}/cancel (use the client area)") : System.Text.Json.JsonElement)
         }
 
     /// POST /api/vneidekyc/ekyc/{session_hash}/accept - Admin: accept eKYC
-    member this.AcceptEkyc() =
+    member this.AcceptEkyc(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/vneidekyc/ekyc/{session_hash}/accept")
+            return (raise (EndpointNotAvailableException "not available in the HiTechCloud User API: POST vneidekyc/ekyc/{session_hash}/accept (use the client area)") : System.Text.Json.JsonElement)
         }
 
     /// POST /api/vneidekyc/ekyc/{session_hash}/reject - Admin: reject eKYC
-    member this.RejectEkyc() =
+    member this.RejectEkyc(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/vneidekyc/ekyc/{session_hash}/reject")
+            return (raise (EndpointNotAvailableException "not available in the HiTechCloud User API: POST vneidekyc/ekyc/{session_hash}/reject (use the client area)") : System.Text.Json.JsonElement)
         }
 
     /// POST /api/vneidekyc/org/lookup - Organization tax code lookup
-    member this.LookupOrganization() =
+    member this.LookupOrganization(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/vneidekyc/org/lookup")
+            return (raise (EndpointNotAvailableException "not available in the HiTechCloud User API: POST vneidekyc/org/lookup (use the client area)") : System.Text.Json.JsonElement)
         }
 
     /// POST /api/vneidekyc/org/start - Start organization verification
-    member this.StartOrgVerification() =
+    member this.StartOrgVerification(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/vneidekyc/org/start")
+            return (raise (EndpointNotAvailableException "not available in the HiTechCloud User API: POST vneidekyc/org/start (use the client area)") : System.Text.Json.JsonElement)
         }
 
     /// GET /api/vneidekyc/org/{org_hash} - Get organization record
-    member this.GetOrganization() =
+    member this.GetOrganization(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/vneidekyc/org/{org_hash}")
+            return (raise (EndpointNotAvailableException "not available in the HiTechCloud User API: GET vneidekyc/org/{org_hash} (use the client area)") : System.Text.Json.JsonElement)
         }
 
     /// POST /api/vneidekyc/org/{org_hash}/accept - Admin: accept organization
-    member this.AcceptOrganization() =
+    member this.AcceptOrganization(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/vneidekyc/org/{org_hash}/accept")
+            return (raise (EndpointNotAvailableException "not available in the HiTechCloud User API: POST vneidekyc/org/{org_hash}/accept (use the client area)") : System.Text.Json.JsonElement)
         }
 
     /// POST /api/vneidekyc/org/{org_hash}/reject - Admin: reject organization
-    member this.RejectOrganization() =
+    member this.RejectOrganization(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/vneidekyc/org/{org_hash}/reject")
+            return (raise (EndpointNotAvailableException "not available in the HiTechCloud User API: POST vneidekyc/org/{org_hash}/reject (use the client area)") : System.Text.Json.JsonElement)
         }
 
     /// POST /api/vneidekyc/pdf/upload - Upload signed PDF
-    member this.UploadSignedPdf() =
+    member this.UploadSignedPdf(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/vneidekyc/pdf/upload")
+            return (raise (EndpointNotAvailableException "not available in the HiTechCloud User API: POST vneidekyc/pdf/upload (use the client area)") : System.Text.Json.JsonElement)
         }
 
     /// GET /api/vneidekyc/pdf/{pdf_hash} - Get signed PDF record
-    member this.GetSignedPdf() =
+    member this.GetSignedPdf(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/vneidekyc/pdf/{pdf_hash}")
+            return (raise (EndpointNotAvailableException "not available in the HiTechCloud User API: GET vneidekyc/pdf/{pdf_hash} (use the client area)") : System.Text.Json.JsonElement)
         }
 
     /// GET /api/vneidekyc/client/{client_id}/status - Client verification status
-    member this.GetClientStatus() =
+    member this.GetClientStatus(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/vneidekyc/client/{client_id}/status")
+            return (raise (EndpointNotAvailableException "not available in the HiTechCloud User API: GET vneidekyc/client/{client_id}/status (use the client area)") : System.Text.Json.JsonElement)
         }
 

@@ -19,8 +19,8 @@ class HostingResource(BaseResource):
         return self._http.get(f"/service/{service_id}/status")
 
     def get_bandwidth_graphs(self, service_id: int) -> dict:
-        """GET /service/{id}/bandwidth-graphs - Return bandwidth usage graphs"""
-        return self._http.get(f"/service/{service_id}/bandwidth-graphs")
+        """GET /service/{id}/bandwidth - Return bandwidth usage"""
+        return self._http.get(f"/service/{service_id}/bandwidth")
 
     def get_bandwidth_usage(self, service_id: int) -> dict:
         """GET /service/{id}/bandwidth - Return bandwidth usage and billing"""

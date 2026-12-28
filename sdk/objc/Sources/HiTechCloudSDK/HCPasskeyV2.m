@@ -13,27 +13,27 @@
 }
 
 - (void)getMfaStatus:(nullable NSDictionary *)params completion:(HCCompletionBlock)completion {
-    [self.httpClient get:@"/api/passkeyv2/status/{user_type}/{user_id}" params:params completion:completion];
+    [HCHTTPClient unavailable:@"not available in the HiTechCloud User API: GET passkeyv2/status/{user_type}/{user_id} (use the client area)" completion:completion];
 }
 
 - (void)listCredentials:(nullable NSDictionary *)params completion:(HCCompletionBlock)completion {
-    [self.httpClient get:@"/api/passkeyv2/credentials/{user_type}/{user_id}" params:params completion:completion];
+    [HCHTTPClient unavailable:@"not available in the HiTechCloud User API: GET passkeyv2/credentials/{user_type}/{user_id} (use the client area)" completion:completion];
 }
 
 - (void)deleteCredential:(nullable NSDictionary *)params completion:(HCCompletionBlock)completion {
-    [self.httpClient post:@"/api/passkeyv2/credentials/{user_type}/{user_id}/delete" params:params completion:completion];
+    [HCHTTPClient unavailable:@"not available in the HiTechCloud User API: POST passkeyv2/credentials/{user_type}/{user_id}/delete (use the client area)" completion:completion];
 }
 
 - (void)sendEmailOtp:(nullable NSDictionary *)params completion:(HCCompletionBlock)completion {
-    [self.httpClient post:@"/api/passkeyv2/email_otp/send" params:params completion:completion];
+    [HCHTTPClient unavailable:@"not available in the HiTechCloud User API: POST passkeyv2/email_otp/send (use the client area)" completion:completion];
 }
 
 - (void)verifyEmailOtp:(nullable NSDictionary *)params completion:(HCCompletionBlock)completion {
-    [self.httpClient post:@"/api/passkeyv2/email_otp/verify" params:params completion:completion];
+    [HCHTTPClient unavailable:@"not available in the HiTechCloud User API: POST passkeyv2/email_otp/verify (use the client area)" completion:completion];
 }
 
 - (void)disableMfa:(nullable NSDictionary *)params completion:(HCCompletionBlock)completion {
-    [self.httpClient post:@"/api/passkeyv2/disable/{user_type}/{user_id}" params:params completion:completion];
+    [HCHTTPClient unavailable:@"not available in the HiTechCloud User API: POST passkeyv2/disable/{user_type}/{user_id} (use the client area)" completion:completion];
 }
 
 @end

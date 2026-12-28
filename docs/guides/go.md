@@ -5,7 +5,7 @@
 ## Installation
 
 ```bash
-go get github.com/hitechcloudvn/hitechcloud-sdk/sdk/go/v2
+go get github.com/hitechcloudvn/hitechcloud-sdk/sdk/go/v2@v2.3.0
 ```
 
 ## Initialization

@@ -78,9 +78,9 @@ get-ip-details() {
     hc_get "/api/service/{id}/ips/{ip}" "$@"
 }
 
-# PUT /api/service/{id}/ips/{ip} - Edit IP
+# POST /api/service/{id}/ips/{ip} - Edit IP
 edit-ip() {
-    hc_put "/api/service/{id}/ips/{ip}" "$@"
+    hc_post "/api/service/{id}/ips/{ip}" "$@"
 }
 
 # GET /api/service/{id}/reinstall - Return installation options
@@ -98,9 +98,9 @@ get-status() {
     hc_get "/api/service/{id}/status" "$@"
 }
 
-# POST /api/service/{id}/power/{action} - Power action (start/stop/reboot/reset/shutdown)
+# POST /api/service/{id}/{action} (action: poweron, poweroff, reboot) - Power action (start/stop/reboot/reset/shutdown)
 power-action() {
-    hc_post "/api/service/{id}/power/{action}" "$@"
+    hc_post "/api/service/{id}/{action}" "$@"
 }
 
 # GET /api/serverstock - List servers in stock

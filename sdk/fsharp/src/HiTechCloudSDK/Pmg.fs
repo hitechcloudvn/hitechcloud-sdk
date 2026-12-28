@@ -4,26 +4,26 @@ namespace HiTechCloud.SDK
 type PmgResource(httpClient: HttpClient) =
 
     /// GET /api/service/{id}/htcpmg/config - Get mail filtering configuration
-    member this.GetConfig() =
+    member this.GetConfig(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/service/{id}/htcpmg/config")
+            return! httpClient.RequestAsync("GET", "/api/service/{id}/htcpmg/config", defaultArg parameters Map.empty)
         }
 
     /// POST /api/service/{id}/htcpmg/domains - Add a domain
-    member this.AddDomain() =
+    member this.AddDomain(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/service/{id}/htcpmg/domains")
+            return! httpClient.RequestAsync("POST", "/api/service/{id}/htcpmg/domains", defaultArg parameters Map.empty)
         }
 
     /// POST /api/service/{id}/htcpmg/transport - Set target mail server
-    member this.SetTransport() =
+    member this.SetTransport(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/service/{id}/htcpmg/transport")
+            return! httpClient.RequestAsync("POST", "/api/service/{id}/htcpmg/transport", defaultArg parameters Map.empty)
         }
 
     /// GET /api/service/{id}/htcpmg/stats - Get mail statistics
-    member this.GetStats() =
+    member this.GetStats(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/service/{id}/htcpmg/stats")
+            return! httpClient.RequestAsync("GET", "/api/service/{id}/htcpmg/stats", defaultArg parameters Map.empty)
         }
 

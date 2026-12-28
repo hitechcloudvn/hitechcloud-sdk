@@ -49,12 +49,12 @@ whoisLookup <- function(self, ...) {
   self$http$get("/api/whoislookup/{domain}", list(...))
 }
 
-#' GET /api/domain/availability/{domain} - Check domain availability
+#' POST /api/domain/lookup (pass name) - Check domain availability
 #' @param self Resource object
 #' @param ... Additional parameters
 #' @return API response
 checkAvailability <- function(self, ...) {
-  self$http$get("/api/domain/availability/{domain}", list(...))
+  self$http$post("/api/domain/lookup", list(...))
 }
 
 #' GET /api/domain/{id}/ns - Get domain nameservers
@@ -81,12 +81,12 @@ getEppCode <- function(self, ...) {
   self$http$get("/api/domain/{id}/epp", list(...))
 }
 
-#' GET /api/domain/{id}/sync - Synchronize domain
+#' POST /api/domain/{id}/sync - Synchronize domain
 #' @param self Resource object
 #' @param ... Additional parameters
 #' @return API response
 sync <- function(self, ...) {
-  self$http$get("/api/domain/{id}/sync", list(...))
+  self$http$post("/api/domain/{id}/sync", list(...))
 }
 
 #' GET /api/domain/{id}/reglock - Get domain lock status
@@ -129,20 +129,20 @@ updateContact <- function(self, ...) {
   self$http$put("/api/domain/{id}/contact", list(...))
 }
 
-#' GET /api/domain/{id}/email/forwarding - Get email forwarding
+#' GET /api/domain/{id}/emforwarding - Get email forwarding
 #' @param self Resource object
 #' @param ... Additional parameters
 #' @return API response
 getEmailForwarding <- function(self, ...) {
-  self$http$get("/api/domain/{id}/email/forwarding", list(...))
+  self$http$get("/api/domain/{id}/emforwarding", list(...))
 }
 
-#' PUT /api/domain/{id}/email/forwarding - Update email forwarding
+#' PUT /api/domain/{id}/emforwarding - Update email forwarding
 #' @param self Resource object
 #' @param ... Additional parameters
 #' @return API response
 updateEmailForwarding <- function(self, ...) {
-  self$http$put("/api/domain/{id}/email/forwarding", list(...))
+  self$http$put("/api/domain/{id}/emforwarding", list(...))
 }
 
 #' GET /api/domain/order - List available TLDs

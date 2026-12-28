@@ -4,218 +4,218 @@ namespace HiTechCloud.SDK
 type AiFactoryResource(httpClient: HttpClient) =
 
     /// GET /api/service/{id}/templates - List templates
-    member this.ListTemplates() =
+    member this.ListTemplates(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/service/{id}/templates")
+            return! httpClient.RequestAsync("GET", "/api/service/{id}/templates", defaultArg parameters Map.empty)
         }
 
     /// POST /api/service/{id}/templates - Save a template
-    member this.SaveTemplate() =
+    member this.SaveTemplate(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/service/{id}/templates")
+            return! httpClient.RequestAsync("POST", "/api/service/{id}/templates", defaultArg parameters Map.empty)
         }
 
     /// GET /api/service/{id}/hitechcloud/mode - Get provisioning mode
-    member this.GetProvisioningMode() =
+    member this.GetProvisioningMode(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/service/{id}/hitechcloud/mode")
+            return! httpClient.RequestAsync("GET", "/api/service/{id}/hitechcloud/mode", defaultArg parameters Map.empty)
         }
 
     /// GET /api/service/{id}/hitechcloud/examples - Get JSON examples
-    member this.GetJsonExamples() =
+    member this.GetJsonExamples(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/service/{id}/hitechcloud/examples")
+            return! httpClient.RequestAsync("GET", "/api/service/{id}/hitechcloud/examples", defaultArg parameters Map.empty)
         }
 
     /// GET /api/service/{id}/hitechcloud/schema - Get API schema
-    member this.GetApiSchema() =
+    member this.GetApiSchema(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/service/{id}/hitechcloud/schema")
+            return! httpClient.RequestAsync("GET", "/api/service/{id}/hitechcloud/schema", defaultArg parameters Map.empty)
         }
 
     /// GET /api/service/{id}/instances - List all GPU instances
-    member this.ListInstances() =
+    member this.ListInstances(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/service/{id}/instances")
+            return! httpClient.RequestAsync("GET", "/api/service/{id}/instances", defaultArg parameters Map.empty)
         }
 
     /// POST /api/service/{id}/instances - Create a GPU instance
-    member this.CreateInstance() =
+    member this.CreateInstance(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/service/{id}/instances")
+            return! httpClient.RequestAsync("POST", "/api/service/{id}/instances", defaultArg parameters Map.empty)
         }
 
     /// GET /api/service/{id}/instances/types - List available GPU instance types
-    member this.ListInstanceTypes() =
+    member this.ListInstanceTypes(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/service/{id}/instances/types")
+            return! httpClient.RequestAsync("GET", "/api/service/{id}/instances/types", defaultArg parameters Map.empty)
         }
 
     /// GET /api/service/{id}/instances/{instance_id} - Get instance details
-    member this.GetInstance() =
+    member this.GetInstance(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/service/{id}/instances/{instance_id}")
+            return! httpClient.RequestAsync("GET", "/api/service/{id}/instances/{instance_id}", defaultArg parameters Map.empty)
         }
 
     /// POST /api/service/{id}/instances/{instance_id}/update - Update instance
-    member this.UpdateInstance() =
+    member this.UpdateInstance(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/service/{id}/instances/{instance_id}/update")
+            return! httpClient.RequestAsync("POST", "/api/service/{id}/instances/{instance_id}/update", defaultArg parameters Map.empty)
         }
 
     /// POST /api/service/{id}/instances/{instance_id}/restart - Restart instance
-    member this.RestartInstance() =
+    member this.RestartInstance(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/service/{id}/instances/{instance_id}/restart")
+            return! httpClient.RequestAsync("POST", "/api/service/{id}/instances/{instance_id}/restart", defaultArg parameters Map.empty)
         }
 
     /// POST /api/service/{id}/instances/{instance_id}/delete - Delete instance
-    member this.DeleteInstance() =
+    member this.DeleteInstance(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/service/{id}/instances/{instance_id}/delete")
+            return! httpClient.RequestAsync("POST", "/api/service/{id}/instances/{instance_id}/delete", defaultArg parameters Map.empty)
         }
 
     /// GET /api/service/{id}/instance - Get service instance
-    member this.GetServiceInstance() =
+    member this.GetServiceInstance(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/service/{id}/instance")
+            return! httpClient.RequestAsync("GET", "/api/service/{id}/instance", defaultArg parameters Map.empty)
         }
 
     /// POST /api/service/{id}/instance/sync - Synchronize service resource
-    member this.SyncServiceInstance() =
+    member this.SyncServiceInstance(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/service/{id}/instance/sync")
+            return! httpClient.RequestAsync("POST", "/api/service/{id}/instance/sync", defaultArg parameters Map.empty)
         }
 
     /// POST /api/service/{id}/instance/restart - Restart service instance
-    member this.RestartServiceInstance() =
+    member this.RestartServiceInstance(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/service/{id}/instance/restart")
+            return! httpClient.RequestAsync("POST", "/api/service/{id}/instance/restart", defaultArg parameters Map.empty)
         }
 
     /// POST /api/service/{id}/instance/update - Update service instance
-    member this.UpdateServiceInstance() =
+    member this.UpdateServiceInstance(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/service/{id}/instance/update")
+            return! httpClient.RequestAsync("POST", "/api/service/{id}/instance/update", defaultArg parameters Map.empty)
         }
 
     /// GET /api/service/{id}/sshkeys - List SSH keys
-    member this.ListSshKeys() =
+    member this.ListSshKeys(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/service/{id}/sshkeys")
+            return! httpClient.RequestAsync("GET", "/api/service/{id}/sshkeys", defaultArg parameters Map.empty)
         }
 
     /// POST /api/service/{id}/sshkeys - Add SSH key
-    member this.AddSshKey() =
+    member this.AddSshKey(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/service/{id}/sshkeys")
+            return! httpClient.RequestAsync("POST", "/api/service/{id}/sshkeys", defaultArg parameters Map.empty)
         }
 
     /// GET /api/service/{id}/sshkeys/{key_id} - Get SSH key details
-    member this.GetSshKey() =
+    member this.GetSshKey(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/service/{id}/sshkeys/{key_id}")
+            return! httpClient.RequestAsync("GET", "/api/service/{id}/sshkeys/{key_id}", defaultArg parameters Map.empty)
         }
 
     /// POST /api/service/{id}/sshkeys/{key_id}/delete - Delete SSH key
-    member this.DeleteSshKey() =
+    member this.DeleteSshKey(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/service/{id}/sshkeys/{key_id}/delete")
+            return! httpClient.RequestAsync("POST", "/api/service/{id}/sshkeys/{key_id}/delete", defaultArg parameters Map.empty)
         }
 
     /// POST /api/service/{id}/sshkeys/{key_id}/setdefault - Set default SSH key
-    member this.SetDefaultSshKey() =
+    member this.SetDefaultSshKey(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/service/{id}/sshkeys/{key_id}/setdefault")
+            return! httpClient.RequestAsync("POST", "/api/service/{id}/sshkeys/{key_id}/setdefault", defaultArg parameters Map.empty)
         }
 
     /// GET /api/service/{id}/volumes - List volumes
-    member this.ListVolumes() =
+    member this.ListVolumes(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/service/{id}/volumes")
+            return! httpClient.RequestAsync("GET", "/api/service/{id}/volumes", defaultArg parameters Map.empty)
         }
 
     /// POST /api/service/{id}/volumes - Create a storage volume
-    member this.CreateVolume() =
+    member this.CreateVolume(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/service/{id}/volumes")
+            return! httpClient.RequestAsync("POST", "/api/service/{id}/volumes", defaultArg parameters Map.empty)
         }
 
     /// GET /api/service/{id}/volumes/types - List volume types
-    member this.ListVolumeTypes() =
+    member this.ListVolumeTypes(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/service/{id}/volumes/types")
+            return! httpClient.RequestAsync("GET", "/api/service/{id}/volumes/types", defaultArg parameters Map.empty)
         }
 
     /// GET /api/service/{id}/volumes/{volume_id} - Get volume details
-    member this.GetVolume() =
+    member this.GetVolume(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/service/{id}/volumes/{volume_id}")
+            return! httpClient.RequestAsync("GET", "/api/service/{id}/volumes/{volume_id}", defaultArg parameters Map.empty)
         }
 
     /// POST /api/service/{id}/volumes/{volume_id}/delete - Delete volume
-    member this.DeleteVolume() =
+    member this.DeleteVolume(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/service/{id}/volumes/{volume_id}/delete")
+            return! httpClient.RequestAsync("POST", "/api/service/{id}/volumes/{volume_id}/delete", defaultArg parameters Map.empty)
         }
 
     /// GET /api/service/{id}/templates/featured - List featured templates
-    member this.ListFeaturedTemplates() =
+    member this.ListFeaturedTemplates(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/service/{id}/templates/featured")
+            return! httpClient.RequestAsync("GET", "/api/service/{id}/templates/featured", defaultArg parameters Map.empty)
         }
 
     /// GET /api/service/{id}/templates/{template_id} - Get template details
-    member this.GetTemplate() =
+    member this.GetTemplate(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/service/{id}/templates/{template_id}")
+            return! httpClient.RequestAsync("GET", "/api/service/{id}/templates/{template_id}", defaultArg parameters Map.empty)
         }
 
     /// POST /api/service/{id}/templates/{template_id}/update - Update template
-    member this.UpdateTemplate() =
+    member this.UpdateTemplate(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/service/{id}/templates/{template_id}/update")
+            return! httpClient.RequestAsync("POST", "/api/service/{id}/templates/{template_id}/update", defaultArg parameters Map.empty)
         }
 
     /// POST /api/service/{id}/templates/{template_id}/delete - Delete template
-    member this.DeleteTemplate() =
+    member this.DeleteTemplate(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/service/{id}/templates/{template_id}/delete")
+            return! httpClient.RequestAsync("POST", "/api/service/{id}/templates/{template_id}/delete", defaultArg parameters Map.empty)
         }
 
     /// GET /api/service/{id}/clusters - List GPU clusters
-    member this.ListClusters() =
+    member this.ListClusters(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/service/{id}/clusters")
+            return! httpClient.RequestAsync("GET", "/api/service/{id}/clusters", defaultArg parameters Map.empty)
         }
 
     /// POST /api/service/{id}/clusters - Create a GPU cluster
-    member this.CreateCluster() =
+    member this.CreateCluster(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/service/{id}/clusters")
+            return! httpClient.RequestAsync("POST", "/api/service/{id}/clusters", defaultArg parameters Map.empty)
         }
 
     /// GET /api/service/{id}/clusters/types - List available GPU cluster types
-    member this.ListClusterTypes() =
+    member this.ListClusterTypes(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/service/{id}/clusters/types")
+            return! httpClient.RequestAsync("GET", "/api/service/{id}/clusters/types", defaultArg parameters Map.empty)
         }
 
     /// GET /api/service/{id}/cluster - Get service cluster
-    member this.GetServiceCluster() =
+    member this.GetServiceCluster(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/service/{id}/cluster")
+            return! httpClient.RequestAsync("GET", "/api/service/{id}/cluster", defaultArg parameters Map.empty)
         }
 
     /// GET /api/service/{id}/clusters/{cluster_id} - Get cluster details
-    member this.GetCluster() =
+    member this.GetCluster(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/service/{id}/clusters/{cluster_id}")
+            return! httpClient.RequestAsync("GET", "/api/service/{id}/clusters/{cluster_id}", defaultArg parameters Map.empty)
         }
 
     /// POST /api/service/{id}/clusters/{cluster_id}/delete - Delete cluster
-    member this.DeleteCluster() =
+    member this.DeleteCluster(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/service/{id}/clusters/{cluster_id}/delete")
+            return! httpClient.RequestAsync("POST", "/api/service/{id}/clusters/{cluster_id}/delete", defaultArg parameters Map.empty)
         }
 

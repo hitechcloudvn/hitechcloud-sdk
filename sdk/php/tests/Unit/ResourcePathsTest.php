@@ -8,7 +8,9 @@ use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Middleware;
 use GuzzleHttp\Psr7\Response;
+use HiTechCloud\SDK\EndpointNotAvailableException;
 use HiTechCloud\SDK\HiTechCloud;
+use HiTechCloud\SDK\HiTechCloudException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
@@ -41,6 +43,13 @@ final class ResourcePathsTest extends TestCase
         yield 'willexpired item' => [static fn (HiTechCloud $c) => $c->willExpired->getItem('domain', 7), 'GET', '/api/willexpired/domain/7'];
         yield 'bare metal reboot' => [static fn (HiTechCloud $c) => $c->bareMetal->powerAction(12, 'reboot'), 'POST', '/api/service/12/reboot'];
         yield 'bare metal off' => [static fn (HiTechCloud $c) => $c->bareMetal->powerAction(12, 'poweroff'), 'POST', '/api/service/12/poweroff'];
+        yield 'bare metal on alias' => [static fn (HiTechCloud $c) => $c->bareMetal->powerAction(12, 'Start'), 'POST', '/api/service/12/poweron'];
+        yield 'bare metal shutdown alias' => [static fn (HiTechCloud $c) => $c->bareMetal->powerAction(12, 'shutdown'), 'POST', '/api/service/12/poweroff'];
+        yield 'bare metal restart alias' => [static fn (HiTechCloud $c) => $c->bareMetal->powerAction(12, 'restart'), 'POST', '/api/service/12/reboot'];
+        yield 'bare metal update ip' => [static fn (HiTechCloud $c) => $c->bareMetal->updateIp(12, '10', ['domain' => 'h.example.vn']), 'POST', '/api/service/12/ips/10'];
+        yield 'domain emforwarding set' => [static fn (HiTechCloud $c) => $c->domains->setEmailForwarding(47, ['from' => 'a', 'to' => 'b']), 'PUT', '/api/domain/47/emforwarding'];
+        yield 'hosting bandwidth graphs' => [static fn (HiTechCloud $c) => $c->hosting->getBandwidthGraphs(12), 'GET', '/api/service/12/bandwidth'];
+        yield 'vm interface ips' => [static fn (HiTechCloud $c) => $c->cloudInstance->getInterfaceIps(12, 3, 'eth0'), 'GET', '/api/service/12/vms/3/ips'];
     }
 
     /** @param callable(HiTechCloud): mixed $call */
@@ -55,5 +64,54 @@ final class ResourcePathsTest extends TestCase
         self::assertCount(1, $history);
         self::assertSame($method, $history[0]['request']->getMethod());
         self::assertSame($path, $history[0]['request']->getUri()->getPath());
+    }
+
+    public function testInterfaceIpsSendsIfaceQuery(): void
+    {
+        $history = [];
+        $stack = HandlerStack::create(new MockHandler([new Response(200, ['Content-Type' => 'application/json'], '{}')]));
+        $stack->push(Middleware::history($history));
+        $client = new HiTechCloud('production', null, null, 'hbuat_test', 30, 0, ['handler' => $stack]);
+        $client->cloudInstance->getInterfaceIps(12, 3, 'eth0');
+        self::assertSame('iface=eth0', $history[0]['request']->getUri()->getQuery());
+    }
+
+    /** @return iterable<string, array{callable(HiTechCloud): mixed, class-string<\Throwable>}> */
+    public static function rejected(): iterable
+    {
+        yield 'pbs' => [static fn (HiTechCloud $c) => $c->proxmoxBackup->getConnectionInfo(12), EndpointNotAvailableException::class];
+        yield 'vm disk usage' => [static fn (HiTechCloud $c) => $c->cloudInstance->getDiskUsage(12, 3), EndpointNotAvailableException::class];
+        yield 'vm rdns' => [static fn (HiTechCloud $c) => $c->cloudInstance->setRdns(12, 3, []), EndpointNotAvailableException::class];
+        yield 'vm add ip' => [static fn (HiTechCloud $c) => $c->cloudInstance->addIp(12, 3, []), EndpointNotAvailableException::class];
+        yield 'vm hostname' => [static fn (HiTechCloud $c) => $c->cloudService->setHostname(12, 3, []), EndpointNotAvailableException::class];
+        yield 'email mfa v2' => [static fn (HiTechCloud $c) => $c->emailMfaV2->sendCode([]), EndpointNotAvailableException::class];
+        yield 'passkey v2' => [static fn (HiTechCloud $c) => $c->passkeyV2->getMfaStatus('client', 1), EndpointNotAvailableException::class];
+        yield 'vneid ekyc' => [static fn (HiTechCloud $c) => $c->vneidekyc->getClientStatus(1), EndpointNotAvailableException::class];
+        yield 'bad power action' => [static fn (HiTechCloud $c) => $c->bareMetal->powerAction(12, 'explode'), \InvalidArgumentException::class];
+        yield 'dnssec delete without key' => [static fn (HiTechCloud $c) => $c->dnsManage->deleteDnssec(47, []), \InvalidArgumentException::class];
+    }
+
+    /**
+     * @param callable(HiTechCloud): mixed $call
+     * @param class-string<\Throwable> $exception
+     */
+    #[DataProvider('rejected')]
+    public function testRejectedWithoutRequest(callable $call, string $exception): void
+    {
+        $history = [];
+        $stack = HandlerStack::create(new MockHandler([]));
+        $stack->push(Middleware::history($history));
+        $client = new HiTechCloud('production', null, null, 'hbuat_test', 30, 0, ['handler' => $stack]);
+        try {
+            $call($client);
+            self::fail('expected ' . $exception);
+        } catch (\Throwable $e) {
+            self::assertInstanceOf($exception, $e);
+            if ($e instanceof EndpointNotAvailableException) {
+                self::assertInstanceOf(HiTechCloudException::class, $e);
+                self::assertStringContainsString('not available in the HiTechCloud User API', $e->getMessage());
+            }
+        }
+        self::assertCount(0, $history);
     }
 }

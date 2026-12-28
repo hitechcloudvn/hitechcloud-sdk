@@ -46,7 +46,7 @@ public class AiFactory extends BaseResource {
 
     /** Update template */
     public Map<String, Object> updateTemplate(int id, int templateId, Map<String, Object> data) throws Exception {
-        return http.post(String.format("/service/%s/templates/%s", id, templateId), data);
+        return http.post(String.format("/service/%s/templates/%s/update", id, templateId), data);
     }
 
     /** Delete template */

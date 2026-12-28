@@ -65,20 +65,20 @@ getDnssecRecords <- function(self, ...) {
   self$http$get("/api/domain/{id}/dnssec", list(...))
 }
 
-#' POST /api/domain/{id}/dnssec - Create DNSSEC record
+#' PUT /api/domain/{id}/dnssec - Create DNSSEC record
 #' @param self Resource object
 #' @param ... Additional parameters
 #' @return API response
 createDnssecRecord <- function(self, ...) {
-  self$http$post("/api/domain/{id}/dnssec", list(...))
+  self$http$put("/api/domain/{id}/dnssec", list(...))
 }
 
-#' DELETE /api/domain/{id}/dnssec - Remove DNSSEC record
+#' DELETE /api/domain/{id}/dnssec/{key} - Remove DNSSEC record
 #' @param self Resource object
 #' @param ... Additional parameters
 #' @return API response
 deleteDnssecRecord <- function(self, ...) {
-  self$http$delete("/api/domain/{id}/dnssec", list(...))
+  self$http$delete("/api/domain/{id}/dnssec/{key}", list(...))
 }
 
 #' POST /api/domain/{id}/reg - Register domain nameserver

@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
+#include <strings.h>
 
 typedef struct { char *data; size_t size; } response_t;
 
@@ -96,4 +97,106 @@ char *hc_http_delete(hc_http_client_t *c, const char *path) {
     char *url = build_url(c->base_url, path, NULL);
     response_t r = do_request(c, url, "DELETE", NULL);
     free(url); return r.data;
+}
+
+/* ---- placeholder substitution ------------------------------------------------------------- */
+
+static void set_error(hc_http_client_t *c, const char *msg) {
+    snprintf(c->last_error, sizeof(c->last_error), "%s", msg);
+}
+
+const char *hc_http_last_error(hc_http_client_t *c) { return c ? c->last_error : ""; }
+
+char *hc_unavailable(hc_http_client_t *c, const char *message) {
+    if (c) set_error(c, message);
+    return NULL;
+}
+
+/* value of key in "a=1&b=2" (malloc'd) or NULL */
+static char *param_value(const char *params, const char *key, size_t klen) {
+    if (!params) return NULL;
+    const char *p = params;
+    while (*p) {
+        const char *end = strchr(p, '&');
+        size_t len = end ? (size_t)(end - p) : strlen(p);
+        if (len > klen && strncmp(p, key, klen) == 0 && p[klen] == '=') {
+            size_t vlen = len - klen - 1;
+            char *v = malloc(vlen + 1);
+            memcpy(v, p + klen + 1, vlen); v[vlen] = '\0';
+            return v;
+        }
+        if (!end) break;
+        p = end + 1;
+    }
+    return NULL;
+}
+
+/* power action aliases: on/start -> poweron, off/stop/shutdown -> poweroff, restart/reset -> reboot */
+static const char *normalise_action(const char *a) {
+    static const char *map[][2] = {{"poweron","poweron"},{"on","poweron"},{"start","poweron"},
+        {"poweroff","poweroff"},{"off","poweroff"},{"stop","poweroff"},{"shutdown","poweroff"},
+        {"reboot","reboot"},{"restart","reboot"},{"reset","reboot"}};
+    for (size_t i = 0; i < sizeof(map) / sizeof(map[0]); i++)
+        if (strcasecmp(a, map[i][0]) == 0) return map[i][1];
+    return NULL;
+}
+
+char *hc_request(hc_http_client_t *c, const char *method, const char *tpl, const char *params, const char *body) {
+    if (!c) return NULL;
+    c->last_error[0] = '\0';
+    size_t cap = strlen(tpl) + (params ? strlen(params) : 0) + 1;
+    char *path = calloc(1, cap);
+    char used[512] = "&";
+    const char *s = tpl;
+    while (*s) {
+        if (*s == '{') {
+            const char *e = strchr(s, '}');
+            if (!e) break;
+            size_t klen = (size_t)(e - s - 1);
+            char *v = param_value(params, s + 1, klen);
+            if (!v || !*v) {
+                char msg[256];
+                snprintf(msg, sizeof(msg), "missing path parameter '%.*s' for %s %s", (int)klen, s + 1, method, tpl);
+                set_error(c, msg); free(v); free(path); return NULL;
+            }
+            const char *val = v;
+            if (klen == 6 && strncmp(s + 1, "action", 6) == 0) {
+                val = normalise_action(v);
+                if (!val) {
+                    char msg[256];
+                    snprintf(msg, sizeof(msg), "unsupported power action '%s' (use poweron, poweroff or reboot)", v);
+                    set_error(c, msg); free(v); free(path); return NULL;
+                }
+            }
+            strcat(path, val);
+            free(v);
+            if (strlen(used) + klen + 2 < sizeof(used)) { strncat(used, s + 1, klen); strcat(used, "&"); }
+            s = e + 1;
+        } else {
+            size_t l = strlen(path); path[l] = *s; path[l + 1] = '\0'; s++;
+        }
+    }
+    /* remaining query parameters */
+    char *query = calloc(1, (params ? strlen(params) : 0) + 1);
+    if (params) {
+        const char *p = params;
+        while (*p) {
+            const char *end = strchr(p, '&');
+            size_t len = end ? (size_t)(end - p) : strlen(p);
+            const char *eq = memchr(p, '=', len);
+            size_t klen = eq ? (size_t)(eq - p) : len;
+            char key[256];
+            snprintf(key, sizeof(key), "&%.*s&", (int)klen, p);
+            if (len && !strstr(used, key)) {
+                if (*query) strcat(query, "&");
+                strncat(query, p, len);
+            }
+            if (!end) break;
+            p = end + 1;
+        }
+    }
+    char *url = build_url(c->base_url, path, *query ? query : NULL);
+    response_t r = do_request(c, url, method, body);
+    free(url); free(path); free(query);
+    return r.data;
 }

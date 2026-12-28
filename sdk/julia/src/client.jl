@@ -42,51 +42,51 @@ struct Client
 end
 
 function Client(;
-    base_url::String = "https://api.hitechcloud.vn",
+    base_url::String = BASE_URL_PRODUCTION,
     token::Union{String,Nothing} = nothing,
     timeout::Int = 30,
     max_retries::Int = 3
 )
-    http = HttpClient(; base_url = base_url, token = token timeout = timeout, max_retries = max_retries)
+    http = HttpClient(; base_url = base_url, token = token, timeout = timeout, max_retries = max_retries)
     Client(
         http,
-        affiliate = AffiliateResource(http)
-        affiliatesAdvanced = AffiliatesAdvancedResource(http)
-        aiFactory = AiFactoryResource(http)
-        auth = AuthResource(http)
-        bareMetal = BareMetalResource(http)
-        billing = BillingResource(http)
-        cart = CartResource(http)
-        cephS3 = CephS3Resource(http)
-        cloudGpu = CloudGpuResource(http)
-        cloudInstance = CloudInstanceResource(http)
-        cloudService = CloudServiceResource(http)
-        cloudVm = CloudVmResource(http)
-        collocation = CollocationResource(http)
-        contacts = ContactsResource(http)
-        dns = DnsResource(http)
-        dnsManage = DnsManageResource(http)
-        domains = DomainsResource(http)
-        emailMfaV2 = EmailMfaV2Resource(http)
-        hosting = HostingResource(http)
-        ipam = IpamResource(http)
-        locationV2 = LocationV2Resource(http)
-        networkServices = NetworkServicesResource(http)
-        notifications = NotificationsResource(http)
-        partner = PartnerResource(http)
-        passkeyV2 = PasskeyV2Resource(http)
-        pmg = PmgResource(http)
-        proxmox = ProxmoxResource(http)
-        proxmoxBackup = ProxmoxBackupResource(http)
-        serviceStatus = ServiceStatusResource(http)
-        services = ServicesResource(http)
-        ssl = SSLResource(http)
-        support = SupportResource(http)
-        urlShortener = UrlShortenerResource(http)
-        users = UsersResource(http)
-        vcloudstack = VCloudStackResource(http)
-        virtualizor = VirtualizorResource(http)
-        vneidekyc = VNeIdeKycResource(http)
-        willExpired = WillExpiredResource(http)
+        AffiliateResource(http),
+        AffiliatesAdvancedResource(http),
+        AiFactoryResource(http),
+        AuthResource(http),
+        BareMetalResource(http),
+        BillingResource(http),
+        CartResource(http),
+        CephS3Resource(http),
+        CloudGpuResource(http),
+        CloudInstanceResource(http),
+        CloudServiceResource(http),
+        CloudVmResource(http),
+        CollocationResource(http),
+        ContactsResource(http),
+        DnsResource(http),
+        DnsManageResource(http),
+        DomainsResource(http),
+        EmailMfaV2Resource(http),
+        HostingResource(http),
+        IpamResource(http),
+        LocationV2Resource(http),
+        NetworkServicesResource(http),
+        NotificationsResource(http),
+        PartnerResource(http),
+        PasskeyV2Resource(http),
+        PmgResource(http),
+        ProxmoxResource(http),
+        ProxmoxBackupResource(http),
+        ServiceStatusResource(http),
+        ServicesResource(http),
+        SSLResource(http),
+        SupportResource(http),
+        UrlShortenerResource(http),
+        UsersResource(http),
+        VCloudStackResource(http),
+        VirtualizorResource(http),
+        VNeIdeKycResource(http),
+        WillExpiredResource(http),
     )
 end

@@ -18,7 +18,7 @@ end
 # POST /api/service/{id}/vms/{vmid}/hostname - Update VM hostname
 function change_hostname(r::CloudServiceResource; kwargs...)
     params = Dict(kwargs)
-    http_post(r.http, "/api/service/{id}/vms/{vmid}/hostname"; params = params)
+    hc_unavailable("not available in the HiTechCloud User API: POST service/{id}/vms/{vmid}/hostname (use the Bare Metal update-hostname call (service/{id}/hostname))")
 end
 
 # GET /api/service/{id}/vms/{vmid}/ippool - List IP pools

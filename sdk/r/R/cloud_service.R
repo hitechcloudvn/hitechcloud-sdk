@@ -30,7 +30,7 @@ resetVm <- function(self, ...) {
 #' @param ... Additional parameters
 #' @return API response
 changeHostname <- function(self, ...) {
-  self$http$post("/api/service/{id}/vms/{vmid}/hostname", list(...))
+  hc_unavailable("not available in the HiTechCloud User API: POST service/{id}/vms/{vmid}/hostname (use the Bare Metal update-hostname call (service/{id}/hostname))")
 }
 
 #' GET /api/service/{id}/vms/{vmid}/ippool - List IP pools

@@ -33,7 +33,7 @@
 }
 
 - (void)checkAvailability:(nullable NSDictionary *)params completion:(HCCompletionBlock)completion {
-    [self.httpClient get:@"/api/domain/availability/{domain}" params:params completion:completion];
+    [self.httpClient post:@"/api/domain/lookup" params:params completion:completion];
 }
 
 - (void)getNameservers:(nullable NSDictionary *)params completion:(HCCompletionBlock)completion {
@@ -49,7 +49,7 @@
 }
 
 - (void)sync:(nullable NSDictionary *)params completion:(HCCompletionBlock)completion {
-    [self.httpClient get:@"/api/domain/{id}/sync" params:params completion:completion];
+    [self.httpClient post:@"/api/domain/{id}/sync" params:params completion:completion];
 }
 
 - (void)getLock:(nullable NSDictionary *)params completion:(HCCompletionBlock)completion {
@@ -73,11 +73,11 @@
 }
 
 - (void)getEmailForwarding:(nullable NSDictionary *)params completion:(HCCompletionBlock)completion {
-    [self.httpClient get:@"/api/domain/{id}/email/forwarding" params:params completion:completion];
+    [self.httpClient get:@"/api/domain/{id}/emforwarding" params:params completion:completion];
 }
 
 - (void)updateEmailForwarding:(nullable NSDictionary *)params completion:(HCCompletionBlock)completion {
-    [self.httpClient put:@"/api/domain/{id}/email/forwarding" params:params completion:completion];
+    [self.httpClient put:@"/api/domain/{id}/emforwarding" params:params completion:completion];
 }
 
 - (void)getAvailableTlds:(nullable NSDictionary *)params completion:(HCCompletionBlock)completion {

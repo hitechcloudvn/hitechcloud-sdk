@@ -15,7 +15,7 @@ function Get-HCCloudServiceResetVm {
 function Get-HCCloudServiceChangeHostname {
     [CmdletBinding()]
     param([hashtable]$Params = @{})
-    Invoke-HCRequest -Method "POST" -Path "/api/service/{id}/vms/{vmid}/hostname" -Params $Params
+    throw "not available in the HiTechCloud User API: POST service/{id}/vms/{vmid}/hostname (use the Bare Metal update-hostname call (service/{id}/hostname))"
 }
 
 function Get-HCCloudServiceListIpPools {
@@ -60,4 +60,3 @@ function Get-HCCloudServiceRemoveInterface {
     Invoke-HCRequest -Method "DELETE" -Path "/api/service/{id}/vms/{vmid}/interfaces/{iface}" -Params $Params
 }
 
-Export-ModuleMember -Function *

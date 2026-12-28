@@ -198,3 +198,5 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install openapi-spec-validator && python tools/validate_spec.py
+      - name: Every SDK call exists in openapi.json (path + method)
+        run: python tools/check_spec_paths.py && python tools/check_spec_paths.py mcp

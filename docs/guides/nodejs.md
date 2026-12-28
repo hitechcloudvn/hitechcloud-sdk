@@ -5,13 +5,13 @@
 ## Installation
 
 ```bash
-npm install @hitechcloud/sdk
+npm install https://github.com/hitechcloudvn/hitechcloud-sdk/releases/download/v2.3.0/hitechcloud-sdk-2.3.0.tgz
 ```
 
 ## Initialization
 
 ```nodejs
-const HiTechCloud = require('@hitechcloud/sdk');
+const { HiTechCloud } = require('hitechcloud-sdk');
 
 const client = new HiTechCloud({ apiKey: 'your-api-key' });
 ```
@@ -36,7 +36,7 @@ await client.services.rebootService({ id: 123 });
 ## Testing
 
 ```nodejs
-const HiTechCloud = require('@hitechcloud/sdk');
+const { HiTechCloud } = require('hitechcloud-sdk');
 
 describe('HiTechCloud SDK', () => {
     let client;

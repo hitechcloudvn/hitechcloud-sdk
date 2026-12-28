@@ -2,10 +2,10 @@
 package vn.hitechcloud.sdk
 
 /** SDK version. */
-const val VERSION: String = "2.2.0"
+const val VERSION: String = "2.3.0"
 
 /** Default User-Agent. */
-const val USER_AGENT: String = "hitechcloud-sdk-kotlin/2.2.0"
+const val USER_AGENT: String = "hitechcloud-sdk-kotlin/2.3.0"
 
 /** Named base URL presets for the HiTechCloud User API. */
 val PRESETS: Map<String, String> = linkedMapOf(

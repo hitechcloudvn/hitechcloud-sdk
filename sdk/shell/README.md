@@ -2,7 +2,29 @@
 
 # HiTechCloud hitechcloud-sdk — Shell SDK
 
-> **Status:** Planned — contributions welcome!
+> **Status:** v1 (community-maintained, untested in CI). Version 2.3.0. For production use the v2 SDKs
+> (Go, Python, Node.js, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart) listed in the [main README](../../README.md).
+
+### Path parameters, environments, unavailable endpoints (2.3.0)
+
+Paths contain placeholders such as `{id}` or `{vmid}`. Pass them as named parameters of the call; they are
+filled into the path (missing ones fail on the client side without a request), and the remaining parameters
+become the query string (GET/DELETE) or the JSON body (POST/PUT). Base URLs: `https://api.hitechcloud.vn`
+(production) and `https://ote.hitechcloud.vn` (OTE test environment).
+
+```bash
+export HITECHCLOUD_TOKEN="your-token"      # HITECHCLOUD_ENV=ote for https://ote.hitechcloud.vn
+source hitechcloud.sh
+get id=123                               # placeholders as name=value
+# function names are shared by all resources (the last sourced file wins), so for
+# ambiguous ones call the client directly:
+hc_post "/api/service/{id}/{action}" id=123 action=reboot
+```
+
+Power actions accept `poweron`, `poweroff`, `reboot` (aliases on/start, off/stop/shutdown, restart/reset).
+Methods whose endpoint is not part of the HiTechCloud User API (`proxmoxBackup`, `emailMfaV2`, `passkeyV2`,
+`vneidekyc`, and the VM disk-usage, storage, images, add/delete-IP, VM rDNS, rebuild-network and VM hostname
+calls) fail with a "not available in the HiTechCloud User API" error and send no request.
 
 ## Quick Start
 

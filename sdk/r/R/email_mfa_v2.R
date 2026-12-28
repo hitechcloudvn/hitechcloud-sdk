@@ -14,7 +14,7 @@ EmailMfaV2Resource <- function(http) {
 #' @param ... Additional parameters
 #' @return API response
 getMfaStatus <- function(self, ...) {
-  self$http$get("/api/email_mfa_v2/status/{user_type}/{user_id}", list(...))
+  hc_unavailable("not available in the HiTechCloud User API: GET email_mfa_v2/status/{user_type}/{user_id} (use the client area)")
 }
 
 #' POST /api/email_mfa_v2/send - Send one-time code
@@ -22,7 +22,7 @@ getMfaStatus <- function(self, ...) {
 #' @param ... Additional parameters
 #' @return API response
 sendCode <- function(self, ...) {
-  self$http$post("/api/email_mfa_v2/send", list(...))
+  hc_unavailable("not available in the HiTechCloud User API: POST email_mfa_v2/send (use the client area)")
 }
 
 #' POST /api/email_mfa_v2/verify - Verify one-time code
@@ -30,7 +30,7 @@ sendCode <- function(self, ...) {
 #' @param ... Additional parameters
 #' @return API response
 verifyCode <- function(self, ...) {
-  self$http$post("/api/email_mfa_v2/verify", list(...))
+  hc_unavailable("not available in the HiTechCloud User API: POST email_mfa_v2/verify (use the client area)")
 }
 
 #' GET /api/email_mfa_v2/list/{user_type}/{user_id} - List active codes
@@ -38,7 +38,7 @@ verifyCode <- function(self, ...) {
 #' @param ... Additional parameters
 #' @return API response
 listActiveCodes <- function(self, ...) {
-  self$http$get("/api/email_mfa_v2/list/{user_type}/{user_id}", list(...))
+  hc_unavailable("not available in the HiTechCloud User API: GET email_mfa_v2/list/{user_type}/{user_id} (use the client area)")
 }
 
 #' POST /api/email_mfa_v2/revokeall - Revoke all active codes
@@ -46,7 +46,7 @@ listActiveCodes <- function(self, ...) {
 #' @param ... Additional parameters
 #' @return API response
 revokeAllCodes <- function(self, ...) {
-  self$http$post("/api/email_mfa_v2/revokeall", list(...))
+  hc_unavailable("not available in the HiTechCloud User API: POST email_mfa_v2/revokeall (use the client area)")
 }
 
 #' POST /api/email_mfa_v2/disable - Disable MFA entirely
@@ -54,6 +54,6 @@ revokeAllCodes <- function(self, ...) {
 #' @param ... Additional parameters
 #' @return API response
 disableMfa <- function(self, ...) {
-  self$http$post("/api/email_mfa_v2/disable", list(...))
+  hc_unavailable("not available in the HiTechCloud User API: POST email_mfa_v2/disable (use the client area)")
 }
 

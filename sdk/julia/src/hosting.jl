@@ -21,10 +21,10 @@ function get_status(r::HostingResource; kwargs...)
     http_get(r.http, "/api/service/{id}/status"; params = params)
 end
 
-# GET /api/service/{id}/bandwidth-graphs - Return bandwidth usage graphs
+# GET /api/service/{id}/bandwidth - Return bandwidth usage graphs
 function get_bandwidth_graphs(r::HostingResource; kwargs...)
     params = Dict(kwargs)
-    http_get(r.http, "/api/service/{id}/bandwidth-graphs"; params = params)
+    http_get(r.http, "/api/service/{id}/bandwidth"; params = params)
 end
 
 # GET /api/service/{id}/bandwidth - Return bandwidth usage and billing

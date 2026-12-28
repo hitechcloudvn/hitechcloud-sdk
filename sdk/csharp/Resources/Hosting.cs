@@ -24,7 +24,7 @@ public class Hosting : BaseResource
 
     public async Task<Dictionary<string, object?>> BandwidthGraphsAsync(int id)
     {
-        return await Http.GetAsync(string.Format("/service/{0}/bandwidth-graphs", id));
+        return await Http.GetAsync(string.Format("/service/{0}/bandwidth", id));
     }
 
     public async Task<Dictionary<string, object?>> BandwidthAsync(int id)

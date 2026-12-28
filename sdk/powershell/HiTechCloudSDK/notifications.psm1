@@ -18,4 +18,3 @@ function Get-HCNotificationsAcknowledge {
     Invoke-HCRequest -Method "PUT" -Path "/api/notifications/{id}/ack" -Params $Params
 }
 
-Export-ModuleMember -Function *

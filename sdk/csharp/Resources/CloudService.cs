@@ -17,9 +17,10 @@ public class CloudService : BaseResource
         return await Http.PostAsync(string.Format("/service/{0}/vms/{1}/reset", id, vmid), null);
     }
 
-    public async Task<Dictionary<string, object?>> SetHostnameAsync(int id, int vmid, Dictionary<string, object> data)
+    [Obsolete("Not available in the HiTechCloud User API; always fails with EndpointNotAvailableException.")]
+    public Task<Dictionary<string, object?>> SetHostnameAsync(int id, int vmid, Dictionary<string, object> data)
     {
-        return await Http.PostAsync(string.Format("/service/{0}/vms/{1}/hostname", id, vmid), data);
+        return NotAvailable("CloudService.SetHostnameAsync", "POST service/{id}/vms/{vmid}/hostname", "use BareMetal.SetHostnameAsync (service/{id}/hostname)");
     }
 
     public async Task<Dictionary<string, object?>> IpPoolAsync(int id, int vmid)

@@ -18,4 +18,3 @@ function Get-HCCollocationSetPduPortStatus {
     Invoke-HCRequest -Method "POST" -Path "/api/service/{id}/pdu/{port}" -Params $Params
 }
 
-Export-ModuleMember -Function *

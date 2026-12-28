@@ -1105,7 +1105,7 @@
    },
    {
     "name": "updateIp",
-    "http": "PUT",
+    "http": "POST",
     "path": "/service/{id}/ips/{ip}",
     "placeholders": [
      "id",
@@ -1175,7 +1175,15 @@
     ],
     "hasData": false,
     "hasParams": false,
-    "summary": "Power action"
+    "summary": "Power action",
+    "doc": "POST /service/{id}/poweron|poweroff|reboot - Power action (aliases: on/start, off/stop/shutdown, restart/reset)",
+    "body": [
+     "const route = powerRoute(action);",
+     "if (route === undefined) {",
+     "  return invalidArgument(`BareMetal.powerAction: unsupported action ${String(action)} (use poweron, poweroff or reboot)`);",
+     "}",
+     "return this.t.request(\"POST\", `/service/${seg(serviceId)}/${route}`);"
+    ]
    },
    {
     "name": "getServerStock",
@@ -1787,7 +1795,8 @@
     ],
     "hasData": true,
     "hasParams": false,
-    "summary": "Add IP"
+    "summary": "Add IP",
+    "unavailable": "IPs are listed with CloudInstance.listIps; add/remove them in the client area"
    },
    {
     "name": "listInterfaces",
@@ -1851,7 +1860,8 @@
     ],
     "hasData": false,
     "hasParams": false,
-    "summary": "Get disk usage"
+    "summary": "Get disk usage",
+    "unavailable": "use the client area"
    },
    {
     "name": "listStorage",
@@ -1867,7 +1877,8 @@
     ],
     "hasData": false,
     "hasParams": false,
-    "summary": "List storage"
+    "summary": "List storage",
+    "unavailable": "use the client area"
    },
    {
     "name": "resizeStorage",
@@ -1885,7 +1896,8 @@
     ],
     "hasData": true,
     "hasParams": false,
-    "summary": "Resize storage"
+    "summary": "Resize storage",
+    "unavailable": "use the client area"
    },
    {
     "name": "listImages",
@@ -1899,7 +1911,8 @@
     ],
     "hasData": false,
     "hasParams": false,
-    "summary": "List images"
+    "summary": "List images",
+    "unavailable": "use the client area"
    },
    {
     "name": "createImage",
@@ -1913,7 +1926,8 @@
     ],
     "hasData": true,
     "hasParams": false,
-    "summary": "Create image"
+    "summary": "Create image",
+    "unavailable": "use the client area"
    },
    {
     "name": "getInterfaceIps",
@@ -1931,7 +1945,11 @@
     ],
     "hasData": false,
     "hasParams": false,
-    "summary": "Get interface IPs"
+    "summary": "Get interface IPs",
+    "doc": "GET /service/{id}/vms/{vmid}/ips?iface={iface} - Get interface IPs",
+    "body": [
+     "return this.t.request(\"GET\", `/service/${seg(serviceId)}/vms/${seg(vmId)}/ips`, { query: { iface: String(iface) } });"
+    ]
    },
    {
     "name": "deleteIp",
@@ -1949,7 +1967,8 @@
     ],
     "hasData": false,
     "hasParams": false,
-    "summary": "Delete IP"
+    "summary": "Delete IP",
+    "unavailable": "IPs are listed with CloudInstance.listIps; add/remove them in the client area"
    },
    {
     "name": "getRdns",
@@ -1965,7 +1984,8 @@
     ],
     "hasData": false,
     "hasParams": false,
-    "summary": "Get rDNS"
+    "summary": "Get rDNS",
+    "unavailable": "use NetworkServices.getRdns/setRdns (service/{id}/rdns)"
    },
    {
     "name": "setRdns",
@@ -1981,7 +2001,8 @@
     ],
     "hasData": true,
     "hasParams": false,
-    "summary": "Set rDNS"
+    "summary": "Set rDNS",
+    "unavailable": "use NetworkServices.getRdns/setRdns (service/{id}/rdns)"
    },
    {
     "name": "rebuildNetwork",
@@ -1997,7 +2018,8 @@
     ],
     "hasData": false,
     "hasParams": false,
-    "summary": "Rebuild network"
+    "summary": "Rebuild network",
+    "unavailable": "use the client area"
    }
   ]
  },
@@ -2051,7 +2073,8 @@
     ],
     "hasData": true,
     "hasParams": false,
-    "summary": "Set hostname"
+    "summary": "Set hostname",
+    "unavailable": "use BareMetal.setHostname (service/{id}/hostname)"
    },
    {
     "name": "getIpPool",
@@ -2683,7 +2706,7 @@
    },
    {
     "name": "createDnssec",
-    "http": "POST",
+    "http": "PUT",
     "path": "/domain/{id}/dnssec",
     "placeholders": [
      "id"
@@ -2698,7 +2721,7 @@
    {
     "name": "deleteDnssec",
     "http": "DELETE",
-    "path": "/domain/{id}/dnssec",
+    "path": "/domain/{id}/dnssec/{key}",
     "placeholders": [
      "id"
     ],
@@ -2707,7 +2730,15 @@
     ],
     "hasData": true,
     "hasParams": false,
-    "summary": "Delete DNSSEC record"
+    "summary": "Delete DNSSEC record",
+    "doc": "DELETE /domain/{id}/dnssec/{key} - Delete DNSSEC key (data.key, or data.id)",
+    "body": [
+     "const key = data.key ?? data.id;",
+     "if (key === undefined || key === null || key === \"\") {",
+     "  return invalidArgument(\"DnsManage.deleteDnssec: data.key is required\");",
+     "}",
+     "return this.t.request(\"DELETE\", `/domain/${seg(domainId)}/dnssec/${seg(String(key))}`);"
+    ]
    }
   ]
  },
@@ -2811,7 +2842,7 @@
    },
    {
     "name": "sync",
-    "http": "GET",
+    "http": "POST",
     "path": "/domain/{id}/sync",
     "placeholders": [
      "id"
@@ -2896,7 +2927,7 @@
    {
     "name": "getEmailForwarding",
     "http": "GET",
-    "path": "/domain/{id}/email/forwarding",
+    "path": "/domain/{id}/emforwarding",
     "placeholders": [
      "id"
     ],
@@ -2910,7 +2941,7 @@
    {
     "name": "setEmailForwarding",
     "http": "PUT",
-    "path": "/domain/{id}/email/forwarding",
+    "path": "/domain/{id}/emforwarding",
     "placeholders": [
      "id"
     ],
@@ -2923,8 +2954,8 @@
    },
    {
     "name": "checkAvailability",
-    "http": "GET",
-    "path": "/domain/availability/{domain}",
+    "http": "POST",
+    "path": "/domain/lookup",
     "placeholders": [
      "domain"
     ],
@@ -2933,7 +2964,11 @@
     ],
     "hasData": false,
     "hasParams": false,
-    "summary": "Check availability"
+    "summary": "Check availability",
+    "doc": "POST /domain/lookup - Check availability (body {\"name\": domain})",
+    "body": [
+     "return this.t.request(\"POST\", \"/domain/lookup\", { body: { name: String(domain) } });"
+    ]
    },
    {
     "name": "listOrders",
@@ -3031,7 +3066,8 @@
     ],
     "hasData": false,
     "hasParams": false,
-    "summary": "Get MFA status"
+    "summary": "Get MFA status",
+    "unavailable": "use the client area"
    },
    {
     "name": "sendCode",
@@ -3041,7 +3077,8 @@
     "pathArgs": [],
     "hasData": true,
     "hasParams": false,
-    "summary": "Send code"
+    "summary": "Send code",
+    "unavailable": "use the client area"
    },
    {
     "name": "verifyCode",
@@ -3051,7 +3088,8 @@
     "pathArgs": [],
     "hasData": true,
     "hasParams": false,
-    "summary": "Verify code"
+    "summary": "Verify code",
+    "unavailable": "use the client area"
    },
    {
     "name": "listActiveCodes",
@@ -3067,7 +3105,8 @@
     ],
     "hasData": false,
     "hasParams": false,
-    "summary": "List active codes"
+    "summary": "List active codes",
+    "unavailable": "use the client area"
    },
    {
     "name": "revokeAllCodes",
@@ -3077,7 +3116,8 @@
     "pathArgs": [],
     "hasData": true,
     "hasParams": false,
-    "summary": "Revoke all codes"
+    "summary": "Revoke all codes",
+    "unavailable": "use the client area"
    },
    {
     "name": "disableMfa",
@@ -3087,7 +3127,8 @@
     "pathArgs": [],
     "hasData": false,
     "hasParams": false,
-    "summary": "Disable MFA"
+    "summary": "Disable MFA",
+    "unavailable": "use the client area"
    }
   ]
  },
@@ -3140,7 +3181,7 @@
    {
     "name": "getBandwidthGraphs",
     "http": "GET",
-    "path": "/service/{id}/bandwidth-graphs",
+    "path": "/service/{id}/bandwidth",
     "placeholders": [
      "id"
     ],
@@ -3543,7 +3584,8 @@
     ],
     "hasData": false,
     "hasParams": false,
-    "summary": "Get MFA status"
+    "summary": "Get MFA status",
+    "unavailable": "use the client area"
    },
    {
     "name": "listCredentials",
@@ -3559,7 +3601,8 @@
     ],
     "hasData": false,
     "hasParams": false,
-    "summary": "List credentials"
+    "summary": "List credentials",
+    "unavailable": "use the client area"
    },
    {
     "name": "deleteCredential",
@@ -3575,7 +3618,8 @@
     ],
     "hasData": true,
     "hasParams": false,
-    "summary": "Delete credential"
+    "summary": "Delete credential",
+    "unavailable": "use the client area"
    },
    {
     "name": "sendEmailOtp",
@@ -3585,7 +3629,8 @@
     "pathArgs": [],
     "hasData": true,
     "hasParams": false,
-    "summary": "Send email OTP"
+    "summary": "Send email OTP",
+    "unavailable": "use the client area"
    },
    {
     "name": "verifyEmailOtp",
@@ -3595,7 +3640,8 @@
     "pathArgs": [],
     "hasData": true,
     "hasParams": false,
-    "summary": "Verify email OTP"
+    "summary": "Verify email OTP",
+    "unavailable": "use the client area"
    },
    {
     "name": "disableMfa",
@@ -3611,7 +3657,8 @@
     ],
     "hasData": false,
     "hasParams": false,
-    "summary": "Disable MFA"
+    "summary": "Disable MFA",
+    "unavailable": "use the client area"
    }
   ]
  },
@@ -3839,7 +3886,8 @@
     ],
     "hasData": false,
     "hasParams": false,
-    "summary": "Get connection info"
+    "summary": "Get connection info",
+    "unavailable": "use the client area"
    },
    {
     "name": "getCredentials",
@@ -3853,7 +3901,8 @@
     ],
     "hasData": false,
     "hasParams": false,
-    "summary": "Get credentials"
+    "summary": "Get credentials",
+    "unavailable": "use the client area"
    },
    {
     "name": "getUsage",
@@ -3867,7 +3916,8 @@
     ],
     "hasData": false,
     "hasParams": false,
-    "summary": "Get usage"
+    "summary": "Get usage",
+    "unavailable": "use the client area"
    },
    {
     "name": "getMetrics",
@@ -3881,7 +3931,8 @@
     ],
     "hasData": false,
     "hasParams": false,
-    "summary": "Get metrics"
+    "summary": "Get metrics",
+    "unavailable": "use the client area"
    },
    {
     "name": "listSnapshots",
@@ -3895,7 +3946,8 @@
     ],
     "hasData": false,
     "hasParams": false,
-    "summary": "List snapshots"
+    "summary": "List snapshots",
+    "unavailable": "use the client area"
    },
    {
     "name": "listGroups",
@@ -3909,7 +3961,8 @@
     ],
     "hasData": false,
     "hasParams": false,
-    "summary": "List groups"
+    "summary": "List groups",
+    "unavailable": "use the client area"
    },
    {
     "name": "changePassword",
@@ -3923,7 +3976,8 @@
     ],
     "hasData": true,
     "hasParams": false,
-    "summary": "Change password"
+    "summary": "Change password",
+    "unavailable": "use the client area"
    },
    {
     "name": "rotateToken",
@@ -3937,7 +3991,8 @@
     ],
     "hasData": false,
     "hasParams": false,
-    "summary": "Rotate token"
+    "summary": "Rotate token",
+    "unavailable": "use the client area"
    },
    {
     "name": "revokeToken",
@@ -3951,7 +4006,8 @@
     ],
     "hasData": false,
     "hasParams": false,
-    "summary": "Revoke token"
+    "summary": "Revoke token",
+    "unavailable": "use the client area"
    }
   ]
  },
@@ -4621,7 +4677,8 @@
     "pathArgs": [],
     "hasData": false,
     "hasParams": true,
-    "summary": "Start personal eKYC"
+    "summary": "Start personal eKYC",
+    "unavailable": "use the client area"
    },
    {
     "name": "getEkycSession",
@@ -4635,7 +4692,8 @@
     ],
     "hasData": false,
     "hasParams": false,
-    "summary": "Get eKYC session"
+    "summary": "Get eKYC session",
+    "unavailable": "use the client area"
    },
    {
     "name": "listClientSessions",
@@ -4649,7 +4707,8 @@
     ],
     "hasData": false,
     "hasParams": false,
-    "summary": "List client sessions"
+    "summary": "List client sessions",
+    "unavailable": "use the client area"
    },
    {
     "name": "uploadFile",
@@ -4663,7 +4722,8 @@
     ],
     "hasData": true,
     "hasParams": false,
-    "summary": "Upload file"
+    "summary": "Upload file",
+    "unavailable": "use the client area"
    },
    {
     "name": "submitEkyc",
@@ -4677,7 +4737,8 @@
     ],
     "hasData": true,
     "hasParams": false,
-    "summary": "Submit eKYC"
+    "summary": "Submit eKYC",
+    "unavailable": "use the client area"
    },
    {
     "name": "cancelSession",
@@ -4691,7 +4752,8 @@
     ],
     "hasData": false,
     "hasParams": false,
-    "summary": "Cancel session"
+    "summary": "Cancel session",
+    "unavailable": "use the client area"
    },
    {
     "name": "acceptEkyc",
@@ -4705,7 +4767,8 @@
     ],
     "hasData": false,
     "hasParams": false,
-    "summary": "Accept eKYC"
+    "summary": "Accept eKYC",
+    "unavailable": "use the client area"
    },
    {
     "name": "rejectEkyc",
@@ -4719,7 +4782,8 @@
     ],
     "hasData": true,
     "hasParams": false,
-    "summary": "Reject eKYC"
+    "summary": "Reject eKYC",
+    "unavailable": "use the client area"
    },
    {
     "name": "lookupOrganization",
@@ -4729,7 +4793,8 @@
     "pathArgs": [],
     "hasData": true,
     "hasParams": false,
-    "summary": "Lookup organization"
+    "summary": "Lookup organization",
+    "unavailable": "use the client area"
    },
    {
     "name": "startOrgVerification",
@@ -4739,7 +4804,8 @@
     "pathArgs": [],
     "hasData": true,
     "hasParams": false,
-    "summary": "Start org verification"
+    "summary": "Start org verification",
+    "unavailable": "use the client area"
    },
    {
     "name": "getOrganization",
@@ -4753,7 +4819,8 @@
     ],
     "hasData": false,
     "hasParams": false,
-    "summary": "Get organization"
+    "summary": "Get organization",
+    "unavailable": "use the client area"
    },
    {
     "name": "acceptOrganization",
@@ -4767,7 +4834,8 @@
     ],
     "hasData": false,
     "hasParams": false,
-    "summary": "Accept organization"
+    "summary": "Accept organization",
+    "unavailable": "use the client area"
    },
    {
     "name": "rejectOrganization",
@@ -4781,7 +4849,8 @@
     ],
     "hasData": true,
     "hasParams": false,
-    "summary": "Reject organization"
+    "summary": "Reject organization",
+    "unavailable": "use the client area"
    },
    {
     "name": "uploadSignedPdf",
@@ -4791,7 +4860,8 @@
     "pathArgs": [],
     "hasData": true,
     "hasParams": false,
-    "summary": "Upload signed PDF"
+    "summary": "Upload signed PDF",
+    "unavailable": "use the client area"
    },
    {
     "name": "getSignedPdf",
@@ -4805,7 +4875,8 @@
     ],
     "hasData": false,
     "hasParams": false,
-    "summary": "Get signed PDF"
+    "summary": "Get signed PDF",
+    "unavailable": "use the client area"
    },
    {
     "name": "getClientStatus",
@@ -4819,7 +4890,8 @@
     ],
     "hasData": false,
     "hasParams": false,
-    "summary": "Get client status"
+    "summary": "Get client status",
+    "unavailable": "use the client area"
    }
   ]
  },

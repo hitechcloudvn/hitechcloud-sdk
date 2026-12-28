@@ -24,4 +24,3 @@ function Get-HCLocationV2GetCitiesByStateName {
     Invoke-HCRequest -Method "GET" -Path "/api/location_v2/state/city/{name}" -Params $Params
 }
 
-Export-ModuleMember -Function *

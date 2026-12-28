@@ -18,4 +18,3 @@ function Get-HCUsersGetLogs {
     Invoke-HCRequest -Method "GET" -Path "/api/logs" -Params $Params
 }
 
-Export-ModuleMember -Function *

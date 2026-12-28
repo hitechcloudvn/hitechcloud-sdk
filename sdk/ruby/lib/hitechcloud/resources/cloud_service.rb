@@ -13,8 +13,10 @@ module HiTechCloud
         end
 
         # Set hostname
-        def set_hostname(id, vmid, data)
-          @http.post("/service/%{id}/vms/%{vmid}/hostname" % { id: id, vmid: vmid }, data)
+        # @deprecated Not available in the HiTechCloud User API (POST service/{id}/vms/{vmid}/hostname is not in openapi.json);
+        #   raises EndpointNotAvailableError without sending a request.
+        def set_hostname(_id, _vmid, _data)
+          not_available('CloudService#set_hostname', 'POST service/{id}/vms/{vmid}/hostname', 'use BareMetal#set_hostname (service/{id}/hostname)')
         end
 
         # Get IP pool

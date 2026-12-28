@@ -33,12 +33,12 @@ getStatus <- function(self, ...) {
   self$http$get("/api/service/{id}/status", list(...))
 }
 
-#' GET /api/service/{id}/bandwidth-graphs - Return bandwidth usage graphs
+#' GET /api/service/{id}/bandwidth - Return bandwidth usage graphs
 #' @param self Resource object
 #' @param ... Additional parameters
 #' @return API response
 getBandwidthGraphs <- function(self, ...) {
-  self$http$get("/api/service/{id}/bandwidth-graphs", list(...))
+  self$http$get("/api/service/{id}/bandwidth", list(...))
 }
 
 #' GET /api/service/{id}/bandwidth - Return bandwidth usage and billing

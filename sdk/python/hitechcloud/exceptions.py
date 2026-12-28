@@ -81,6 +81,21 @@ class TwoFactorRequiredError(AuthenticationError):
     """The server asked for a second factor and no code was supplied. ``body`` holds the challenge."""
 
 
+class EndpointNotAvailableError(HiTechCloudError):
+    """The SDK method's endpoint is not part of the HiTechCloud User API; no request was sent.
+
+    ``operation`` is the SDK method, ``endpoint`` the old request (e.g. ``"GET service/{id}/pbs"``).
+    """
+
+    def __init__(self, operation: str, endpoint: str, hint: str = "") -> None:
+        message = f"{operation} is not available in the HiTechCloud User API ({endpoint})"
+        if hint:
+            message += f"; {hint}"
+        super().__init__(message)
+        self.operation = operation
+        self.endpoint = endpoint
+
+
 class NotImplementedError(HiTechCloudError):  # noqa: A001 - kept for v1 compatibility
     """501 Not Implemented (e.g. endpoint not available in OTE)."""
 

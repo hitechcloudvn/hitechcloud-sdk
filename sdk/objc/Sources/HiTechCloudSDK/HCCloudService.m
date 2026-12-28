@@ -21,7 +21,7 @@
 }
 
 - (void)changeHostname:(nullable NSDictionary *)params completion:(HCCompletionBlock)completion {
-    [self.httpClient post:@"/api/service/{id}/vms/{vmid}/hostname" params:params completion:completion];
+    [HCHTTPClient unavailable:@"not available in the HiTechCloud User API: POST service/{id}/vms/{vmid}/hostname (use the Bare Metal update-hostname call (service/{id}/hostname))" completion:completion];
 }
 
 - (void)listIpPools:(nullable NSDictionary *)params completion:(HCCompletionBlock)completion {

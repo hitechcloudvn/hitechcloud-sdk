@@ -26,6 +26,8 @@ public struct HiTechCloudError: Error, CustomStringConvertible, LocalizedError, 
         case timeout
         /// Invalid configuration (for example a bad base URL)
         case configuration
+        /// The method has no endpoint in the HiTechCloud User API (not in openapi.json); no request was sent
+        case endpointNotAvailable
     }
 
     public let kind: Kind

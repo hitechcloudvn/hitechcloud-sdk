@@ -16,16 +16,15 @@ ote = HiTechCloud::Client.new(base_url: 'ote', email: 'demo@ote.hitechcloud.vn',
 raw = client.request(:get, '/details')
 ```
 
-JWTs are refreshed once on `401` (`POST /token`); a second factor is sent in `code`/`mfa` when the server asks for it. `429` is retried for every method, `502`/`503`/`504` only for GET, honouring `Retry-After`. User-Agent: `hitechcloud-sdk-ruby/2.1.0`. Docs: <https://developers.hitechcloud.vn/sdk>
+JWTs are refreshed once on `401` (`POST /token`); a second factor is sent in `code`/`mfa` when the server asks for it. `429` is retried for every method, `502`/`503`/`504` only for GET, honouring `Retry-After`. User-Agent: `hitechcloud-sdk-ruby/2.3.0`. Docs: <https://developers.hitechcloud.vn/sdk>
 
 ## Installation
 
+The gem is not on rubygems.org yet; install it from the git tag (or from GitHub Packages):
+
 ```ruby
 # In your Gemfile
-gem 'hitechcloud'
-
-# Or install directly
-gem install hitechcloud
+gem "hitechcloud", git: "https://github.com/hitechcloudvn/hitechcloud-sdk", glob: "sdk/ruby/*.gemspec", tag: "v2.3.0"
 ```
 
 ## Quick Start
@@ -236,10 +235,14 @@ rescue HiTechCloud::RateLimitError => e
   puts "Rate limited, retry after: #{e.retry_after}s"
 rescue HiTechCloud::ValidationError => e
   puts "Validation error: #{e.message}"
+rescue HiTechCloud::EndpointNotAvailableError => e
+  puts "Not in the User API: #{e.message}"
 rescue HiTechCloud::ServerError => e
   puts "Server error: #{e.message}"
 end
 ```
+
+Since 2.3.0 the methods whose endpoint is not in the User API (`proxmox_backup`, `passkey_v2`, `email_mfa_v2`, `vneidekyc`, and `cloud_instance` storage/images/rDNS/VM IP add-remove/`rebuild_network`, `cloud_service.set_hostname`) are deprecated and raise `HiTechCloud::EndpointNotAvailableError` (a `HiTechCloud::Error`) without sending a request.
 
 ## License
 

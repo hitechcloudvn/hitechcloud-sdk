@@ -4,7 +4,7 @@
 
 ## Files
 
-- `openapi.json` — OpenAPI 3.0 specification (root of repo)
+- `openapi.json` — the production User API specification (Swagger 2.0, root of repo), a copy of https://api.hitechcloud.vn/openapi.json. Refresh it with `curl -s https://api.hitechcloud.vn/openapi.json -o openapi.json`; CI (`tools/check_spec_paths.py`) fails when an SDK calls a path or method that is not in it.
 - `postman_collection.json` — Postman collection for testing
 - `insomnia_config.json` — Insomnia workspace config
 

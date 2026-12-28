@@ -1,6 +1,6 @@
 name: hitechcloud_sdk
 description: Official Dart SDK for the HiTechCloud User API (pure Dart, works with Flutter). Token or password login with two-factor, refresh, retries, typed errors and pagination.
-version: 2.2.0
+version: 2.3.0
 homepage: https://developers.hitechcloud.vn/sdk
 repository: https://github.com/hitechcloudvn/hitechcloud-sdk/tree/main/sdk/dart
 issue_tracker: https://github.com/hitechcloudvn/hitechcloud-sdk/issues

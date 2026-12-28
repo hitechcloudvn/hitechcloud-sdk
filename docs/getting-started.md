@@ -8,12 +8,12 @@ Choose your language and install the SDK:
 
 ### Python
 ```bash
-pip install hitechcloud
+pip install "hitechcloud-sdk @ git+https://github.com/hitechcloudvn/hitechcloud-sdk@v2.3.0#subdirectory=sdk/python"
 ```
 
 ### Node.js
 ```bash
-npm install @hitechcloud/sdk
+npm install https://github.com/hitechcloudvn/hitechcloud-sdk/releases/download/v2.3.0/hitechcloud-sdk-2.3.0.tgz
 ```
 
 ### PHP
@@ -23,26 +23,27 @@ composer require hitechcloud/sdk
 
 ### Go
 ```bash
-go get github.com/hitechcloudvn/hitechcloud-sdk/sdk/go/v2
+go get github.com/hitechcloudvn/hitechcloud-sdk/sdk/go/v2@v2.3.0
 ```
 
 ### Ruby
 ```bash
-gem install hitechcloud
+# Gemfile
+gem "hitechcloud", git: "https://github.com/hitechcloudvn/hitechcloud-sdk", glob: "sdk/ruby/*.gemspec", tag: "v2.3.0"
 ```
 
 ### Java
 ```xml
 <dependency>
     <groupId>vn.hitechcloud</groupId>
-    <artifactId>sdk</artifactId>
-    <version>1.0.0</version>
+    <artifactId>hitechcloud-sdk</artifactId>
+    <version>2.3.0</version> <!-- GitHub Packages: https://maven.pkg.github.com/hitechcloudvn/hitechcloud-sdk -->
 </dependency>
 ```
 
 ### C#
 ```bash
-dotnet add package HiTechCloud.SDK
+git clone --depth 1 -b v2.3.0 https://github.com/hitechcloudvn/hitechcloud-sdk && dotnet add reference hitechcloud-sdk/sdk/csharp/HiTechCloud.SDK.csproj
 ```
 
 ## Authentication

@@ -17,7 +17,7 @@ use Psr\Http\Message\ResponseInterface;
  */
 class HttpClient
 {
-    public const VERSION = '2.1.0';
+    public const VERSION = '2.3.0';
     public const USER_AGENT = 'hitechcloud-sdk-php/' . self::VERSION;
     private const RETRYABLE = [429, 502, 503, 504];
     private const IDEMPOTENT = ['GET', 'HEAD', 'OPTIONS'];

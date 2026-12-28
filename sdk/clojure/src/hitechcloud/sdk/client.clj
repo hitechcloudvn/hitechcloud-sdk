@@ -40,6 +40,6 @@
             [hitechcloud.sdk.will_expired :as will_expired]))
 
 (defn make-client [& {:keys [base-url token timeout max-retries]
-                       :or {base-url "https://api.hitechcloud.vn" timeout 30 max-retries 3}}]
+                       :or {base-url http/base-url-production timeout 30 max-retries 3}}]
   (let [http-client (http/make-client :base-url base-url :token token :timeout timeout :max-retries max-retries)]
     {:http http-client}))

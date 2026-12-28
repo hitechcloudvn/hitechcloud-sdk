@@ -2,7 +2,25 @@
 
 # HiTechCloud hitechcloud-sdk — R SDK
 
-> **Status:** Planned — contributions welcome!
+> **Status:** v1 (community-maintained, untested in CI). Version 2.3.0. For production use the v2 SDKs
+> (Go, Python, Node.js, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart) listed in the [main README](../../README.md).
+
+### Path parameters, environments, unavailable endpoints (2.3.0)
+
+Paths contain placeholders such as `{id}` or `{vmid}`. Pass them as named parameters of the call; they are
+filled into the path (missing ones fail on the client side without a request), and the remaining parameters
+become the query string (GET/DELETE) or the JSON body (POST/PUT). Base URLs: `https://api.hitechcloud.vn`
+(production) and `https://ote.hitechcloud.vn` (OTE test environment).
+
+```r
+client <- Client(base_url = HC_BASE_URL_PRODUCTION, token = "your-token")  # or HC_BASE_URL_OTE
+get(client$services, id = 123)  # all resources share one function namespace: the last definition of a name wins
+```
+
+Power actions accept `poweron`, `poweroff`, `reboot` (aliases on/start, off/stop/shutdown, restart/reset).
+Methods whose endpoint is not part of the HiTechCloud User API (`proxmoxBackup`, `emailMfaV2`, `passkeyV2`,
+`vneidekyc`, and the VM disk-usage, storage, images, add/delete-IP, VM rDNS, rebuild-network and VM hostname
+calls) fail with a "not available in the HiTechCloud User API" error and send no request.
 
 ## Installation
 
@@ -14,7 +32,7 @@ devtools::install_github("hitechcloudvn/hitechcloud-sdk", subdir = "sdk/r")
 
 ```r
 library(hitechcloud.sdk)
-client <- Client(base_url = "https://api.hitechcloud.vn", token = "your-token")
+client <- Client(base_url = HC_BASE_URL_PRODUCTION, token = "your-token")
 result <- getSummary(client$affiliate)
 print(result)
 ```

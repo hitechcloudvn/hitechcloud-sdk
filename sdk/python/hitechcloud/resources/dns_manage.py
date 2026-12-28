@@ -1,7 +1,9 @@
 """DNS Manage resource (10 endpoints)"""
 
 from typing import Optional
+from urllib.parse import quote
 
+from ..exceptions import ValidationError
 from .base import BaseResource
 
 
@@ -46,12 +48,14 @@ class DnsManageResource(BaseResource):
         return self._http.get(f"/domain/{domain_id}/dnssec")
 
     def create_dnssec_record(self, domain_id: int, **kwargs) -> dict:
-        """POST /domain/{id}/dnssec - Create DNSSEC record"""
-        return self._http.post(f"/domain/{domain_id}/dnssec", kwargs)
+        """PUT /domain/{id}/dnssec - Add a DNSSEC key"""
+        return self._http.put(f"/domain/{domain_id}/dnssec", kwargs)
 
-    def delete_dnssec_record(self, domain_id: int) -> dict:
-        """DELETE /domain/{id}/dnssec - Remove DNSSEC record"""
-        return self._http.delete(f"/domain/{domain_id}/dnssec")
+    def delete_dnssec_record(self, domain_id: int, key: Optional[str] = None) -> dict:
+        """DELETE /domain/{id}/dnssec/{key} - Remove a DNSSEC key (``key`` is required)"""
+        if key is None or str(key) == "":
+            raise ValidationError("dns_manage.delete_dnssec_record: key is required")
+        return self._http.delete(f"/domain/{domain_id}/dnssec/{quote(str(key), safe='')}")
 
     def register_nameserver(self, domain_id: int, nameserver: str, ip: str) -> dict:
         """POST /domain/{id}/reg - Register domain nameserver"""

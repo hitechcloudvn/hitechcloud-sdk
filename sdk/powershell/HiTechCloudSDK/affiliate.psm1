@@ -36,4 +36,3 @@ function Get-HCAffiliateListCommissionPlans {
     Invoke-HCRequest -Method "GET" -Path "/api/affiliates/commissionplans" -Params $Params
 }
 
-Export-ModuleMember -Function *

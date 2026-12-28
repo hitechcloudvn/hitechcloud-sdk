@@ -1,6 +1,6 @@
 name = "HiTechCloud"
 uuid = "00000000-0000-0000-0000-000000000001"
-version = "0.1.0"
+version = "2.3.0"
 
 [deps]
 HTTP = "cd3eb016-35fb-5094-929b-558a96fad6f3"

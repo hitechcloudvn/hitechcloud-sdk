@@ -1,6 +1,13 @@
 """Bare Metal & Colocation resource (21 endpoints)"""
 
+from ..exceptions import ValidationError
 from .base import BaseResource
+
+_POWER_ROUTES = {
+    "poweron": "poweron", "on": "poweron", "start": "poweron",
+    "poweroff": "poweroff", "off": "poweroff", "stop": "poweroff", "shutdown": "poweroff",
+    "reboot": "reboot", "restart": "reboot", "reset": "reboot",
+}
 
 
 class BareMetalResource(BaseResource):
@@ -67,8 +74,8 @@ class BareMetalResource(BaseResource):
         return self._http.get(f"/service/{service_id}/ips/{ip}")
 
     def edit_ip(self, service_id: int, ip: str, **kwargs) -> dict:
-        """PUT /service/{id}/ips/{ip} - Edit IP"""
-        return self._http.put(f"/service/{service_id}/ips/{ip}", kwargs)
+        """POST /service/{id}/ips/{ip} - Edit IP"""
+        return self._http.post(f"/service/{service_id}/ips/{ip}", kwargs)
 
     def get_reinstall_details(self, service_id: int) -> dict:
         """GET /service/{id}/reinstall - Return installation options"""
@@ -83,8 +90,14 @@ class BareMetalResource(BaseResource):
         return self._http.get(f"/service/{service_id}/status")
 
     def power_action(self, service_id: int, action: str) -> dict:
-        """POST /service/{id}/power/{action} - Power action (start/stop/reboot/reset/shutdown)"""
-        return self._http.post(f"/service/{service_id}/power/{action}")
+        """POST /service/{id}/poweron|poweroff|reboot - Power action
+
+        ``action``: poweron (on, start), poweroff (off, stop, shutdown) or reboot (restart, reset).
+        """
+        route = _POWER_ROUTES.get(action.strip().lower())
+        if route is None:
+            raise ValidationError(f"bare_metal.power_action: unsupported action {action!r} (use poweron, poweroff or reboot)")
+        return self._http.post(f"/service/{service_id}/{route}")
 
     def list_servers_in_stock(self) -> dict:
         """GET /serverstock - List servers in stock"""

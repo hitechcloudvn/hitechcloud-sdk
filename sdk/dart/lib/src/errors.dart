@@ -101,6 +101,18 @@ class ConfigurationException extends HiTechCloudException {
   ConfigurationException(super.message);
 }
 
+/// The SDK method has no endpoint in the HiTechCloud User API (it is not in openapi.json), so no request is sent.
+class EndpointNotAvailableException extends HiTechCloudException {
+  EndpointNotAvailableException(this.operation, this.endpoint, [String hint = ''])
+      : super('$operation is not available in the HiTechCloud User API ($endpoint)${hint.isEmpty ? '' : '; $hint'}');
+
+  /// SDK method, for example `ProxmoxBackup.getCredentials`.
+  final String operation;
+
+  /// Method and path the SDK used to call, for example `GET service/{id}/pbs/credentials`.
+  final String endpoint;
+}
+
 /// Build the most specific error for an HTTP error response.
 HiTechCloudException errorForResponse(int status, Object? body, Map<String, String> headers, double? retryAfter) {
   final message = messageFrom(body, status);
