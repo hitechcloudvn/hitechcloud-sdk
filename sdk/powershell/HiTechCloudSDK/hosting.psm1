@@ -21,7 +21,7 @@ function Get-HCHostingGetStatus {
 function Get-HCHostingGetBandwidthGraphs {
     [CmdletBinding()]
     param([hashtable]$Params = @{})
-    Invoke-HCRequest -Method "GET" -Path "/api/service/{id}/bandwidth-graphs" -Params $Params
+    Invoke-HCRequest -Method "GET" -Path "/api/service/{id}/bandwidth" -Params $Params
 }
 
 function Get-HCHostingGetBandwidthUsage {
@@ -36,4 +36,3 @@ function Get-HCHostingReset {
     Invoke-HCRequest -Method "POST" -Path "/api/service/{id}/reset" -Params $Params
 }
 
-Export-ModuleMember -Function *

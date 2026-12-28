@@ -77,9 +77,9 @@ module HiTechCloud
           @http.get("/service/%{id}/ips/%{ip}" % { id: id, ip: ip })
         end
 
-        # Update IP
+        # Update IP (POST /service/{id}/ips/{ip})
         def update_ip(id, ip, data)
-          @http.put("/service/%{id}/ips/%{ip}" % { id: id, ip: ip }, data)
+          @http.post("/service/%{id}/ips/%{ip}" % { id: id, ip: ip }, data)
         end
 
         # Get reinstall info
@@ -97,9 +97,19 @@ module HiTechCloud
           @http.get("/service/%{id}/status" % { id: id })
         end
 
-        # Power action
-        def power(id, action, data)
-          @http.post("/service/%{id}/power/%{action}" % { id: id, action: action }, data)
+        POWER_ROUTES = {
+          'poweron' => 'poweron', 'on' => 'poweron', 'start' => 'poweron',
+          'poweroff' => 'poweroff', 'off' => 'poweroff', 'stop' => 'poweroff', 'shutdown' => 'poweroff',
+          'reboot' => 'reboot', 'restart' => 'reboot', 'reset' => 'reboot'
+        }.freeze
+
+        # Power action: POST /service/{id}/poweron|poweroff|reboot. action is poweron, poweroff or reboot
+        # (also on/start, off/stop/shutdown, restart/reset); anything else raises ArgumentError.
+        def power(id, action, data = nil)
+          route = POWER_ROUTES[action.to_s.downcase]
+          raise ArgumentError, "unsupported power action #{action.inspect}: use poweron, poweroff or reboot" unless route
+
+          @http.post("/service/%{id}/%{route}" % { id: id, route: route }, data)
         end
 
         # Get server stock

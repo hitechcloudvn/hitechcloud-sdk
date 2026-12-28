@@ -7,37 +7,64 @@ class ProxmoxBackupResource(BaseResource):
     """Proxmox Backup: PBS connection, credentials, usage, snapshots, groups, password, token"""
 
     def get_connection_info(self, service_id: int) -> dict:
-        """GET /service/{id}/pbs - Get backup connection info"""
-        return self._http.get(f"/service/{service_id}/pbs")
+        """Deprecated: GET service/{id}/pbs is not in the User API; raises EndpointNotAvailableError.
+
+        Get backup connection info
+        """
+        self._not_available("ProxmoxBackup.get_connection_info", "GET service/{id}/pbs", "use the client area")
 
     def get_credentials(self, service_id: int) -> dict:
-        """GET /service/{id}/pbs/credentials - Get backup credentials"""
-        return self._http.get(f"/service/{service_id}/pbs/credentials")
+        """Deprecated: GET service/{id}/pbs/credentials is not in the User API; raises EndpointNotAvailableError.
+
+        Get backup credentials
+        """
+        self._not_available("ProxmoxBackup.get_credentials", "GET service/{id}/pbs/credentials", "use the client area")
 
     def get_usage(self, service_id: int) -> dict:
-        """GET /service/{id}/pbs/usage - Get backup usage"""
-        return self._http.get(f"/service/{service_id}/pbs/usage")
+        """Deprecated: GET service/{id}/pbs/usage is not in the User API; raises EndpointNotAvailableError.
+
+        Get backup usage
+        """
+        self._not_available("ProxmoxBackup.get_usage", "GET service/{id}/pbs/usage", "use the client area")
 
     def get_metrics(self, service_id: int) -> dict:
-        """GET /service/{id}/pbs/metrics - Get backup metrics"""
-        return self._http.get(f"/service/{service_id}/pbs/metrics")
+        """Deprecated: GET service/{id}/pbs/metrics is not in the User API; raises EndpointNotAvailableError.
+
+        Get backup metrics
+        """
+        self._not_available("ProxmoxBackup.get_metrics", "GET service/{id}/pbs/metrics", "use the client area")
 
     def list_snapshots(self, service_id: int) -> dict:
-        """GET /service/{id}/pbs/snapshots - List snapshots"""
-        return self._http.get(f"/service/{service_id}/pbs/snapshots")
+        """Deprecated: GET service/{id}/pbs/snapshots is not in the User API; raises EndpointNotAvailableError.
+
+        List snapshots
+        """
+        self._not_available("ProxmoxBackup.list_snapshots", "GET service/{id}/pbs/snapshots", "use the client area")
 
     def list_groups(self, service_id: int) -> dict:
-        """GET /service/{id}/pbs/groups - List backup groups"""
-        return self._http.get(f"/service/{service_id}/pbs/groups")
+        """Deprecated: GET service/{id}/pbs/groups is not in the User API; raises EndpointNotAvailableError.
+
+        List backup groups
+        """
+        self._not_available("ProxmoxBackup.list_groups", "GET service/{id}/pbs/groups", "use the client area")
 
     def change_password(self, service_id: int, password: str) -> dict:
-        """POST /service/{id}/pbs/password - Change backup password"""
-        return self._http.post(f"/service/{service_id}/pbs/password", {"password": password})
+        """Deprecated: POST service/{id}/pbs/password is not in the User API; raises EndpointNotAvailableError.
+
+        Change backup password
+        """
+        self._not_available("ProxmoxBackup.change_password", "POST service/{id}/pbs/password", "use the client area")
 
     def rotate_token(self, service_id: int) -> dict:
-        """POST /service/{id}/pbs/token - Rotate API token"""
-        return self._http.post(f"/service/{service_id}/pbs/token")
+        """Deprecated: POST service/{id}/pbs/token is not in the User API; raises EndpointNotAvailableError.
+
+        Rotate API token
+        """
+        self._not_available("ProxmoxBackup.rotate_token", "POST service/{id}/pbs/token", "use the client area")
 
     def revoke_token(self, service_id: int) -> dict:
-        """DELETE /service/{id}/pbs/token - Revoke API token"""
-        return self._http.delete(f"/service/{service_id}/pbs/token")
+        """Deprecated: DELETE service/{id}/pbs/token is not in the User API; raises EndpointNotAvailableError.
+
+        Revoke API token
+        """
+        self._not_available("ProxmoxBackup.revoke_token", "DELETE service/{id}/pbs/token", "use the client area")

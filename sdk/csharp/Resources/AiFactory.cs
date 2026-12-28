@@ -44,7 +44,7 @@ public class AiFactory : BaseResource
 
     public async Task<Dictionary<string, object?>> UpdateTemplateAsync(int id, int templateId, Dictionary<string, object> data)
     {
-        return await Http.PostAsync(string.Format("/service/{0}/templates/{1}", id, templateId), data);
+        return await Http.PostAsync(string.Format("/service/{0}/templates/{1}/update", id, templateId), data);
     }
 
     public async Task<Dictionary<string, object?>> DeleteTemplateAsync(int id, int templateId)

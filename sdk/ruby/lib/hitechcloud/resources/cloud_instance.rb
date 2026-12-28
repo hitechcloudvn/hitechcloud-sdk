@@ -58,8 +58,10 @@ module HiTechCloud
         end
 
         # Add VM IP
-        def add_vm_ip(id, vmid, data)
-          @http.post("/service/%{id}/vms/%{vmid}/ips" % { id: id, vmid: vmid }, data)
+        # @deprecated Not available in the HiTechCloud User API (POST service/{id}/vms/{vmid}/ips is not in openapi.json);
+        #   raises EndpointNotAvailableError without sending a request.
+        def add_vm_ip(_id, _vmid, _data)
+          not_available('CloudInstance#add_vm_ip', 'POST service/{id}/vms/{vmid}/ips', 'IPs are listed with CloudInstance#vm_ips; add/remove them in the client area')
         end
 
         # Get VM interfaces
@@ -78,54 +80,72 @@ module HiTechCloud
         end
 
         # Get disk usage
-        def disk_usage(id, vmid)
-          @http.get("/service/%{id}/vms/%{vmid}/usage/disk" % { id: id, vmid: vmid })
+        # @deprecated Not available in the HiTechCloud User API (GET service/{id}/vms/{vmid}/usage/disk is not in openapi.json);
+        #   raises EndpointNotAvailableError without sending a request.
+        def disk_usage(_id, _vmid)
+          not_available('CloudInstance#disk_usage', 'GET service/{id}/vms/{vmid}/usage/disk')
         end
 
         # Get storage
-        def storage(id, vmid)
-          @http.get("/service/%{id}/vms/%{vmid}/storage" % { id: id, vmid: vmid })
+        # @deprecated Not available in the HiTechCloud User API (GET service/{id}/vms/{vmid}/storage is not in openapi.json);
+        #   raises EndpointNotAvailableError without sending a request.
+        def storage(_id, _vmid)
+          not_available('CloudInstance#storage', 'GET service/{id}/vms/{vmid}/storage')
         end
 
         # Update storage
-        def update_storage(id, vmid, diskid, data)
-          @http.put("/service/%{id}/vms/%{vmid}/storage/%{diskid}" % { id: id, vmid: vmid, diskid: diskid }, data)
+        # @deprecated Not available in the HiTechCloud User API (PUT service/{id}/vms/{vmid}/storage/{diskid} is not in openapi.json);
+        #   raises EndpointNotAvailableError without sending a request.
+        def update_storage(_id, _vmid, _diskid, _data)
+          not_available('CloudInstance#update_storage', 'PUT service/{id}/vms/{vmid}/storage/{diskid}')
         end
 
         # List images
-        def images(id)
-          @http.get("/service/%{id}/images" % { id: id })
+        # @deprecated Not available in the HiTechCloud User API (GET service/{id}/images is not in openapi.json);
+        #   raises EndpointNotAvailableError without sending a request.
+        def images(_id)
+          not_available('CloudInstance#images', 'GET service/{id}/images')
         end
 
         # Create image
-        def create_image(id, data)
-          @http.post("/service/%{id}/images" % { id: id }, data)
+        # @deprecated Not available in the HiTechCloud User API (POST service/{id}/images is not in openapi.json);
+        #   raises EndpointNotAvailableError without sending a request.
+        def create_image(_id, _data)
+          not_available('CloudInstance#create_image', 'POST service/{id}/images')
         end
 
-        # Get interface IPs
+        # Get interface IPs (GET /service/{id}/vms/{vmid}/ips?iface=)
         def interface_ips(id, vmid, iface)
-          @http.get("/service/%{id}/vms/%{vmid}/interfaces/%{iface}/ips" % { id: id, vmid: vmid, iface: iface })
+          @http.get("/service/%{id}/vms/%{vmid}/ips" % { id: id, vmid: vmid }, { 'iface' => iface })
         end
 
         # Delete VM IP
-        def delete_vm_ip(id, vmid, ipid)
-          @http.delete("/service/%{id}/vms/%{vmid}/ips/%{ipid}" % { id: id, vmid: vmid, ipid: ipid })
+        # @deprecated Not available in the HiTechCloud User API (DELETE service/{id}/vms/{vmid}/ips/{ipid} is not in openapi.json);
+        #   raises EndpointNotAvailableError without sending a request.
+        def delete_vm_ip(_id, _vmid, _ipid)
+          not_available('CloudInstance#delete_vm_ip', 'DELETE service/{id}/vms/{vmid}/ips/{ipid}', 'IPs are listed with CloudInstance#vm_ips; add/remove them in the client area')
         end
 
         # Get VM rDNS
-        def vm_rdns(id, vmid)
-          @http.get("/service/%{id}/vms/%{vmid}/rdns" % { id: id, vmid: vmid })
+        # @deprecated Not available in the HiTechCloud User API (GET service/{id}/vms/{vmid}/rdns is not in openapi.json);
+        #   raises EndpointNotAvailableError without sending a request.
+        def vm_rdns(_id, _vmid)
+          not_available('CloudInstance#vm_rdns', 'GET service/{id}/vms/{vmid}/rdns', 'use NetworkServices#rdns / #set_rdns (service/{id}/rdns)')
         end
 
         # Set VM rDNS
-        def set_vm_rdns(id, vmid, data)
-          @http.post("/service/%{id}/vms/%{vmid}/rdns" % { id: id, vmid: vmid }, data)
+        # @deprecated Not available in the HiTechCloud User API (POST service/{id}/vms/{vmid}/rdns is not in openapi.json);
+        #   raises EndpointNotAvailableError without sending a request.
+        def set_vm_rdns(_id, _vmid, _data)
+          not_available('CloudInstance#set_vm_rdns', 'POST service/{id}/vms/{vmid}/rdns', 'use NetworkServices#rdns / #set_rdns (service/{id}/rdns)')
         end
 
         # Rebuild network
-        def rebuild_network(id, vmid)
-          @http.post("/service/%{id}/vms/%{vmid}/rebuild_network" % { id: id, vmid: vmid })
-      end
+        # @deprecated Not available in the HiTechCloud User API (POST service/{id}/vms/{vmid}/rebuild_network is not in openapi.json);
+        #   raises EndpointNotAvailableError without sending a request.
+        def rebuild_network(_id, _vmid)
+          not_available('CloudInstance#rebuild_network', 'POST service/{id}/vms/{vmid}/rebuild_network')
+        end
     end
   end
 end

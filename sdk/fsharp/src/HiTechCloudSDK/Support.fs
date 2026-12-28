@@ -4,80 +4,80 @@ namespace HiTechCloud.SDK
 type SupportResource(httpClient: HttpClient) =
 
     /// GET /api/tickets - List support tickets
-    member this.ListTickets() =
+    member this.ListTickets(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/tickets")
+            return! httpClient.RequestAsync("GET", "/api/tickets", defaultArg parameters Map.empty)
         }
 
     /// POST /api/tickets - Create new support ticket
-    member this.CreateTicket() =
+    member this.CreateTicket(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/tickets")
+            return! httpClient.RequestAsync("POST", "/api/tickets", defaultArg parameters Map.empty)
         }
 
     /// GET /api/tickets/{number} - Get ticket details with replies
-    member this.GetTicket() =
+    member this.GetTicket(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/tickets/{number}")
+            return! httpClient.RequestAsync("GET", "/api/tickets/{number}", defaultArg parameters Map.empty)
         }
 
     /// POST /api/tickets/{number} - Reply to ticket
-    member this.Reply() =
+    member this.Reply(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/tickets/{number}")
+            return! httpClient.RequestAsync("POST", "/api/tickets/{number}", defaultArg parameters Map.empty)
         }
 
     /// GET /api/ticket/attachment/{file} - Get ticket attachment
-    member this.GetAttachment() =
+    member this.GetAttachment(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/ticket/attachment/{file}")
+            return! httpClient.RequestAsync("GET", "/api/ticket/attachment/{file}", defaultArg parameters Map.empty)
         }
 
     /// PUT /api/tickets/{number}/open - Re-open closed ticket
-    member this.Reopen() =
+    member this.Reopen(?parameters: Map<string, string>) =
         async {
-            return! httpClient.putAsync("/api/tickets/{number}/open")
+            return! httpClient.RequestAsync("PUT", "/api/tickets/{number}/open", defaultArg parameters Map.empty)
         }
 
     /// PUT /api/tickets/{number}/close - Close ticket
-    member this.Close() =
+    member this.Close(?parameters: Map<string, string>) =
         async {
-            return! httpClient.putAsync("/api/tickets/{number}/close")
+            return! httpClient.RequestAsync("PUT", "/api/tickets/{number}/close", defaultArg parameters Map.empty)
         }
 
     /// GET /api/ticket/departments - List ticket departments
-    member this.ListDepartments() =
+    member this.ListDepartments(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/ticket/departments")
+            return! httpClient.RequestAsync("GET", "/api/ticket/departments", defaultArg parameters Map.empty)
         }
 
     /// GET /api/news - List news
-    member this.ListNews() =
+    member this.ListNews(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/news")
+            return! httpClient.RequestAsync("GET", "/api/news", defaultArg parameters Map.empty)
         }
 
     /// GET /api/news/{news_id} - Get news item details
-    member this.GetNews() =
+    member this.GetNews(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/news/{news_id}")
+            return! httpClient.RequestAsync("GET", "/api/news/{news_id}", defaultArg parameters Map.empty)
         }
 
     /// GET /api/knowledgebase - List knowledgebase categories
-    member this.ListKnowledgebaseCategories() =
+    member this.ListKnowledgebaseCategories(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/knowledgebase")
+            return! httpClient.RequestAsync("GET", "/api/knowledgebase", defaultArg parameters Map.empty)
         }
 
     /// GET /api/knowledgebase/{category_id} - Get category with articles
-    member this.GetKnowledgebaseCategory() =
+    member this.GetKnowledgebaseCategory(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/knowledgebase/{category_id}")
+            return! httpClient.RequestAsync("GET", "/api/knowledgebase/{category_id}", defaultArg parameters Map.empty)
         }
 
     /// GET /api/knowledgebase/article/{article_id} - Get article details
-    member this.GetKnowledgebaseArticle() =
+    member this.GetKnowledgebaseArticle(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/knowledgebase/article/{article_id}")
+            return! httpClient.RequestAsync("GET", "/api/knowledgebase/article/{article_id}", defaultArg parameters Map.empty)
         }
 

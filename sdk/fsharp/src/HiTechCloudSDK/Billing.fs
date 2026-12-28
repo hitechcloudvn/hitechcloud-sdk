@@ -4,38 +4,38 @@ namespace HiTechCloud.SDK
 type BillingResource(httpClient: HttpClient) =
 
     /// GET /api/balance - Get account balance and credit
-    member this.GetBalance() =
+    member this.GetBalance(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/balance")
+            return! httpClient.RequestAsync("GET", "/api/balance", defaultArg parameters Map.empty)
         }
 
     /// GET /api/invoice - List all invoices
-    member this.ListInvoices() =
+    member this.ListInvoices(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/invoice")
+            return! httpClient.RequestAsync("GET", "/api/invoice", defaultArg parameters Map.empty)
         }
 
     /// GET /api/invoice/{id} - Get invoice details
-    member this.GetInvoice() =
+    member this.GetInvoice(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/invoice/{id}")
+            return! httpClient.RequestAsync("GET", "/api/invoice/{id}", defaultArg parameters Map.empty)
         }
 
     /// POST /api/invoice/{id}/credit - Apply account credit to invoice
-    member this.ApplyCredit() =
+    member this.ApplyCredit(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/invoice/{id}/credit")
+            return! httpClient.RequestAsync("POST", "/api/invoice/{id}/credit", defaultArg parameters Map.empty)
         }
 
     /// GET /api/payment - List available payment methods
-    member this.GetPaymentMethods() =
+    member this.GetPaymentMethods(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/payment")
+            return! httpClient.RequestAsync("GET", "/api/payment", defaultArg parameters Map.empty)
         }
 
     /// GET /api/payment/fees - List payment methods with fees
-    member this.GetPaymentFees() =
+    member this.GetPaymentFees(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/payment/fees")
+            return! httpClient.RequestAsync("GET", "/api/payment/fees", defaultArg parameters Map.empty)
         }
 

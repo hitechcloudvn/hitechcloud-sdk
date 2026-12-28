@@ -45,13 +45,13 @@ function Get-HCDnsManageGetDnssecRecords {
 function Get-HCDnsManageCreateDnssecRecord {
     [CmdletBinding()]
     param([hashtable]$Params = @{})
-    Invoke-HCRequest -Method "POST" -Path "/api/domain/{id}/dnssec" -Params $Params
+    Invoke-HCRequest -Method "PUT" -Path "/api/domain/{id}/dnssec" -Params $Params
 }
 
 function Get-HCDnsManageDeleteDnssecRecord {
     [CmdletBinding()]
     param([hashtable]$Params = @{})
-    Invoke-HCRequest -Method "DELETE" -Path "/api/domain/{id}/dnssec" -Params $Params
+    Invoke-HCRequest -Method "DELETE" -Path "/api/domain/{id}/dnssec/{key}" -Params $Params
 }
 
 function Get-HCDnsManageRegisterNameserver {
@@ -60,4 +60,3 @@ function Get-HCDnsManageRegisterNameserver {
     Invoke-HCRequest -Method "POST" -Path "/api/domain/{id}/reg" -Params $Params
 }
 
-Export-ModuleMember -Function *

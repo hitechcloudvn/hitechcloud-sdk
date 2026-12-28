@@ -2,9 +2,9 @@ namespace HiTechCloud.SDK
 
 open System
 
-type Client(?baseUrl: string, token: string option, ?timeout: int, ?maxRetries: int) =
+type Client(token: string option, ?baseUrl: string, ?timeout: int, ?maxRetries: int) =
     let httpClient = new HttpClient(
-        defaultArg baseUrl "https://api.hitechcloud.vn",
+        defaultArg baseUrl Defaults.BaseUrlProduction,
         token,
         defaultArg timeout 30,
         defaultArg maxRetries 3

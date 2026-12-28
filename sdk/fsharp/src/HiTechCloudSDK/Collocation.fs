@@ -4,20 +4,20 @@ namespace HiTechCloud.SDK
 type CollocationResource(httpClient: HttpClient) =
 
     /// GET /api/service/{id}/pdu - List PDU ports assigned to service
-    member this.ListPduPorts() =
+    member this.ListPduPorts(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/service/{id}/pdu")
+            return! httpClient.RequestAsync("GET", "/api/service/{id}/pdu", defaultArg parameters Map.empty)
         }
 
     /// GET /api/service/{id}/pdu/{port} - Get PDU port/outlet state
-    member this.GetPduPortState() =
+    member this.GetPduPortState(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/service/{id}/pdu/{port}")
+            return! httpClient.RequestAsync("GET", "/api/service/{id}/pdu/{port}", defaultArg parameters Map.empty)
         }
 
     /// POST /api/service/{id}/pdu/{port} - Set PDU port/outlet state
-    member this.SetPduPortStatus() =
+    member this.SetPduPortStatus(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/service/{id}/pdu/{port}")
+            return! httpClient.RequestAsync("POST", "/api/service/{id}/pdu/{port}", defaultArg parameters Map.empty)
         }
 

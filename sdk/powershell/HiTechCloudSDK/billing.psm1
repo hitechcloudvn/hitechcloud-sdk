@@ -36,4 +36,3 @@ function Get-HCBillingGetPaymentFees {
     Invoke-HCRequest -Method "GET" -Path "/api/payment/fees" -Params $Params
 }
 
-Export-ModuleMember -Function *

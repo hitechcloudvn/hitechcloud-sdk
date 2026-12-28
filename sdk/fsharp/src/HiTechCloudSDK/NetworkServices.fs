@@ -4,20 +4,20 @@ namespace HiTechCloud.SDK
 type NetworkServicesResource(httpClient: HttpClient) =
 
     /// GET /api/service/{id}/ip - List Service IP Addresses
-    member this.ListIps() =
+    member this.ListIps(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/service/{id}/ip")
+            return! httpClient.RequestAsync("GET", "/api/service/{id}/ip", defaultArg parameters Map.empty)
         }
 
     /// GET /api/service/{id}/rdns - Get reverse DNS entries
-    member this.GetRdns() =
+    member this.GetRdns(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/service/{id}/rdns")
+            return! httpClient.RequestAsync("GET", "/api/service/{id}/rdns", defaultArg parameters Map.empty)
         }
 
     /// POST /api/service/{id}/rdns - Update reverse DNS entries
-    member this.UpdateRdns() =
+    member this.UpdateRdns(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/service/{id}/rdns")
+            return! httpClient.RequestAsync("POST", "/api/service/{id}/rdns", defaultArg parameters Map.empty)
         }
 

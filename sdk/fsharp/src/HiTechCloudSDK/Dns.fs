@@ -4,50 +4,50 @@ namespace HiTechCloud.SDK
 type DnsResource(httpClient: HttpClient) =
 
     /// GET /api/dns - List all DNS zones
-    member this.List() =
+    member this.List(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/dns")
+            return! httpClient.RequestAsync("GET", "/api/dns", defaultArg parameters Map.empty)
         }
 
     /// GET /api/service/{service_id}/dns - List DNS zones for service
-    member this.ListForService() =
+    member this.ListForService(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/service/{service_id}/dns")
+            return! httpClient.RequestAsync("GET", "/api/service/{service_id}/dns", defaultArg parameters Map.empty)
         }
 
     /// POST /api/service/{service_id}/dns - Create DNS zone
-    member this.AddZone() =
+    member this.AddZone(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/service/{service_id}/dns")
+            return! httpClient.RequestAsync("POST", "/api/service/{service_id}/dns", defaultArg parameters Map.empty)
         }
 
     /// GET /api/service/{service_id}/dns/{zone_id} - Get DNS zone details
-    member this.GetZone() =
+    member this.GetZone(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/service/{service_id}/dns/{zone_id}")
+            return! httpClient.RequestAsync("GET", "/api/service/{service_id}/dns/{zone_id}", defaultArg parameters Map.empty)
         }
 
     /// DELETE /api/service/{service_id}/dns/{zone_id} - Remove DNS zone
-    member this.DeleteZone() =
+    member this.DeleteZone(?parameters: Map<string, string>) =
         async {
-            return! httpClient.deleteAsync("/api/service/{service_id}/dns/{zone_id}")
+            return! httpClient.RequestAsync("DELETE", "/api/service/{service_id}/dns/{zone_id}", defaultArg parameters Map.empty)
         }
 
     /// POST /api/service/{service_id}/dns/{zone_id}/records - Add DNS record
-    member this.AddRecord() =
+    member this.AddRecord(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/service/{service_id}/dns/{zone_id}/records")
+            return! httpClient.RequestAsync("POST", "/api/service/{service_id}/dns/{zone_id}/records", defaultArg parameters Map.empty)
         }
 
     /// PUT /api/service/{service_id}/dns/{zone_id}/records/{record_id} - Edit DNS record
-    member this.EditRecord() =
+    member this.EditRecord(?parameters: Map<string, string>) =
         async {
-            return! httpClient.putAsync("/api/service/{service_id}/dns/{zone_id}/records/{record_id}")
+            return! httpClient.RequestAsync("PUT", "/api/service/{service_id}/dns/{zone_id}/records/{record_id}", defaultArg parameters Map.empty)
         }
 
     /// DELETE /api/service/{service_id}/dns/{zone_id}/records/{record_id} - Remove DNS record
-    member this.DeleteRecord() =
+    member this.DeleteRecord(?parameters: Map<string, string>) =
         async {
-            return! httpClient.deleteAsync("/api/service/{service_id}/dns/{zone_id}/records/{record_id}")
+            return! httpClient.RequestAsync("DELETE", "/api/service/{service_id}/dns/{zone_id}/records/{record_id}", defaultArg parameters Map.empty)
         }
 

@@ -4,26 +4,26 @@ namespace HiTechCloud.SDK
 type VirtualizorResource(httpClient: HttpClient) =
 
     /// POST /api/service/{id}/vms/{vmid}/suspend - Suspend virtual server
-    member this.Suspend() =
+    member this.Suspend(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/service/{id}/vms/{vmid}/suspend")
+            return! httpClient.RequestAsync("POST", "/api/service/{id}/vms/{vmid}/suspend", defaultArg parameters Map.empty)
         }
 
     /// POST /api/service/{id}/vms/{vmid}/unsuspend - Unsuspend virtual server
-    member this.Unsuspend() =
+    member this.Unsuspend(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/service/{id}/vms/{vmid}/unsuspend")
+            return! httpClient.RequestAsync("POST", "/api/service/{id}/vms/{vmid}/unsuspend", defaultArg parameters Map.empty)
         }
 
     /// GET /api/service/{id}/vms/{vmid}/rebuild - List rebuild templates
-    member this.ListRebuildTemplates() =
+    member this.ListRebuildTemplates(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/service/{id}/vms/{vmid}/rebuild")
+            return! httpClient.RequestAsync("GET", "/api/service/{id}/vms/{vmid}/rebuild", defaultArg parameters Map.empty)
         }
 
     /// POST /api/service/{id}/vms/{vmid}/addsshkey - Change SSH key
-    member this.ChangeSshKey() =
+    member this.ChangeSshKey(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/service/{id}/vms/{vmid}/addsshkey")
+            return! httpClient.RequestAsync("POST", "/api/service/{id}/vms/{vmid}/addsshkey", defaultArg parameters Map.empty)
         }
 

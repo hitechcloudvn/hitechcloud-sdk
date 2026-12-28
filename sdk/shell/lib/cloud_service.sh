@@ -15,7 +15,7 @@ reset-vm() {
 
 # POST /api/service/{id}/vms/{vmid}/hostname - Update VM hostname
 change-hostname() {
-    hc_post "/api/service/{id}/vms/{vmid}/hostname" "$@"
+    hc_unavailable "not available in the HiTechCloud User API: POST service/{id}/vms/{vmid}/hostname (use the Bare Metal update-hostname call (service/{id}/hostname))"
 }
 
 # GET /api/service/{id}/vms/{vmid}/ippool - List IP pools

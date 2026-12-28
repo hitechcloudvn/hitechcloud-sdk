@@ -15,22 +15,38 @@ client.login("demo@ote.hitechcloud.vn", "ote-demo-2026", null);     // JWT + ref
 Map<String, Object> raw = client.request("GET", "/details", null, null);
 ```
 
-JWTs are refreshed once on `401` (`POST /token`); a second factor is sent in `code`/`mfa` when the server asks for it. `429` is retried for every method, `502`/`503`/`504` only for GET, honouring `Retry-After`. User-Agent: `hitechcloud-sdk-java/2.1.0`. Docs: <https://developers.hitechcloud.vn/sdk>
+JWTs are refreshed once on `401` (`POST /token`); a second factor is sent in `code`/`mfa` when the server asks for it. `429` is retried for every method, `502`/`503`/`504` only for GET, honouring `Retry-After`. User-Agent: `hitechcloud-sdk-java/2.3.0`. Docs: <https://developers.hitechcloud.vn/sdk>
 
 ## Installation
 
+Packages are on GitHub Packages (`maven.pkg.github.com/hitechcloudvn/hitechcloud-sdk`, needs a GitHub token with `read:packages`); Maven Central publishing switches on once that account is configured. You can also build from source: `cd sdk/java && mvn -B package`.
+
 ### Maven
 ```xml
+<repositories>
+    <repository>
+        <id>github</id>
+        <url>https://maven.pkg.github.com/hitechcloudvn/hitechcloud-sdk</url>
+    </repository>
+</repositories>
+
 <dependency>
     <groupId>vn.hitechcloud</groupId>
     <artifactId>hitechcloud-sdk</artifactId>
-    <version>1.0.0</version>
+    <version>2.3.0</version>
 </dependency>
 ```
+(put the token for server id `github` in `~/.m2/settings.xml`)
 
 ### Gradle
 ```groovy
-implementation 'vn.hitechcloud:hitechcloud-sdk:1.0.0'
+repositories {
+    maven {
+        url 'https://maven.pkg.github.com/hitechcloudvn/hitechcloud-sdk'
+        credentials { username = System.getenv('GITHUB_ACTOR'); password = System.getenv('GITHUB_TOKEN') }
+    }
+}
+implementation 'vn.hitechcloud:hitechcloud-sdk:2.3.0'
 ```
 
 ## Quick Start
@@ -248,6 +264,10 @@ try {
 
 - Java 11+
 - Gson 2.10.1+
+
+## Endpoints not in the User API (2.3.0)
+
+Every call matches the User API spec (`openapi.json`, checked in CI by `tools/check_spec_paths.py`). Methods whose endpoint does not exist in the User API are kept for compatibility but are deprecated and throw `EndpointNotAvailableException` (a subclass of `HiTechCloudException`) without sending a request: Proxmox Backup (`pbs*`), Email MFA v2, Passkey v2, VNeID eKYC, and the VM-level disk usage, storage, images, add/delete IP, rDNS, hostname and rebuild-network calls of Cloud Instance / Cloud Service. Use the service-level calls instead where they exist (Network Services rDNS, Bare Metal hostname). Remapped to the spec: domain sync (POST), email forwarding (`/domain/{id}/emforwarding`), availability (`POST /domain/lookup`), DNSSEC add (PUT) and delete (`/dnssec/{key}`), bare-metal IP update (POST), power (`/service/{id}/poweron|poweroff|reboot`), bandwidth graphs (`/service/{id}/bandwidth`), interface IPs (`/vms/{vmid}/ips?iface=`).
 
 ## License
 

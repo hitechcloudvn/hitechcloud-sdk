@@ -9,7 +9,7 @@ Viết bằng TypeScript strict, kèm khai báo kiểu, không phụ thuộc run
 ## Cài đặt
 
 ```bash
-npm install hitechcloud-sdk
+npm install https://github.com/hitechcloudvn/hitechcloud-sdk/releases/download/v2.3.0/hitechcloud-sdk-2.3.0.tgz
 ```
 
 ## Base URL
@@ -70,6 +70,8 @@ try {
 ```
 
 `429` được thử lại cho mọi phương thức, `502`/`503`/`504`/lỗi mạng chỉ cho `GET`/`HEAD`, theo `Retry-After` (nếu không có thì backoff mũ kèm jitter), tối đa `maxRetries` lần và không chờ quá mức trần.
+
+Các hàm có endpoint không nằm trong User API (`openapi.json`): toàn bộ `ProxmoxBackup`, `EmailMfaV2`, `PasskeyV2`, `VNeIdeKyc`, và ở `CloudInstance` các hàm dung lượng đĩa, storage, images, thêm/xoá IP, rDNS của VM, rebuild network cùng hostname VM của `CloudService`, bị đánh dấu deprecated từ 2.3.0: không gửi request và báo lỗi `EndpointNotAvailableError` (a `HiTechCloudError`). Các hàm đã chuyển sang đúng path của spec (đồng bộ tên miền, chuyển tiếp email, kiểm tra tên miền, DNSSEC, bật/tắt nguồn, băng thông, sửa IP) xem CHANGELOG.
 
 ## Tuỳ chọn
 

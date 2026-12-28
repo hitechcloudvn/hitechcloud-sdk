@@ -24,4 +24,3 @@ function Get-HCPmgGetStats {
     Invoke-HCRequest -Method "GET" -Path "/api/service/{id}/htcpmg/stats" -Params $Params
 }
 
-Export-ModuleMember -Function *

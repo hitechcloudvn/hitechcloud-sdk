@@ -88,17 +88,17 @@ const TOOLS = [
 const HANDLERS = {
     list_services: () => apiCall('GET', '/api/service'),
     get_service: (args) => apiCall('GET', `/api/service/${args.id}`),
-    start_service: (args) => apiCall('POST', `/api/service/${args.id}/start`),
-    stop_service: (args) => apiCall('POST', `/api/service/${args.id}/stop`),
+    start_service: (args) => apiCall('POST', `/api/service/${args.id}/poweron`),
+    stop_service: (args) => apiCall('POST', `/api/service/${args.id}/poweroff`),
     reboot_service: (args) => apiCall('POST', `/api/service/${args.id}/reboot`),
-    list_dns_zones: () => apiCall('GET', '/api/dns/zone'),
+    list_dns_zones: () => apiCall('GET', '/api/dns'),
     list_domains: () => apiCall('GET', '/api/domain'),
     list_invoices: () => apiCall('GET', '/api/invoice'),
 };
 
 async function main() {
     const server = new Server(
-        { name: 'hitechcloud', version: '1.0.0' },
+        { name: 'hitechcloud', version: '1.0.1' },
         { capabilities: { tools: {} } }
     );
 

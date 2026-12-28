@@ -7,83 +7,99 @@ public class Vneidekyc : BaseResource
 {
     public Vneidekyc(HttpClientWrapper http) : base(http) { }
 
-    public async Task<Dictionary<string, object?>> EkycSessionAsync()
+    [Obsolete("Not available in the HiTechCloud User API; always fails with EndpointNotAvailableException.")]
+    public Task<Dictionary<string, object?>> EkycSessionAsync()
     {
-        return await Http.GetAsync("/vneidekyc/ekyc/session");
+        return NotAvailable("Vneidekyc.EkycSessionAsync", "GET vneidekyc/ekyc/session", "use the client area");
     }
 
-    public async Task<Dictionary<string, object?>> GetSessionAsync(string sessionHash)
+    [Obsolete("Not available in the HiTechCloud User API; always fails with EndpointNotAvailableException.")]
+    public Task<Dictionary<string, object?>> GetSessionAsync(string sessionHash)
     {
-        return await Http.GetAsync(string.Format("/vneidekyc/ekyc/session/{0}", sessionHash));
+        return NotAvailable("Vneidekyc.GetSessionAsync", "GET vneidekyc/ekyc/session/{id}", "use the client area");
     }
 
-    public async Task<Dictionary<string, object?>> ListSessionsAsync(int clientId)
+    [Obsolete("Not available in the HiTechCloud User API; always fails with EndpointNotAvailableException.")]
+    public Task<Dictionary<string, object?>> ListSessionsAsync(int clientId)
     {
-        return await Http.GetAsync(string.Format("/vneidekyc/ekyc/list/{0}", clientId));
+        return NotAvailable("Vneidekyc.ListSessionsAsync", "GET vneidekyc/ekyc/list/{id}", "use the client area");
     }
 
-    public async Task<Dictionary<string, object?>> UploadAsync(string sessionHash, Dictionary<string, object> data)
+    [Obsolete("Not available in the HiTechCloud User API; always fails with EndpointNotAvailableException.")]
+    public Task<Dictionary<string, object?>> UploadAsync(string sessionHash, Dictionary<string, object> data)
     {
-        return await Http.PostAsync(string.Format("/vneidekyc/ekyc/{0}/upload", sessionHash), data);
+        return NotAvailable("Vneidekyc.UploadAsync", "POST vneidekyc/ekyc/{id}/upload", "use the client area");
     }
 
-    public async Task<Dictionary<string, object?>> SubmitAsync(string sessionHash)
+    [Obsolete("Not available in the HiTechCloud User API; always fails with EndpointNotAvailableException.")]
+    public Task<Dictionary<string, object?>> SubmitAsync(string sessionHash)
     {
-        return await Http.PostAsync(string.Format("/vneidekyc/ekyc/{0}/submit", sessionHash), null);
+        return NotAvailable("Vneidekyc.SubmitAsync", "POST vneidekyc/ekyc/{id}/submit", "use the client area");
     }
 
-    public async Task<Dictionary<string, object?>> CancelAsync(string sessionHash)
+    [Obsolete("Not available in the HiTechCloud User API; always fails with EndpointNotAvailableException.")]
+    public Task<Dictionary<string, object?>> CancelAsync(string sessionHash)
     {
-        return await Http.PostAsync(string.Format("/vneidekyc/ekyc/{0}/cancel", sessionHash), null);
+        return NotAvailable("Vneidekyc.CancelAsync", "POST vneidekyc/ekyc/{id}/cancel", "use the client area");
     }
 
-    public async Task<Dictionary<string, object?>> AcceptAsync(string sessionHash)
+    [Obsolete("Not available in the HiTechCloud User API; always fails with EndpointNotAvailableException.")]
+    public Task<Dictionary<string, object?>> AcceptAsync(string sessionHash)
     {
-        return await Http.PostAsync(string.Format("/vneidekyc/ekyc/{0}/accept", sessionHash), null);
+        return NotAvailable("Vneidekyc.AcceptAsync", "POST vneidekyc/ekyc/{id}/accept", "use the client area");
     }
 
-    public async Task<Dictionary<string, object?>> RejectAsync(string sessionHash)
+    [Obsolete("Not available in the HiTechCloud User API; always fails with EndpointNotAvailableException.")]
+    public Task<Dictionary<string, object?>> RejectAsync(string sessionHash)
     {
-        return await Http.PostAsync(string.Format("/vneidekyc/ekyc/{0}/reject", sessionHash), null);
+        return NotAvailable("Vneidekyc.RejectAsync", "POST vneidekyc/ekyc/{id}/reject", "use the client area");
     }
 
-    public async Task<Dictionary<string, object?>> OrgLookupAsync(Dictionary<string, object> data)
+    [Obsolete("Not available in the HiTechCloud User API; always fails with EndpointNotAvailableException.")]
+    public Task<Dictionary<string, object?>> OrgLookupAsync(Dictionary<string, object> data)
     {
-        return await Http.PostAsync("/vneidekyc/org/lookup", data);
+        return NotAvailable("Vneidekyc.OrgLookupAsync", "POST vneidekyc/org/lookup", "use the client area");
     }
 
-    public async Task<Dictionary<string, object?>> OrgStartAsync(Dictionary<string, object> data)
+    [Obsolete("Not available in the HiTechCloud User API; always fails with EndpointNotAvailableException.")]
+    public Task<Dictionary<string, object?>> OrgStartAsync(Dictionary<string, object> data)
     {
-        return await Http.PostAsync("/vneidekyc/org/start", data);
+        return NotAvailable("Vneidekyc.OrgStartAsync", "POST vneidekyc/org/start", "use the client area");
     }
 
-    public async Task<Dictionary<string, object?>> OrgSessionAsync(string orgHash)
+    [Obsolete("Not available in the HiTechCloud User API; always fails with EndpointNotAvailableException.")]
+    public Task<Dictionary<string, object?>> OrgSessionAsync(string orgHash)
     {
-        return await Http.GetAsync(string.Format("/vneidekyc/org/{0}", orgHash));
+        return NotAvailable("Vneidekyc.OrgSessionAsync", "GET vneidekyc/org/{id}", "use the client area");
     }
 
-    public async Task<Dictionary<string, object?>> OrgAcceptAsync(string orgHash)
+    [Obsolete("Not available in the HiTechCloud User API; always fails with EndpointNotAvailableException.")]
+    public Task<Dictionary<string, object?>> OrgAcceptAsync(string orgHash)
     {
-        return await Http.PostAsync(string.Format("/vneidekyc/org/{0}/accept", orgHash), null);
+        return NotAvailable("Vneidekyc.OrgAcceptAsync", "POST vneidekyc/org/{id}/accept", "use the client area");
     }
 
-    public async Task<Dictionary<string, object?>> OrgRejectAsync(string orgHash)
+    [Obsolete("Not available in the HiTechCloud User API; always fails with EndpointNotAvailableException.")]
+    public Task<Dictionary<string, object?>> OrgRejectAsync(string orgHash)
     {
-        return await Http.PostAsync(string.Format("/vneidekyc/org/{0}/reject", orgHash), null);
+        return NotAvailable("Vneidekyc.OrgRejectAsync", "POST vneidekyc/org/{id}/reject", "use the client area");
     }
 
-    public async Task<Dictionary<string, object?>> PdfUploadAsync(Dictionary<string, object> data)
+    [Obsolete("Not available in the HiTechCloud User API; always fails with EndpointNotAvailableException.")]
+    public Task<Dictionary<string, object?>> PdfUploadAsync(Dictionary<string, object> data)
     {
-        return await Http.PostAsync("/vneidekyc/pdf/upload", data);
+        return NotAvailable("Vneidekyc.PdfUploadAsync", "POST vneidekyc/pdf/upload", "use the client area");
     }
 
-    public async Task<Dictionary<string, object?>> PdfStatusAsync(string pdfHash)
+    [Obsolete("Not available in the HiTechCloud User API; always fails with EndpointNotAvailableException.")]
+    public Task<Dictionary<string, object?>> PdfStatusAsync(string pdfHash)
     {
-        return await Http.GetAsync(string.Format("/vneidekyc/pdf/{0}", pdfHash));
+        return NotAvailable("Vneidekyc.PdfStatusAsync", "GET vneidekyc/pdf/{id}", "use the client area");
     }
 
-    public async Task<Dictionary<string, object?>> ClientStatusAsync(int clientId)
+    [Obsolete("Not available in the HiTechCloud User API; always fails with EndpointNotAvailableException.")]
+    public Task<Dictionary<string, object?>> ClientStatusAsync(int clientId)
     {
-        return await Http.GetAsync(string.Format("/vneidekyc/client/{0}/status", clientId));
+        return NotAvailable("Vneidekyc.ClientStatusAsync", "GET vneidekyc/client/{id}/status", "use the client area");
     }
 }

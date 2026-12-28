@@ -14,7 +14,7 @@ PasskeyV2Resource <- function(http) {
 #' @param ... Additional parameters
 #' @return API response
 getMfaStatus <- function(self, ...) {
-  self$http$get("/api/passkeyv2/status/{user_type}/{user_id}", list(...))
+  hc_unavailable("not available in the HiTechCloud User API: GET passkeyv2/status/{user_type}/{user_id} (use the client area)")
 }
 
 #' GET /api/passkeyv2/credentials/{user_type}/{user_id} - List passkey credentials
@@ -22,7 +22,7 @@ getMfaStatus <- function(self, ...) {
 #' @param ... Additional parameters
 #' @return API response
 listCredentials <- function(self, ...) {
-  self$http$get("/api/passkeyv2/credentials/{user_type}/{user_id}", list(...))
+  hc_unavailable("not available in the HiTechCloud User API: GET passkeyv2/credentials/{user_type}/{user_id} (use the client area)")
 }
 
 #' POST /api/passkeyv2/credentials/{user_type}/{user_id}/delete - Delete credential
@@ -30,7 +30,7 @@ listCredentials <- function(self, ...) {
 #' @param ... Additional parameters
 #' @return API response
 deleteCredential <- function(self, ...) {
-  self$http$post("/api/passkeyv2/credentials/{user_type}/{user_id}/delete", list(...))
+  hc_unavailable("not available in the HiTechCloud User API: POST passkeyv2/credentials/{user_type}/{user_id}/delete (use the client area)")
 }
 
 #' POST /api/passkeyv2/email_otp/send - Send email OTP
@@ -38,7 +38,7 @@ deleteCredential <- function(self, ...) {
 #' @param ... Additional parameters
 #' @return API response
 sendEmailOtp <- function(self, ...) {
-  self$http$post("/api/passkeyv2/email_otp/send", list(...))
+  hc_unavailable("not available in the HiTechCloud User API: POST passkeyv2/email_otp/send (use the client area)")
 }
 
 #' POST /api/passkeyv2/email_otp/verify - Verify email OTP
@@ -46,7 +46,7 @@ sendEmailOtp <- function(self, ...) {
 #' @param ... Additional parameters
 #' @return API response
 verifyEmailOtp <- function(self, ...) {
-  self$http$post("/api/passkeyv2/email_otp/verify", list(...))
+  hc_unavailable("not available in the HiTechCloud User API: POST passkeyv2/email_otp/verify (use the client area)")
 }
 
 #' POST /api/passkeyv2/disable/{user_type}/{user_id} - Disable MFA
@@ -54,6 +54,6 @@ verifyEmailOtp <- function(self, ...) {
 #' @param ... Additional parameters
 #' @return API response
 disableMfa <- function(self, ...) {
-  self$http$post("/api/passkeyv2/disable/{user_type}/{user_id}", list(...))
+  hc_unavailable("not available in the HiTechCloud User API: POST passkeyv2/disable/{user_type}/{user_id} (use the client area)")
 }
 

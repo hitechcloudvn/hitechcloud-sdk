@@ -9,7 +9,7 @@ Written in strict TypeScript, ships type declarations, no runtime dependencies (
 ## Installation
 
 ```bash
-npm install hitechcloud-sdk
+npm install https://github.com/hitechcloudvn/hitechcloud-sdk/releases/download/v2.3.0/hitechcloud-sdk-2.3.0.tgz
 ```
 
 ## Base URL
@@ -70,6 +70,8 @@ try {
 ```
 
 `429` is retried for every method and `502`/`503`/`504`/network errors only for `GET`/`HEAD`, honouring `Retry-After` (else exponential backoff with jitter), at most `maxRetries` times and never waiting longer than the retry-delay cap.
+
+Methods whose endpoint is not part of the User API (`openapi.json`): every `ProxmoxBackup`, `EmailMfaV2`, `PasskeyV2` and `VNeIdeKyc` method, and on `CloudInstance` the disk usage, storage, images, add/delete IP, VM rDNS and rebuild-network calls plus `CloudService` VM hostname, are deprecated since 2.3.0: they send no request and fail with `EndpointNotAvailableError` (a `HiTechCloudError`). See the CHANGELOG for the calls that moved to the spec path (domain sync, email forwarding, availability, DNSSEC, power actions, bandwidth, IP edit).
 
 ## Options
 

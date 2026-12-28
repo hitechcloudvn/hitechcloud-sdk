@@ -105,12 +105,34 @@ pub enum Error {
     /// Invalid client configuration (for example a base URL that is neither a preset nor http(s)).
     #[error("hitechcloud: invalid configuration: {0}")]
     Config(String),
+    /// The SDK method's endpoint is not part of the HiTechCloud User API (`openapi.json`); no
+    /// request was sent. `operation` is the SDK method, `endpoint` the old request.
+    #[error("hitechcloud: {operation} is not available in the HiTechCloud User API ({endpoint}); {hint}")]
+    EndpointNotAvailable {
+        /// SDK method, e.g. `ProxmoxBackup::get_usage`.
+        operation: String,
+        /// Old request, e.g. `GET service/{service_id}/pbs/usage`.
+        endpoint: String,
+        /// What to use instead.
+        hint: String,
+    },
+    /// An argument was rejected before sending the request (for example an unknown power action).
+    #[error("hitechcloud: invalid argument: {0}")]
+    InvalidArgument(String),
     /// A request body could not be encoded as JSON.
     #[error("hitechcloud: JSON error: {0}")]
     Json(#[from] serde_json::Error),
 }
 
 impl Error {
+    pub(crate) fn not_available(operation: &str, endpoint: &str, hint: &str) -> Self {
+        Self::EndpointNotAvailable {
+            operation: operation.to_owned(),
+            endpoint: endpoint.to_owned(),
+            hint: hint.to_owned(),
+        }
+    }
+
     /// Details of the API answer, for [`Error::Api`] and [`Error::TwoFactorRequired`].
     pub fn api(&self) -> Option<&ApiError> {
         match self {

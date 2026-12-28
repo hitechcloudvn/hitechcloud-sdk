@@ -2,7 +2,25 @@
 
 # HiTechCloud hitechcloud-sdk — Objective-C SDK
 
-> **Status:** Planned — contributions welcome!
+> **Status:** v1 (community-maintained, untested in CI). Version 2.3.0. For production use the v2 SDKs
+> (Go, Python, Node.js, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart) listed in the [main README](../../README.md).
+
+### Path parameters, environments, unavailable endpoints (2.3.0)
+
+Paths contain placeholders such as `{id}` or `{vmid}`. Pass them as named parameters of the call; they are
+filled into the path (missing ones fail on the client side without a request), and the remaining parameters
+become the query string (GET/DELETE) or the JSON body (POST/PUT). Base URLs: `https://api.hitechcloud.vn`
+(production) and `https://ote.hitechcloud.vn` (OTE test environment).
+
+```objectivec
+HCClient *client = [[HCClient alloc] initWithBaseUrl:HCBaseURLProduction token:@"your-token" timeout:30 maxRetries:3]; // or HCBaseURLOTE
+[client.services get:@{@"id": @123} completion:^(NSDictionary *result, NSError *error) { /* ... */ }];
+```
+
+Power actions accept `poweron`, `poweroff`, `reboot` (aliases on/start, off/stop/shutdown, restart/reset).
+Methods whose endpoint is not part of the HiTechCloud User API (`proxmoxBackup`, `emailMfaV2`, `passkeyV2`,
+`vneidekyc`, and the VM disk-usage, storage, images, add/delete-IP, VM rDNS, rebuild-network and VM hostname
+calls) fail with a "not available in the HiTechCloud User API" error and send no request.
 
 ## Installation
 

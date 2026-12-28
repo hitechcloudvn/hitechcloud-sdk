@@ -62,6 +62,17 @@ private func bodyOf(_ request: HTTPRequest) throws -> JSONValue {
     try JSONValue.decode(request.body ?? Data())
 }
 
+private func assertNotAvailable(_ call: () async throws -> Void, file: StaticString = #filePath, line: UInt = #line) async {
+    do {
+        try await call()
+        XCTFail("expected kind .endpointNotAvailable", file: file, line: line)
+    } catch let error as HiTechCloudError {
+        XCTAssertEqual(error.kind, .endpointNotAvailable, file: file, line: line)
+    } catch {
+        XCTFail("unexpected error \(error)", file: file, line: line)
+    }
+}
+
 final class HiTechCloudTests: XCTestCase {
     let mock = MockTransport()
     let sleeps = Sleeps()
@@ -309,6 +320,38 @@ final class HiTechCloudTests: XCTestCase {
         XCTAssertNil(parseRetryAfter("soon"))
     }
 
+    func testEndpointsNotInUserApiFailWithoutRequest() async throws {
+        let api = try client()
+        do {
+            _ = try await api.proxmoxBackup.getCredentials("1")
+            XCTFail("expected an error")
+        } catch let error as HiTechCloudError {
+            XCTAssertEqual(error.kind, .endpointNotAvailable)
+            XCTAssertTrue(error.message.contains("not available in the HiTechCloud User API (GET service/{id}/pbs/credentials)"))
+        }
+        await assertNotAvailable { _ = try await api.cloudInstance.getRdns("1", "2") }
+        do {
+            _ = try await api.bareMetal.powerAction("1", "dance")
+            XCTFail("expected an error")
+        } catch let error as HiTechCloudError {
+            XCTAssertEqual(error.kind, .validation)
+        }
+        do {
+            _ = try await api.dnsManage.deleteDnssec("1")
+            XCTFail("expected an error")
+        } catch let error as HiTechCloudError {
+            XCTAssertEqual(error.kind, .validation)
+        }
+        let sent = await mock.count
+        XCTAssertEqual(sent, 0)
+        _ = try await api.bareMetal.powerAction("1", "ON")
+        var request = await mock.take()
+        XCTAssertEqual(pathOf(request), "/api/service/1/poweron")
+        _ = try await api.bareMetal.powerAction("1", "shutdown")
+        request = await mock.take()
+        XCTAssertEqual(pathOf(request), "/api/service/1/poweroff")
+    }
+
     func testEndpointsUsers() async throws {
         let api = try client()
         var request: HTTPRequest
@@ -408,7 +451,7 @@ final class HiTechCloudTests: XCTestCase {
         XCTAssertEqual(pathOf(request), "/api/domain/v1/epp")
         _ = try await api.domains.sync("v1")
         request = await mock.take()
-        XCTAssertEqual(request.method, "GET")
+        XCTAssertEqual(request.method, "POST")
         XCTAssertEqual(pathOf(request), "/api/domain/v1/sync")
         _ = try await api.domains.getRegLock("v1")
         request = await mock.take()
@@ -436,16 +479,17 @@ final class HiTechCloudTests: XCTestCase {
         _ = try await api.domains.getEmailForwarding("v1")
         request = await mock.take()
         XCTAssertEqual(request.method, "GET")
-        XCTAssertEqual(pathOf(request), "/api/domain/v1/email/forwarding")
+        XCTAssertEqual(pathOf(request), "/api/domain/v1/emforwarding")
         _ = try await api.domains.setEmailForwarding("v1", data: ["k": 1])
         request = await mock.take()
         XCTAssertEqual(request.method, "PUT")
-        XCTAssertEqual(pathOf(request), "/api/domain/v1/email/forwarding")
+        XCTAssertEqual(pathOf(request), "/api/domain/v1/emforwarding")
         XCTAssertEqual(try bodyOf(request)["k"], 1)
         _ = try await api.domains.checkAvailability("v1")
         request = await mock.take()
-        XCTAssertEqual(request.method, "GET")
-        XCTAssertEqual(pathOf(request), "/api/domain/availability/v1")
+        XCTAssertEqual(request.method, "POST")
+        XCTAssertEqual(pathOf(request), "/api/domain/lookup")
+        XCTAssertEqual(try bodyOf(request)["name"], "v1")
         _ = try await api.domains.listOrders(params: ["q": "v"])
         request = await mock.take()
         XCTAssertEqual(request.method, "GET")
@@ -515,14 +559,13 @@ final class HiTechCloudTests: XCTestCase {
         XCTAssertEqual(pathOf(request), "/api/domain/v1/dnssec")
         _ = try await api.dnsManage.createDnssec("v1", data: ["k": 1])
         request = await mock.take()
-        XCTAssertEqual(request.method, "POST")
+        XCTAssertEqual(request.method, "PUT")
         XCTAssertEqual(pathOf(request), "/api/domain/v1/dnssec")
         XCTAssertEqual(try bodyOf(request)["k"], 1)
-        _ = try await api.dnsManage.deleteDnssec("v1", data: ["k": 1])
+        _ = try await api.dnsManage.deleteDnssec("v1", data: ["key": "k1"])
         request = await mock.take()
         XCTAssertEqual(request.method, "DELETE")
-        XCTAssertEqual(pathOf(request), "/api/domain/v1/dnssec")
-        XCTAssertEqual(try bodyOf(request)["k"], 1)
+        XCTAssertEqual(pathOf(request), "/api/domain/v1/dnssec/k1")
     }
 
     func testEndpointsDns() async throws {
@@ -866,11 +909,7 @@ final class HiTechCloudTests: XCTestCase {
         request = await mock.take()
         XCTAssertEqual(request.method, "POST")
         XCTAssertEqual(pathOf(request), "/api/service/v1/vms/v2/reset")
-        _ = try await api.cloudService.setHostname("v1", "v2", data: ["k": 1])
-        request = await mock.take()
-        XCTAssertEqual(request.method, "POST")
-        XCTAssertEqual(pathOf(request), "/api/service/v1/vms/v2/hostname")
-        XCTAssertEqual(try bodyOf(request)["k"], 1)
+        await assertNotAvailable { _ = try await api.cloudService.setHostname("v1", "v2", data: ["k": 1]) }
         _ = try await api.cloudService.getIpPool("v1", "v2")
         request = await mock.take()
         XCTAssertEqual(request.method, "GET")
@@ -1005,7 +1044,7 @@ final class HiTechCloudTests: XCTestCase {
         XCTAssertEqual(pathOf(request), "/api/service/v1/ips/v2")
         _ = try await api.bareMetal.updateIp("v1", "v2", data: ["k": 1])
         request = await mock.take()
-        XCTAssertEqual(request.method, "PUT")
+        XCTAssertEqual(request.method, "POST")
         XCTAssertEqual(pathOf(request), "/api/service/v1/ips/v2")
         XCTAssertEqual(try bodyOf(request)["k"], 1)
         _ = try await api.bareMetal.getReinstall("v1")
@@ -1021,10 +1060,10 @@ final class HiTechCloudTests: XCTestCase {
         request = await mock.take()
         XCTAssertEqual(request.method, "GET")
         XCTAssertEqual(pathOf(request), "/api/service/v1/status")
-        _ = try await api.bareMetal.powerAction("v1", "v2")
+        _ = try await api.bareMetal.powerAction("v1", "restart")
         request = await mock.take()
         XCTAssertEqual(request.method, "POST")
-        XCTAssertEqual(pathOf(request), "/api/service/v1/power/v2")
+        XCTAssertEqual(pathOf(request), "/api/service/v1/reboot")
         _ = try await api.bareMetal.getServerStock(params: ["q": "v"])
         request = await mock.take()
         XCTAssertEqual(request.method, "GET")
@@ -1090,7 +1129,7 @@ final class HiTechCloudTests: XCTestCase {
         _ = try await api.hosting.getBandwidthGraphs("v1")
         request = await mock.take()
         XCTAssertEqual(request.method, "GET")
-        XCTAssertEqual(pathOf(request), "/api/service/v1/bandwidth-graphs")
+        XCTAssertEqual(pathOf(request), "/api/service/v1/bandwidth")
         _ = try await api.hosting.getBandwidth("v1")
         request = await mock.take()
         XCTAssertEqual(request.method, "GET")
@@ -1173,11 +1212,7 @@ final class HiTechCloudTests: XCTestCase {
         request = await mock.take()
         XCTAssertEqual(request.method, "GET")
         XCTAssertEqual(pathOf(request), "/api/service/v1/vms/v2/ips")
-        _ = try await api.cloudInstance.addIp("v1", "v2", data: ["k": 1])
-        request = await mock.take()
-        XCTAssertEqual(request.method, "POST")
-        XCTAssertEqual(pathOf(request), "/api/service/v1/vms/v2/ips")
-        XCTAssertEqual(try bodyOf(request)["k"], 1)
+        await assertNotAvailable { _ = try await api.cloudInstance.addIp("v1", "v2", data: ["k": 1]) }
         _ = try await api.cloudInstance.listInterfaces("v1", "v2")
         request = await mock.take()
         XCTAssertEqual(request.method, "GET")
@@ -1190,49 +1225,20 @@ final class HiTechCloudTests: XCTestCase {
         request = await mock.take()
         XCTAssertEqual(request.method, "GET")
         XCTAssertEqual(pathOf(request), "/api/service/v1/vms/v2/usage/net")
-        _ = try await api.cloudInstance.getDiskUsage("v1", "v2")
-        request = await mock.take()
-        XCTAssertEqual(request.method, "GET")
-        XCTAssertEqual(pathOf(request), "/api/service/v1/vms/v2/usage/disk")
-        _ = try await api.cloudInstance.listStorage("v1", "v2")
-        request = await mock.take()
-        XCTAssertEqual(request.method, "GET")
-        XCTAssertEqual(pathOf(request), "/api/service/v1/vms/v2/storage")
-        _ = try await api.cloudInstance.resizeStorage("v1", "v2", "v3", data: ["k": 1])
-        request = await mock.take()
-        XCTAssertEqual(request.method, "PUT")
-        XCTAssertEqual(pathOf(request), "/api/service/v1/vms/v2/storage/v3")
-        XCTAssertEqual(try bodyOf(request)["k"], 1)
-        _ = try await api.cloudInstance.listImages("v1")
-        request = await mock.take()
-        XCTAssertEqual(request.method, "GET")
-        XCTAssertEqual(pathOf(request), "/api/service/v1/images")
-        _ = try await api.cloudInstance.createImage("v1", data: ["k": 1])
-        request = await mock.take()
-        XCTAssertEqual(request.method, "POST")
-        XCTAssertEqual(pathOf(request), "/api/service/v1/images")
-        XCTAssertEqual(try bodyOf(request)["k"], 1)
+        await assertNotAvailable { _ = try await api.cloudInstance.getDiskUsage("v1", "v2") }
+        await assertNotAvailable { _ = try await api.cloudInstance.listStorage("v1", "v2") }
+        await assertNotAvailable { _ = try await api.cloudInstance.resizeStorage("v1", "v2", "v3", data: ["k": 1]) }
+        await assertNotAvailable { _ = try await api.cloudInstance.listImages("v1") }
+        await assertNotAvailable { _ = try await api.cloudInstance.createImage("v1", data: ["k": 1]) }
         _ = try await api.cloudInstance.getInterfaceIps("v1", "v2", "v3")
         request = await mock.take()
         XCTAssertEqual(request.method, "GET")
-        XCTAssertEqual(pathOf(request), "/api/service/v1/vms/v2/interfaces/v3/ips")
-        _ = try await api.cloudInstance.deleteIp("v1", "v2", "v3")
-        request = await mock.take()
-        XCTAssertEqual(request.method, "DELETE")
-        XCTAssertEqual(pathOf(request), "/api/service/v1/vms/v2/ips/v3")
-        _ = try await api.cloudInstance.getRdns("v1", "v2")
-        request = await mock.take()
-        XCTAssertEqual(request.method, "GET")
-        XCTAssertEqual(pathOf(request), "/api/service/v1/vms/v2/rdns")
-        _ = try await api.cloudInstance.setRdns("v1", "v2", data: ["k": 1])
-        request = await mock.take()
-        XCTAssertEqual(request.method, "POST")
-        XCTAssertEqual(pathOf(request), "/api/service/v1/vms/v2/rdns")
-        XCTAssertEqual(try bodyOf(request)["k"], 1)
-        _ = try await api.cloudInstance.rebuildNetwork("v1", "v2")
-        request = await mock.take()
-        XCTAssertEqual(request.method, "POST")
-        XCTAssertEqual(pathOf(request), "/api/service/v1/vms/v2/rebuild_network")
+        XCTAssertEqual(pathOf(request), "/api/service/v1/vms/v2/ips")
+        XCTAssertEqual(queryItem(request, "iface"), "v3")
+        await assertNotAvailable { _ = try await api.cloudInstance.deleteIp("v1", "v2", "v3") }
+        await assertNotAvailable { _ = try await api.cloudInstance.getRdns("v1", "v2") }
+        await assertNotAvailable { _ = try await api.cloudInstance.setRdns("v1", "v2", data: ["k": 1]) }
+        await assertNotAvailable { _ = try await api.cloudInstance.rebuildNetwork("v1", "v2") }
     }
 
     func testEndpointsCloudVm() async throws {
@@ -1501,143 +1507,42 @@ final class HiTechCloudTests: XCTestCase {
 
     func testEndpointsPasskeyV2() async throws {
         let api = try client()
-        var request: HTTPRequest
-        _ = try await api.passkeyV2.getMfaStatus("v1", "v2")
-        request = await mock.take()
-        XCTAssertEqual(request.method, "GET")
-        XCTAssertEqual(pathOf(request), "/api/passkeyv2/status/v1/v2")
-        _ = try await api.passkeyV2.listCredentials("v1", "v2")
-        request = await mock.take()
-        XCTAssertEqual(request.method, "GET")
-        XCTAssertEqual(pathOf(request), "/api/passkeyv2/credentials/v1/v2")
-        _ = try await api.passkeyV2.deleteCredential("v1", "v2", data: ["k": 1])
-        request = await mock.take()
-        XCTAssertEqual(request.method, "POST")
-        XCTAssertEqual(pathOf(request), "/api/passkeyv2/credentials/v1/v2/delete")
-        XCTAssertEqual(try bodyOf(request)["k"], 1)
-        _ = try await api.passkeyV2.sendEmailOtp(data: ["k": 1])
-        request = await mock.take()
-        XCTAssertEqual(request.method, "POST")
-        XCTAssertEqual(pathOf(request), "/api/passkeyv2/email_otp/send")
-        XCTAssertEqual(try bodyOf(request)["k"], 1)
-        _ = try await api.passkeyV2.verifyEmailOtp(data: ["k": 1])
-        request = await mock.take()
-        XCTAssertEqual(request.method, "POST")
-        XCTAssertEqual(pathOf(request), "/api/passkeyv2/email_otp/verify")
-        XCTAssertEqual(try bodyOf(request)["k"], 1)
-        _ = try await api.passkeyV2.disableMfa("v1", "v2")
-        request = await mock.take()
-        XCTAssertEqual(request.method, "POST")
-        XCTAssertEqual(pathOf(request), "/api/passkeyv2/disable/v1/v2")
+        await assertNotAvailable { _ = try await api.passkeyV2.getMfaStatus("v1", "v2") }
+        await assertNotAvailable { _ = try await api.passkeyV2.listCredentials("v1", "v2") }
+        await assertNotAvailable { _ = try await api.passkeyV2.deleteCredential("v1", "v2", data: ["k": 1]) }
+        await assertNotAvailable { _ = try await api.passkeyV2.sendEmailOtp(data: ["k": 1]) }
+        await assertNotAvailable { _ = try await api.passkeyV2.verifyEmailOtp(data: ["k": 1]) }
+        await assertNotAvailable { _ = try await api.passkeyV2.disableMfa("v1", "v2") }
     }
 
     func testEndpointsEmailMfaV2() async throws {
         let api = try client()
-        var request: HTTPRequest
-        _ = try await api.emailMfaV2.getMfaStatus("v1", "v2")
-        request = await mock.take()
-        XCTAssertEqual(request.method, "GET")
-        XCTAssertEqual(pathOf(request), "/api/email_mfa_v2/status/v1/v2")
-        _ = try await api.emailMfaV2.sendCode(data: ["k": 1])
-        request = await mock.take()
-        XCTAssertEqual(request.method, "POST")
-        XCTAssertEqual(pathOf(request), "/api/email_mfa_v2/send")
-        XCTAssertEqual(try bodyOf(request)["k"], 1)
-        _ = try await api.emailMfaV2.verifyCode(data: ["k": 1])
-        request = await mock.take()
-        XCTAssertEqual(request.method, "POST")
-        XCTAssertEqual(pathOf(request), "/api/email_mfa_v2/verify")
-        XCTAssertEqual(try bodyOf(request)["k"], 1)
-        _ = try await api.emailMfaV2.listActiveCodes("v1", "v2")
-        request = await mock.take()
-        XCTAssertEqual(request.method, "GET")
-        XCTAssertEqual(pathOf(request), "/api/email_mfa_v2/list/v1/v2")
-        _ = try await api.emailMfaV2.revokeAllCodes(data: ["k": 1])
-        request = await mock.take()
-        XCTAssertEqual(request.method, "POST")
-        XCTAssertEqual(pathOf(request), "/api/email_mfa_v2/revokeall")
-        XCTAssertEqual(try bodyOf(request)["k"], 1)
-        _ = try await api.emailMfaV2.disableMfa()
-        request = await mock.take()
-        XCTAssertEqual(request.method, "POST")
-        XCTAssertEqual(pathOf(request), "/api/email_mfa_v2/disable")
+        await assertNotAvailable { _ = try await api.emailMfaV2.getMfaStatus("v1", "v2") }
+        await assertNotAvailable { _ = try await api.emailMfaV2.sendCode(data: ["k": 1]) }
+        await assertNotAvailable { _ = try await api.emailMfaV2.verifyCode(data: ["k": 1]) }
+        await assertNotAvailable { _ = try await api.emailMfaV2.listActiveCodes("v1", "v2") }
+        await assertNotAvailable { _ = try await api.emailMfaV2.revokeAllCodes(data: ["k": 1]) }
+        await assertNotAvailable { _ = try await api.emailMfaV2.disableMfa() }
     }
 
     func testEndpointsVneidekyc() async throws {
         let api = try client()
-        var request: HTTPRequest
-        _ = try await api.vneidekyc.startPersonalEkyc(params: ["q": "v"])
-        request = await mock.take()
-        XCTAssertEqual(request.method, "GET")
-        XCTAssertEqual(pathOf(request), "/api/vneidekyc/ekyc/session")
-        XCTAssertEqual(queryItem(request, "q"), "v")
-        _ = try await api.vneidekyc.getEkycSession("v1")
-        request = await mock.take()
-        XCTAssertEqual(request.method, "GET")
-        XCTAssertEqual(pathOf(request), "/api/vneidekyc/ekyc/session/v1")
-        _ = try await api.vneidekyc.listClientSessions("v1")
-        request = await mock.take()
-        XCTAssertEqual(request.method, "GET")
-        XCTAssertEqual(pathOf(request), "/api/vneidekyc/ekyc/list/v1")
-        _ = try await api.vneidekyc.uploadFile("v1", data: ["k": 1])
-        request = await mock.take()
-        XCTAssertEqual(request.method, "POST")
-        XCTAssertEqual(pathOf(request), "/api/vneidekyc/ekyc/v1/upload")
-        XCTAssertEqual(try bodyOf(request)["k"], 1)
-        _ = try await api.vneidekyc.submitEkyc("v1", data: ["k": 1])
-        request = await mock.take()
-        XCTAssertEqual(request.method, "POST")
-        XCTAssertEqual(pathOf(request), "/api/vneidekyc/ekyc/v1/submit")
-        XCTAssertEqual(try bodyOf(request)["k"], 1)
-        _ = try await api.vneidekyc.cancelSession("v1")
-        request = await mock.take()
-        XCTAssertEqual(request.method, "POST")
-        XCTAssertEqual(pathOf(request), "/api/vneidekyc/ekyc/v1/cancel")
-        _ = try await api.vneidekyc.acceptEkyc("v1")
-        request = await mock.take()
-        XCTAssertEqual(request.method, "POST")
-        XCTAssertEqual(pathOf(request), "/api/vneidekyc/ekyc/v1/accept")
-        _ = try await api.vneidekyc.rejectEkyc("v1", data: ["k": 1])
-        request = await mock.take()
-        XCTAssertEqual(request.method, "POST")
-        XCTAssertEqual(pathOf(request), "/api/vneidekyc/ekyc/v1/reject")
-        XCTAssertEqual(try bodyOf(request)["k"], 1)
-        _ = try await api.vneidekyc.lookupOrganization(data: ["k": 1])
-        request = await mock.take()
-        XCTAssertEqual(request.method, "POST")
-        XCTAssertEqual(pathOf(request), "/api/vneidekyc/org/lookup")
-        XCTAssertEqual(try bodyOf(request)["k"], 1)
-        _ = try await api.vneidekyc.startOrgVerification(data: ["k": 1])
-        request = await mock.take()
-        XCTAssertEqual(request.method, "POST")
-        XCTAssertEqual(pathOf(request), "/api/vneidekyc/org/start")
-        XCTAssertEqual(try bodyOf(request)["k"], 1)
-        _ = try await api.vneidekyc.getOrganization("v1")
-        request = await mock.take()
-        XCTAssertEqual(request.method, "GET")
-        XCTAssertEqual(pathOf(request), "/api/vneidekyc/org/v1")
-        _ = try await api.vneidekyc.acceptOrganization("v1")
-        request = await mock.take()
-        XCTAssertEqual(request.method, "POST")
-        XCTAssertEqual(pathOf(request), "/api/vneidekyc/org/v1/accept")
-        _ = try await api.vneidekyc.rejectOrganization("v1", data: ["k": 1])
-        request = await mock.take()
-        XCTAssertEqual(request.method, "POST")
-        XCTAssertEqual(pathOf(request), "/api/vneidekyc/org/v1/reject")
-        XCTAssertEqual(try bodyOf(request)["k"], 1)
-        _ = try await api.vneidekyc.uploadSignedPdf(data: ["k": 1])
-        request = await mock.take()
-        XCTAssertEqual(request.method, "POST")
-        XCTAssertEqual(pathOf(request), "/api/vneidekyc/pdf/upload")
-        XCTAssertEqual(try bodyOf(request)["k"], 1)
-        _ = try await api.vneidekyc.getSignedPdf("v1")
-        request = await mock.take()
-        XCTAssertEqual(request.method, "GET")
-        XCTAssertEqual(pathOf(request), "/api/vneidekyc/pdf/v1")
-        _ = try await api.vneidekyc.getClientStatus("v1")
-        request = await mock.take()
-        XCTAssertEqual(request.method, "GET")
-        XCTAssertEqual(pathOf(request), "/api/vneidekyc/client/v1/status")
+        await assertNotAvailable { _ = try await api.vneidekyc.startPersonalEkyc(params: ["q": "v"]) }
+        await assertNotAvailable { _ = try await api.vneidekyc.getEkycSession("v1") }
+        await assertNotAvailable { _ = try await api.vneidekyc.listClientSessions("v1") }
+        await assertNotAvailable { _ = try await api.vneidekyc.uploadFile("v1", data: ["k": 1]) }
+        await assertNotAvailable { _ = try await api.vneidekyc.submitEkyc("v1", data: ["k": 1]) }
+        await assertNotAvailable { _ = try await api.vneidekyc.cancelSession("v1") }
+        await assertNotAvailable { _ = try await api.vneidekyc.acceptEkyc("v1") }
+        await assertNotAvailable { _ = try await api.vneidekyc.rejectEkyc("v1", data: ["k": 1]) }
+        await assertNotAvailable { _ = try await api.vneidekyc.lookupOrganization(data: ["k": 1]) }
+        await assertNotAvailable { _ = try await api.vneidekyc.startOrgVerification(data: ["k": 1]) }
+        await assertNotAvailable { _ = try await api.vneidekyc.getOrganization("v1") }
+        await assertNotAvailable { _ = try await api.vneidekyc.acceptOrganization("v1") }
+        await assertNotAvailable { _ = try await api.vneidekyc.rejectOrganization("v1", data: ["k": 1]) }
+        await assertNotAvailable { _ = try await api.vneidekyc.uploadSignedPdf(data: ["k": 1]) }
+        await assertNotAvailable { _ = try await api.vneidekyc.getSignedPdf("v1") }
+        await assertNotAvailable { _ = try await api.vneidekyc.getClientStatus("v1") }
     }
 
     func testEndpointsWillExpired() async throws {
@@ -1720,44 +1625,15 @@ final class HiTechCloudTests: XCTestCase {
 
     func testEndpointsProxmoxBackup() async throws {
         let api = try client()
-        var request: HTTPRequest
-        _ = try await api.proxmoxBackup.getConnectionInfo("v1")
-        request = await mock.take()
-        XCTAssertEqual(request.method, "GET")
-        XCTAssertEqual(pathOf(request), "/api/service/v1/pbs")
-        _ = try await api.proxmoxBackup.getCredentials("v1")
-        request = await mock.take()
-        XCTAssertEqual(request.method, "GET")
-        XCTAssertEqual(pathOf(request), "/api/service/v1/pbs/credentials")
-        _ = try await api.proxmoxBackup.getUsage("v1")
-        request = await mock.take()
-        XCTAssertEqual(request.method, "GET")
-        XCTAssertEqual(pathOf(request), "/api/service/v1/pbs/usage")
-        _ = try await api.proxmoxBackup.getMetrics("v1")
-        request = await mock.take()
-        XCTAssertEqual(request.method, "GET")
-        XCTAssertEqual(pathOf(request), "/api/service/v1/pbs/metrics")
-        _ = try await api.proxmoxBackup.listSnapshots("v1")
-        request = await mock.take()
-        XCTAssertEqual(request.method, "GET")
-        XCTAssertEqual(pathOf(request), "/api/service/v1/pbs/snapshots")
-        _ = try await api.proxmoxBackup.listGroups("v1")
-        request = await mock.take()
-        XCTAssertEqual(request.method, "GET")
-        XCTAssertEqual(pathOf(request), "/api/service/v1/pbs/groups")
-        _ = try await api.proxmoxBackup.changePassword("v1", data: ["k": 1])
-        request = await mock.take()
-        XCTAssertEqual(request.method, "POST")
-        XCTAssertEqual(pathOf(request), "/api/service/v1/pbs/password")
-        XCTAssertEqual(try bodyOf(request)["k"], 1)
-        _ = try await api.proxmoxBackup.rotateToken("v1")
-        request = await mock.take()
-        XCTAssertEqual(request.method, "POST")
-        XCTAssertEqual(pathOf(request), "/api/service/v1/pbs/token")
-        _ = try await api.proxmoxBackup.revokeToken("v1")
-        request = await mock.take()
-        XCTAssertEqual(request.method, "DELETE")
-        XCTAssertEqual(pathOf(request), "/api/service/v1/pbs/token")
+        await assertNotAvailable { _ = try await api.proxmoxBackup.getConnectionInfo("v1") }
+        await assertNotAvailable { _ = try await api.proxmoxBackup.getCredentials("v1") }
+        await assertNotAvailable { _ = try await api.proxmoxBackup.getUsage("v1") }
+        await assertNotAvailable { _ = try await api.proxmoxBackup.getMetrics("v1") }
+        await assertNotAvailable { _ = try await api.proxmoxBackup.listSnapshots("v1") }
+        await assertNotAvailable { _ = try await api.proxmoxBackup.listGroups("v1") }
+        await assertNotAvailable { _ = try await api.proxmoxBackup.changePassword("v1", data: ["k": 1]) }
+        await assertNotAvailable { _ = try await api.proxmoxBackup.rotateToken("v1") }
+        await assertNotAvailable { _ = try await api.proxmoxBackup.revokeToken("v1") }
     }
 
     func testEndpointsCephS3() async throws {

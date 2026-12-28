@@ -66,4 +66,3 @@ function Get-HCCephS3RotateSecretKey {
     Invoke-HCRequest -Method "POST" -Path "/api/service/{id}/s3/key" -Params $Params
 }
 
-Export-ModuleMember -Function *

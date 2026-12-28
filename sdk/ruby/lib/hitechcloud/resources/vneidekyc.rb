@@ -3,84 +3,116 @@ module HiTechCloud
     class Vneidekyc < Base
 
         # Create eKYC session
+        # @deprecated Not available in the HiTechCloud User API (GET vneidekyc/ekyc/session is not in openapi.json);
+        #   raises EndpointNotAvailableError without sending a request.
         def ekyc_session
-          @http.get("/vneidekyc/ekyc/session")
+          not_available('Vneidekyc#ekyc_session', 'GET vneidekyc/ekyc/session', 'use the client area')
         end
 
         # Get session
-        def get_session(session_hash)
-          @http.get("/vneidekyc/ekyc/session/%{session_hash}" % { session_hash: session_hash })
+        # @deprecated Not available in the HiTechCloud User API (GET vneidekyc/ekyc/session/{session_hash} is not in openapi.json);
+        #   raises EndpointNotAvailableError without sending a request.
+        def get_session(_session_hash)
+          not_available('Vneidekyc#get_session', 'GET vneidekyc/ekyc/session/{session_hash}', 'use the client area')
         end
 
         # List sessions
-        def list_sessions(client_id)
-          @http.get("/vneidekyc/ekyc/list/%{client_id}" % { client_id: client_id })
+        # @deprecated Not available in the HiTechCloud User API (GET vneidekyc/ekyc/list/{client_id} is not in openapi.json);
+        #   raises EndpointNotAvailableError without sending a request.
+        def list_sessions(_client_id)
+          not_available('Vneidekyc#list_sessions', 'GET vneidekyc/ekyc/list/{client_id}', 'use the client area')
         end
 
         # Upload document
-        def upload(session_hash, data)
-          @http.post("/vneidekyc/ekyc/%{session_hash}/upload" % { session_hash: session_hash }, data)
+        # @deprecated Not available in the HiTechCloud User API (POST vneidekyc/ekyc/{session_hash}/upload is not in openapi.json);
+        #   raises EndpointNotAvailableError without sending a request.
+        def upload(_session_hash, _data)
+          not_available('Vneidekyc#upload', 'POST vneidekyc/ekyc/{session_hash}/upload', 'use the client area')
         end
 
         # Submit
-        def submit(session_hash)
-          @http.post("/vneidekyc/ekyc/%{session_hash}/submit" % { session_hash: session_hash })
+        # @deprecated Not available in the HiTechCloud User API (POST vneidekyc/ekyc/{session_hash}/submit is not in openapi.json);
+        #   raises EndpointNotAvailableError without sending a request.
+        def submit(_session_hash)
+          not_available('Vneidekyc#submit', 'POST vneidekyc/ekyc/{session_hash}/submit', 'use the client area')
         end
 
         # Cancel
-        def cancel(session_hash)
-          @http.post("/vneidekyc/ekyc/%{session_hash}/cancel" % { session_hash: session_hash })
+        # @deprecated Not available in the HiTechCloud User API (POST vneidekyc/ekyc/{session_hash}/cancel is not in openapi.json);
+        #   raises EndpointNotAvailableError without sending a request.
+        def cancel(_session_hash)
+          not_available('Vneidekyc#cancel', 'POST vneidekyc/ekyc/{session_hash}/cancel', 'use the client area')
         end
 
         # Accept
-        def accept(session_hash)
-          @http.post("/vneidekyc/ekyc/%{session_hash}/accept" % { session_hash: session_hash })
+        # @deprecated Not available in the HiTechCloud User API (POST vneidekyc/ekyc/{session_hash}/accept is not in openapi.json);
+        #   raises EndpointNotAvailableError without sending a request.
+        def accept(_session_hash)
+          not_available('Vneidekyc#accept', 'POST vneidekyc/ekyc/{session_hash}/accept', 'use the client area')
         end
 
         # Reject
-        def reject(session_hash)
-          @http.post("/vneidekyc/ekyc/%{session_hash}/reject" % { session_hash: session_hash })
+        # @deprecated Not available in the HiTechCloud User API (POST vneidekyc/ekyc/{session_hash}/reject is not in openapi.json);
+        #   raises EndpointNotAvailableError without sending a request.
+        def reject(_session_hash)
+          not_available('Vneidekyc#reject', 'POST vneidekyc/ekyc/{session_hash}/reject', 'use the client area')
         end
 
         # Org lookup
-        def org_lookup(data)
-          @http.post("/vneidekyc/org/lookup", data)
+        # @deprecated Not available in the HiTechCloud User API (POST vneidekyc/org/lookup is not in openapi.json);
+        #   raises EndpointNotAvailableError without sending a request.
+        def org_lookup(_data)
+          not_available('Vneidekyc#org_lookup', 'POST vneidekyc/org/lookup', 'use the client area')
         end
 
         # Start org verification
-        def org_start(data)
-          @http.post("/vneidekyc/org/start", data)
+        # @deprecated Not available in the HiTechCloud User API (POST vneidekyc/org/start is not in openapi.json);
+        #   raises EndpointNotAvailableError without sending a request.
+        def org_start(_data)
+          not_available('Vneidekyc#org_start', 'POST vneidekyc/org/start', 'use the client area')
         end
 
         # Get org session
-        def org_session(org_hash)
-          @http.get("/vneidekyc/org/%{org_hash}" % { org_hash: org_hash })
+        # @deprecated Not available in the HiTechCloud User API (GET vneidekyc/org/{org_hash} is not in openapi.json);
+        #   raises EndpointNotAvailableError without sending a request.
+        def org_session(_org_hash)
+          not_available('Vneidekyc#org_session', 'GET vneidekyc/org/{org_hash}', 'use the client area')
         end
 
         # Accept org
-        def org_accept(org_hash)
-          @http.post("/vneidekyc/org/%{org_hash}/accept" % { org_hash: org_hash })
+        # @deprecated Not available in the HiTechCloud User API (POST vneidekyc/org/{org_hash}/accept is not in openapi.json);
+        #   raises EndpointNotAvailableError without sending a request.
+        def org_accept(_org_hash)
+          not_available('Vneidekyc#org_accept', 'POST vneidekyc/org/{org_hash}/accept', 'use the client area')
         end
 
         # Reject org
-        def org_reject(org_hash)
-          @http.post("/vneidekyc/org/%{org_hash}/reject" % { org_hash: org_hash })
+        # @deprecated Not available in the HiTechCloud User API (POST vneidekyc/org/{org_hash}/reject is not in openapi.json);
+        #   raises EndpointNotAvailableError without sending a request.
+        def org_reject(_org_hash)
+          not_available('Vneidekyc#org_reject', 'POST vneidekyc/org/{org_hash}/reject', 'use the client area')
         end
 
         # Upload PDF
-        def pdf_upload(data)
-          @http.post("/vneidekyc/pdf/upload", data)
+        # @deprecated Not available in the HiTechCloud User API (POST vneidekyc/pdf/upload is not in openapi.json);
+        #   raises EndpointNotAvailableError without sending a request.
+        def pdf_upload(_data)
+          not_available('Vneidekyc#pdf_upload', 'POST vneidekyc/pdf/upload', 'use the client area')
         end
 
         # Get PDF status
-        def pdf_status(pdf_hash)
-          @http.get("/vneidekyc/pdf/%{pdf_hash}" % { pdf_hash: pdf_hash })
+        # @deprecated Not available in the HiTechCloud User API (GET vneidekyc/pdf/{pdf_hash} is not in openapi.json);
+        #   raises EndpointNotAvailableError without sending a request.
+        def pdf_status(_pdf_hash)
+          not_available('Vneidekyc#pdf_status', 'GET vneidekyc/pdf/{pdf_hash}', 'use the client area')
         end
 
         # Get client status
-        def client_status(client_id)
-          @http.get("/vneidekyc/client/%{client_id}/status" % { client_id: client_id })
-      end
+        # @deprecated Not available in the HiTechCloud User API (GET vneidekyc/client/{client_id}/status is not in openapi.json);
+        #   raises EndpointNotAvailableError without sending a request.
+        def client_status(_client_id)
+          not_available('Vneidekyc#client_status', 'GET vneidekyc/client/{client_id}/status', 'use the client area')
+        end
     end
   end
 end

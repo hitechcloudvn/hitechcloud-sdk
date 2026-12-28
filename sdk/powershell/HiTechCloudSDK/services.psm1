@@ -54,4 +54,3 @@ function Get-HCServicesChangeBillingCycle {
     Invoke-HCRequest -Method "POST" -Path "/api/service/{id}/cycle" -Params $Params
 }
 
-Export-ModuleMember -Function *

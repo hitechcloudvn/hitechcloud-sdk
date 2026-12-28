@@ -4,38 +4,38 @@ namespace HiTechCloud.SDK
 type UrlShortenerResource(httpClient: HttpClient) =
 
     /// POST /api/url-shortener/shorten - Shorten a URL
-    member this.Shorten() =
+    member this.Shorten(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/url-shortener/shorten")
+            return! httpClient.RequestAsync("POST", "/api/url-shortener/shorten", defaultArg parameters Map.empty)
         }
 
     /// GET /api/url-shortener/links - List links
-    member this.ListLinks() =
+    member this.ListLinks(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/url-shortener/links")
+            return! httpClient.RequestAsync("GET", "/api/url-shortener/links", defaultArg parameters Map.empty)
         }
 
     /// GET /api/url-shortener/config - Get shortener config
-    member this.GetConfig() =
+    member this.GetConfig(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/url-shortener/config")
+            return! httpClient.RequestAsync("GET", "/api/url-shortener/config", defaultArg parameters Map.empty)
         }
 
     /// GET /api/url-shortener/stats - Get link stats
-    member this.GetStats() =
+    member this.GetStats(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/url-shortener/stats")
+            return! httpClient.RequestAsync("GET", "/api/url-shortener/stats", defaultArg parameters Map.empty)
         }
 
     /// GET /api/url-shortener/links/{id} - Get link details
-    member this.GetLink() =
+    member this.GetLink(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/url-shortener/links/{id}")
+            return! httpClient.RequestAsync("GET", "/api/url-shortener/links/{id}", defaultArg parameters Map.empty)
         }
 
     /// DELETE /api/url-shortener/links/{id} - Delete link
-    member this.DeleteLink() =
+    member this.DeleteLink(?parameters: Map<string, string>) =
         async {
-            return! httpClient.deleteAsync("/api/url-shortener/links/{id}")
+            return! httpClient.RequestAsync("DELETE", "/api/url-shortener/links/{id}", defaultArg parameters Map.empty)
         }
 

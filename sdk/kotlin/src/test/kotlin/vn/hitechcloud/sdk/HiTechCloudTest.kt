@@ -373,7 +373,7 @@ class HiTechCloudTest {
         server.enqueue(json("{}"))
         api.domains.sync("v1", )
         take().let {
-            assertEquals("GET", it.method)
+            assertEquals("POST", it.method)
             assertEquals("/api/domain/v1/sync", it.requestUrl!!.encodedPath)
         }
         server.enqueue(json("{}"))
@@ -413,20 +413,21 @@ class HiTechCloudTest {
         api.domains.getEmailForwarding("v1", )
         take().let {
             assertEquals("GET", it.method)
-            assertEquals("/api/domain/v1/email/forwarding", it.requestUrl!!.encodedPath)
+            assertEquals("/api/domain/v1/emforwarding", it.requestUrl!!.encodedPath)
         }
         server.enqueue(json("{}"))
         api.domains.setEmailForwarding("v1", data = mapOf("k" to 1))
         take().let {
             assertEquals("PUT", it.method)
-            assertEquals("/api/domain/v1/email/forwarding", it.requestUrl!!.encodedPath)
+            assertEquals("/api/domain/v1/emforwarding", it.requestUrl!!.encodedPath)
             assertEquals("1", bodyOf(it)["k"]!!.jsonPrimitive.content)
         }
         server.enqueue(json("{}"))
         api.domains.checkAvailability("v1", )
         take().let {
-            assertEquals("GET", it.method)
-            assertEquals("/api/domain/availability/v1", it.requestUrl!!.encodedPath)
+            assertEquals("POST", it.method)
+            assertEquals("/api/domain/lookup", it.requestUrl!!.encodedPath)
+            assertEquals("v1", bodyOf(it)["name"]!!.jsonPrimitive.content)
         }
         server.enqueue(json("{}"))
         api.domains.listOrders(params = mapOf("q" to "v"))
@@ -526,17 +527,17 @@ class HiTechCloudTest {
         server.enqueue(json("{}"))
         api.dnsManage.createDnssec("v1", data = mapOf("k" to 1))
         take().let {
-            assertEquals("POST", it.method)
+            assertEquals("PUT", it.method)
             assertEquals("/api/domain/v1/dnssec", it.requestUrl!!.encodedPath)
             assertEquals("1", bodyOf(it)["k"]!!.jsonPrimitive.content)
         }
         server.enqueue(json("{}"))
-        api.dnsManage.deleteDnssec("v1", data = mapOf("k" to 1))
+        api.dnsManage.deleteDnssec("v1", data = mapOf("key" to "k 1"))
         take().let {
             assertEquals("DELETE", it.method)
-            assertEquals("/api/domain/v1/dnssec", it.requestUrl!!.encodedPath)
-            assertEquals("1", bodyOf(it)["k"]!!.jsonPrimitive.content)
+            assertEquals("/api/domain/v1/dnssec/k%201", it.requestUrl!!.encodedPath)
         }
+        assertFailsWith<IllegalArgumentException> { api.dnsManage.deleteDnssec("v1") }
     }
 
     @Test
@@ -1010,13 +1011,7 @@ class HiTechCloudTest {
             assertEquals("POST", it.method)
             assertEquals("/api/service/v1/vms/v2/reset", it.requestUrl!!.encodedPath)
         }
-        server.enqueue(json("{}"))
-        api.cloudService.setHostname("v1", "v2", data = mapOf("k" to 1))
-        take().let {
-            assertEquals("POST", it.method)
-            assertEquals("/api/service/v1/vms/v2/hostname", it.requestUrl!!.encodedPath)
-            assertEquals("1", bodyOf(it)["k"]!!.jsonPrimitive.content)
-        }
+        assertFailsWith<EndpointNotAvailableException> { api.cloudService.setHostname("v1", "v2", data = mapOf("k" to 1)) }
         server.enqueue(json("{}"))
         api.cloudService.getIpPool("v1", "v2", )
         take().let {
@@ -1206,7 +1201,7 @@ class HiTechCloudTest {
         server.enqueue(json("{}"))
         api.bareMetal.updateIp("v1", "v2", data = mapOf("k" to 1))
         take().let {
-            assertEquals("PUT", it.method)
+            assertEquals("POST", it.method)
             assertEquals("/api/service/v1/ips/v2", it.requestUrl!!.encodedPath)
             assertEquals("1", bodyOf(it)["k"]!!.jsonPrimitive.content)
         }
@@ -1230,11 +1225,30 @@ class HiTechCloudTest {
             assertEquals("/api/service/v1/status", it.requestUrl!!.encodedPath)
         }
         server.enqueue(json("{}"))
-        api.bareMetal.powerAction("v1", "v2", )
+        api.bareMetal.powerAction("v1", "on")
         take().let {
             assertEquals("POST", it.method)
-            assertEquals("/api/service/v1/power/v2", it.requestUrl!!.encodedPath)
+            assertEquals("/api/service/v1/poweron", it.requestUrl!!.encodedPath)
         }
+        server.enqueue(json("{}"))
+        api.bareMetal.powerAction("v1", "Shutdown")
+        take().let {
+            assertEquals("POST", it.method)
+            assertEquals("/api/service/v1/poweroff", it.requestUrl!!.encodedPath)
+        }
+        server.enqueue(json("{}"))
+        api.bareMetal.powerAction("v1", "restart")
+        take().let {
+            assertEquals("POST", it.method)
+            assertEquals("/api/service/v1/reboot", it.requestUrl!!.encodedPath)
+        }
+        server.enqueue(json("{}"))
+        api.bareMetal.powerAction("v1", "reboot")
+        take().let {
+            assertEquals("POST", it.method)
+            assertEquals("/api/service/v1/reboot", it.requestUrl!!.encodedPath)
+        }
+        assertFailsWith<IllegalArgumentException> { api.bareMetal.powerAction("v1", "v2") }
         server.enqueue(json("{}"))
         api.bareMetal.getServerStock(params = mapOf("q" to "v"))
         take().let {
@@ -1323,7 +1337,7 @@ class HiTechCloudTest {
         api.hosting.getBandwidthGraphs("v1", )
         take().let {
             assertEquals("GET", it.method)
-            assertEquals("/api/service/v1/bandwidth-graphs", it.requestUrl!!.encodedPath)
+            assertEquals("/api/service/v1/bandwidth", it.requestUrl!!.encodedPath)
         }
         server.enqueue(json("{}"))
         api.hosting.getBandwidth("v1", )
@@ -1441,13 +1455,7 @@ class HiTechCloudTest {
             assertEquals("GET", it.method)
             assertEquals("/api/service/v1/vms/v2/ips", it.requestUrl!!.encodedPath)
         }
-        server.enqueue(json("{}"))
-        api.cloudInstance.addIp("v1", "v2", data = mapOf("k" to 1))
-        take().let {
-            assertEquals("POST", it.method)
-            assertEquals("/api/service/v1/vms/v2/ips", it.requestUrl!!.encodedPath)
-            assertEquals("1", bodyOf(it)["k"]!!.jsonPrimitive.content)
-        }
+        assertFailsWith<EndpointNotAvailableException> { api.cloudInstance.addIp("v1", "v2", data = mapOf("k" to 1)) }
         server.enqueue(json("{}"))
         api.cloudInstance.listInterfaces("v1", "v2", )
         take().let {
@@ -1466,69 +1474,22 @@ class HiTechCloudTest {
             assertEquals("GET", it.method)
             assertEquals("/api/service/v1/vms/v2/usage/net", it.requestUrl!!.encodedPath)
         }
-        server.enqueue(json("{}"))
-        api.cloudInstance.getDiskUsage("v1", "v2", )
-        take().let {
-            assertEquals("GET", it.method)
-            assertEquals("/api/service/v1/vms/v2/usage/disk", it.requestUrl!!.encodedPath)
-        }
-        server.enqueue(json("{}"))
-        api.cloudInstance.listStorage("v1", "v2", )
-        take().let {
-            assertEquals("GET", it.method)
-            assertEquals("/api/service/v1/vms/v2/storage", it.requestUrl!!.encodedPath)
-        }
-        server.enqueue(json("{}"))
-        api.cloudInstance.resizeStorage("v1", "v2", "v3", data = mapOf("k" to 1))
-        take().let {
-            assertEquals("PUT", it.method)
-            assertEquals("/api/service/v1/vms/v2/storage/v3", it.requestUrl!!.encodedPath)
-            assertEquals("1", bodyOf(it)["k"]!!.jsonPrimitive.content)
-        }
-        server.enqueue(json("{}"))
-        api.cloudInstance.listImages("v1", )
-        take().let {
-            assertEquals("GET", it.method)
-            assertEquals("/api/service/v1/images", it.requestUrl!!.encodedPath)
-        }
-        server.enqueue(json("{}"))
-        api.cloudInstance.createImage("v1", data = mapOf("k" to 1))
-        take().let {
-            assertEquals("POST", it.method)
-            assertEquals("/api/service/v1/images", it.requestUrl!!.encodedPath)
-            assertEquals("1", bodyOf(it)["k"]!!.jsonPrimitive.content)
-        }
+        assertFailsWith<EndpointNotAvailableException> { api.cloudInstance.getDiskUsage("v1", "v2", ) }
+        assertFailsWith<EndpointNotAvailableException> { api.cloudInstance.listStorage("v1", "v2", ) }
+        assertFailsWith<EndpointNotAvailableException> { api.cloudInstance.resizeStorage("v1", "v2", "v3", data = mapOf("k" to 1)) }
+        assertFailsWith<EndpointNotAvailableException> { api.cloudInstance.listImages("v1", ) }
+        assertFailsWith<EndpointNotAvailableException> { api.cloudInstance.createImage("v1", data = mapOf("k" to 1)) }
         server.enqueue(json("{}"))
         api.cloudInstance.getInterfaceIps("v1", "v2", "v3", )
         take().let {
             assertEquals("GET", it.method)
-            assertEquals("/api/service/v1/vms/v2/interfaces/v3/ips", it.requestUrl!!.encodedPath)
+            assertEquals("/api/service/v1/vms/v2/ips", it.requestUrl!!.encodedPath)
+            assertEquals("v3", it.requestUrl!!.queryParameter("iface"))
         }
-        server.enqueue(json("{}"))
-        api.cloudInstance.deleteIp("v1", "v2", "v3", )
-        take().let {
-            assertEquals("DELETE", it.method)
-            assertEquals("/api/service/v1/vms/v2/ips/v3", it.requestUrl!!.encodedPath)
-        }
-        server.enqueue(json("{}"))
-        api.cloudInstance.getRdns("v1", "v2", )
-        take().let {
-            assertEquals("GET", it.method)
-            assertEquals("/api/service/v1/vms/v2/rdns", it.requestUrl!!.encodedPath)
-        }
-        server.enqueue(json("{}"))
-        api.cloudInstance.setRdns("v1", "v2", data = mapOf("k" to 1))
-        take().let {
-            assertEquals("POST", it.method)
-            assertEquals("/api/service/v1/vms/v2/rdns", it.requestUrl!!.encodedPath)
-            assertEquals("1", bodyOf(it)["k"]!!.jsonPrimitive.content)
-        }
-        server.enqueue(json("{}"))
-        api.cloudInstance.rebuildNetwork("v1", "v2", )
-        take().let {
-            assertEquals("POST", it.method)
-            assertEquals("/api/service/v1/vms/v2/rebuild_network", it.requestUrl!!.encodedPath)
-        }
+        assertFailsWith<EndpointNotAvailableException> { api.cloudInstance.deleteIp("v1", "v2", "v3", ) }
+        assertFailsWith<EndpointNotAvailableException> { api.cloudInstance.getRdns("v1", "v2", ) }
+        assertFailsWith<EndpointNotAvailableException> { api.cloudInstance.setRdns("v1", "v2", data = mapOf("k" to 1)) }
+        assertFailsWith<EndpointNotAvailableException> { api.cloudInstance.rebuildNetwork("v1", "v2", ) }
     }
 
     @Test
@@ -1916,198 +1877,44 @@ class HiTechCloudTest {
     @Test
     fun endpoints_passkeyV2(): Unit = runBlocking {
         val api = client()
-        server.enqueue(json("{}"))
-        api.passkeyV2.getMfaStatus("v1", "v2", )
-        take().let {
-            assertEquals("GET", it.method)
-            assertEquals("/api/passkeyv2/status/v1/v2", it.requestUrl!!.encodedPath)
-        }
-        server.enqueue(json("{}"))
-        api.passkeyV2.listCredentials("v1", "v2", )
-        take().let {
-            assertEquals("GET", it.method)
-            assertEquals("/api/passkeyv2/credentials/v1/v2", it.requestUrl!!.encodedPath)
-        }
-        server.enqueue(json("{}"))
-        api.passkeyV2.deleteCredential("v1", "v2", data = mapOf("k" to 1))
-        take().let {
-            assertEquals("POST", it.method)
-            assertEquals("/api/passkeyv2/credentials/v1/v2/delete", it.requestUrl!!.encodedPath)
-            assertEquals("1", bodyOf(it)["k"]!!.jsonPrimitive.content)
-        }
-        server.enqueue(json("{}"))
-        api.passkeyV2.sendEmailOtp(data = mapOf("k" to 1))
-        take().let {
-            assertEquals("POST", it.method)
-            assertEquals("/api/passkeyv2/email_otp/send", it.requestUrl!!.encodedPath)
-            assertEquals("1", bodyOf(it)["k"]!!.jsonPrimitive.content)
-        }
-        server.enqueue(json("{}"))
-        api.passkeyV2.verifyEmailOtp(data = mapOf("k" to 1))
-        take().let {
-            assertEquals("POST", it.method)
-            assertEquals("/api/passkeyv2/email_otp/verify", it.requestUrl!!.encodedPath)
-            assertEquals("1", bodyOf(it)["k"]!!.jsonPrimitive.content)
-        }
-        server.enqueue(json("{}"))
-        api.passkeyV2.disableMfa("v1", "v2", )
-        take().let {
-            assertEquals("POST", it.method)
-            assertEquals("/api/passkeyv2/disable/v1/v2", it.requestUrl!!.encodedPath)
-        }
+        assertFailsWith<EndpointNotAvailableException> { api.passkeyV2.getMfaStatus("v1", "v2", ) }
+        assertFailsWith<EndpointNotAvailableException> { api.passkeyV2.listCredentials("v1", "v2", ) }
+        assertFailsWith<EndpointNotAvailableException> { api.passkeyV2.deleteCredential("v1", "v2", data = mapOf("k" to 1)) }
+        assertFailsWith<EndpointNotAvailableException> { api.passkeyV2.sendEmailOtp(data = mapOf("k" to 1)) }
+        assertFailsWith<EndpointNotAvailableException> { api.passkeyV2.verifyEmailOtp(data = mapOf("k" to 1)) }
+        assertFailsWith<EndpointNotAvailableException> { api.passkeyV2.disableMfa("v1", "v2", ) }
     }
 
     @Test
     fun endpoints_emailMfaV2(): Unit = runBlocking {
         val api = client()
-        server.enqueue(json("{}"))
-        api.emailMfaV2.getMfaStatus("v1", "v2", )
-        take().let {
-            assertEquals("GET", it.method)
-            assertEquals("/api/email_mfa_v2/status/v1/v2", it.requestUrl!!.encodedPath)
-        }
-        server.enqueue(json("{}"))
-        api.emailMfaV2.sendCode(data = mapOf("k" to 1))
-        take().let {
-            assertEquals("POST", it.method)
-            assertEquals("/api/email_mfa_v2/send", it.requestUrl!!.encodedPath)
-            assertEquals("1", bodyOf(it)["k"]!!.jsonPrimitive.content)
-        }
-        server.enqueue(json("{}"))
-        api.emailMfaV2.verifyCode(data = mapOf("k" to 1))
-        take().let {
-            assertEquals("POST", it.method)
-            assertEquals("/api/email_mfa_v2/verify", it.requestUrl!!.encodedPath)
-            assertEquals("1", bodyOf(it)["k"]!!.jsonPrimitive.content)
-        }
-        server.enqueue(json("{}"))
-        api.emailMfaV2.listActiveCodes("v1", "v2", )
-        take().let {
-            assertEquals("GET", it.method)
-            assertEquals("/api/email_mfa_v2/list/v1/v2", it.requestUrl!!.encodedPath)
-        }
-        server.enqueue(json("{}"))
-        api.emailMfaV2.revokeAllCodes(data = mapOf("k" to 1))
-        take().let {
-            assertEquals("POST", it.method)
-            assertEquals("/api/email_mfa_v2/revokeall", it.requestUrl!!.encodedPath)
-            assertEquals("1", bodyOf(it)["k"]!!.jsonPrimitive.content)
-        }
-        server.enqueue(json("{}"))
-        api.emailMfaV2.disableMfa()
-        take().let {
-            assertEquals("POST", it.method)
-            assertEquals("/api/email_mfa_v2/disable", it.requestUrl!!.encodedPath)
-        }
+        assertFailsWith<EndpointNotAvailableException> { api.emailMfaV2.getMfaStatus("v1", "v2", ) }
+        assertFailsWith<EndpointNotAvailableException> { api.emailMfaV2.sendCode(data = mapOf("k" to 1)) }
+        assertFailsWith<EndpointNotAvailableException> { api.emailMfaV2.verifyCode(data = mapOf("k" to 1)) }
+        assertFailsWith<EndpointNotAvailableException> { api.emailMfaV2.listActiveCodes("v1", "v2", ) }
+        assertFailsWith<EndpointNotAvailableException> { api.emailMfaV2.revokeAllCodes(data = mapOf("k" to 1)) }
+        assertFailsWith<EndpointNotAvailableException> { api.emailMfaV2.disableMfa() }
     }
 
     @Test
     fun endpoints_vneidekyc(): Unit = runBlocking {
         val api = client()
-        server.enqueue(json("{}"))
-        api.vneidekyc.startPersonalEkyc(params = mapOf("q" to "v"))
-        take().let {
-            assertEquals("GET", it.method)
-            assertEquals("/api/vneidekyc/ekyc/session", it.requestUrl!!.encodedPath)
-            assertEquals("v", it.requestUrl!!.queryParameter("q"))
-        }
-        server.enqueue(json("{}"))
-        api.vneidekyc.getEkycSession("v1", )
-        take().let {
-            assertEquals("GET", it.method)
-            assertEquals("/api/vneidekyc/ekyc/session/v1", it.requestUrl!!.encodedPath)
-        }
-        server.enqueue(json("{}"))
-        api.vneidekyc.listClientSessions("v1", )
-        take().let {
-            assertEquals("GET", it.method)
-            assertEquals("/api/vneidekyc/ekyc/list/v1", it.requestUrl!!.encodedPath)
-        }
-        server.enqueue(json("{}"))
-        api.vneidekyc.uploadFile("v1", data = mapOf("k" to 1))
-        take().let {
-            assertEquals("POST", it.method)
-            assertEquals("/api/vneidekyc/ekyc/v1/upload", it.requestUrl!!.encodedPath)
-            assertEquals("1", bodyOf(it)["k"]!!.jsonPrimitive.content)
-        }
-        server.enqueue(json("{}"))
-        api.vneidekyc.submitEkyc("v1", data = mapOf("k" to 1))
-        take().let {
-            assertEquals("POST", it.method)
-            assertEquals("/api/vneidekyc/ekyc/v1/submit", it.requestUrl!!.encodedPath)
-            assertEquals("1", bodyOf(it)["k"]!!.jsonPrimitive.content)
-        }
-        server.enqueue(json("{}"))
-        api.vneidekyc.cancelSession("v1", )
-        take().let {
-            assertEquals("POST", it.method)
-            assertEquals("/api/vneidekyc/ekyc/v1/cancel", it.requestUrl!!.encodedPath)
-        }
-        server.enqueue(json("{}"))
-        api.vneidekyc.acceptEkyc("v1", )
-        take().let {
-            assertEquals("POST", it.method)
-            assertEquals("/api/vneidekyc/ekyc/v1/accept", it.requestUrl!!.encodedPath)
-        }
-        server.enqueue(json("{}"))
-        api.vneidekyc.rejectEkyc("v1", data = mapOf("k" to 1))
-        take().let {
-            assertEquals("POST", it.method)
-            assertEquals("/api/vneidekyc/ekyc/v1/reject", it.requestUrl!!.encodedPath)
-            assertEquals("1", bodyOf(it)["k"]!!.jsonPrimitive.content)
-        }
-        server.enqueue(json("{}"))
-        api.vneidekyc.lookupOrganization(data = mapOf("k" to 1))
-        take().let {
-            assertEquals("POST", it.method)
-            assertEquals("/api/vneidekyc/org/lookup", it.requestUrl!!.encodedPath)
-            assertEquals("1", bodyOf(it)["k"]!!.jsonPrimitive.content)
-        }
-        server.enqueue(json("{}"))
-        api.vneidekyc.startOrgVerification(data = mapOf("k" to 1))
-        take().let {
-            assertEquals("POST", it.method)
-            assertEquals("/api/vneidekyc/org/start", it.requestUrl!!.encodedPath)
-            assertEquals("1", bodyOf(it)["k"]!!.jsonPrimitive.content)
-        }
-        server.enqueue(json("{}"))
-        api.vneidekyc.getOrganization("v1", )
-        take().let {
-            assertEquals("GET", it.method)
-            assertEquals("/api/vneidekyc/org/v1", it.requestUrl!!.encodedPath)
-        }
-        server.enqueue(json("{}"))
-        api.vneidekyc.acceptOrganization("v1", )
-        take().let {
-            assertEquals("POST", it.method)
-            assertEquals("/api/vneidekyc/org/v1/accept", it.requestUrl!!.encodedPath)
-        }
-        server.enqueue(json("{}"))
-        api.vneidekyc.rejectOrganization("v1", data = mapOf("k" to 1))
-        take().let {
-            assertEquals("POST", it.method)
-            assertEquals("/api/vneidekyc/org/v1/reject", it.requestUrl!!.encodedPath)
-            assertEquals("1", bodyOf(it)["k"]!!.jsonPrimitive.content)
-        }
-        server.enqueue(json("{}"))
-        api.vneidekyc.uploadSignedPdf(data = mapOf("k" to 1))
-        take().let {
-            assertEquals("POST", it.method)
-            assertEquals("/api/vneidekyc/pdf/upload", it.requestUrl!!.encodedPath)
-            assertEquals("1", bodyOf(it)["k"]!!.jsonPrimitive.content)
-        }
-        server.enqueue(json("{}"))
-        api.vneidekyc.getSignedPdf("v1", )
-        take().let {
-            assertEquals("GET", it.method)
-            assertEquals("/api/vneidekyc/pdf/v1", it.requestUrl!!.encodedPath)
-        }
-        server.enqueue(json("{}"))
-        api.vneidekyc.getClientStatus("v1", )
-        take().let {
-            assertEquals("GET", it.method)
-            assertEquals("/api/vneidekyc/client/v1/status", it.requestUrl!!.encodedPath)
-        }
+        assertFailsWith<EndpointNotAvailableException> { api.vneidekyc.startPersonalEkyc(params = mapOf("q" to "v")) }
+        assertFailsWith<EndpointNotAvailableException> { api.vneidekyc.getEkycSession("v1", ) }
+        assertFailsWith<EndpointNotAvailableException> { api.vneidekyc.listClientSessions("v1", ) }
+        assertFailsWith<EndpointNotAvailableException> { api.vneidekyc.uploadFile("v1", data = mapOf("k" to 1)) }
+        assertFailsWith<EndpointNotAvailableException> { api.vneidekyc.submitEkyc("v1", data = mapOf("k" to 1)) }
+        assertFailsWith<EndpointNotAvailableException> { api.vneidekyc.cancelSession("v1", ) }
+        assertFailsWith<EndpointNotAvailableException> { api.vneidekyc.acceptEkyc("v1", ) }
+        assertFailsWith<EndpointNotAvailableException> { api.vneidekyc.rejectEkyc("v1", data = mapOf("k" to 1)) }
+        assertFailsWith<EndpointNotAvailableException> { api.vneidekyc.lookupOrganization(data = mapOf("k" to 1)) }
+        assertFailsWith<EndpointNotAvailableException> { api.vneidekyc.startOrgVerification(data = mapOf("k" to 1)) }
+        assertFailsWith<EndpointNotAvailableException> { api.vneidekyc.getOrganization("v1", ) }
+        assertFailsWith<EndpointNotAvailableException> { api.vneidekyc.acceptOrganization("v1", ) }
+        assertFailsWith<EndpointNotAvailableException> { api.vneidekyc.rejectOrganization("v1", data = mapOf("k" to 1)) }
+        assertFailsWith<EndpointNotAvailableException> { api.vneidekyc.uploadSignedPdf(data = mapOf("k" to 1)) }
+        assertFailsWith<EndpointNotAvailableException> { api.vneidekyc.getSignedPdf("v1", ) }
+        assertFailsWith<EndpointNotAvailableException> { api.vneidekyc.getClientStatus("v1", ) }
     }
 
     @Test
@@ -2223,61 +2030,15 @@ class HiTechCloudTest {
     @Test
     fun endpoints_proxmoxBackup(): Unit = runBlocking {
         val api = client()
-        server.enqueue(json("{}"))
-        api.proxmoxBackup.getConnectionInfo("v1", )
-        take().let {
-            assertEquals("GET", it.method)
-            assertEquals("/api/service/v1/pbs", it.requestUrl!!.encodedPath)
-        }
-        server.enqueue(json("{}"))
-        api.proxmoxBackup.getCredentials("v1", )
-        take().let {
-            assertEquals("GET", it.method)
-            assertEquals("/api/service/v1/pbs/credentials", it.requestUrl!!.encodedPath)
-        }
-        server.enqueue(json("{}"))
-        api.proxmoxBackup.getUsage("v1", )
-        take().let {
-            assertEquals("GET", it.method)
-            assertEquals("/api/service/v1/pbs/usage", it.requestUrl!!.encodedPath)
-        }
-        server.enqueue(json("{}"))
-        api.proxmoxBackup.getMetrics("v1", )
-        take().let {
-            assertEquals("GET", it.method)
-            assertEquals("/api/service/v1/pbs/metrics", it.requestUrl!!.encodedPath)
-        }
-        server.enqueue(json("{}"))
-        api.proxmoxBackup.listSnapshots("v1", )
-        take().let {
-            assertEquals("GET", it.method)
-            assertEquals("/api/service/v1/pbs/snapshots", it.requestUrl!!.encodedPath)
-        }
-        server.enqueue(json("{}"))
-        api.proxmoxBackup.listGroups("v1", )
-        take().let {
-            assertEquals("GET", it.method)
-            assertEquals("/api/service/v1/pbs/groups", it.requestUrl!!.encodedPath)
-        }
-        server.enqueue(json("{}"))
-        api.proxmoxBackup.changePassword("v1", data = mapOf("k" to 1))
-        take().let {
-            assertEquals("POST", it.method)
-            assertEquals("/api/service/v1/pbs/password", it.requestUrl!!.encodedPath)
-            assertEquals("1", bodyOf(it)["k"]!!.jsonPrimitive.content)
-        }
-        server.enqueue(json("{}"))
-        api.proxmoxBackup.rotateToken("v1", )
-        take().let {
-            assertEquals("POST", it.method)
-            assertEquals("/api/service/v1/pbs/token", it.requestUrl!!.encodedPath)
-        }
-        server.enqueue(json("{}"))
-        api.proxmoxBackup.revokeToken("v1", )
-        take().let {
-            assertEquals("DELETE", it.method)
-            assertEquals("/api/service/v1/pbs/token", it.requestUrl!!.encodedPath)
-        }
+        assertFailsWith<EndpointNotAvailableException> { api.proxmoxBackup.getConnectionInfo("v1", ) }
+        assertFailsWith<EndpointNotAvailableException> { api.proxmoxBackup.getCredentials("v1", ) }
+        assertFailsWith<EndpointNotAvailableException> { api.proxmoxBackup.getUsage("v1", ) }
+        assertFailsWith<EndpointNotAvailableException> { api.proxmoxBackup.getMetrics("v1", ) }
+        assertFailsWith<EndpointNotAvailableException> { api.proxmoxBackup.listSnapshots("v1", ) }
+        assertFailsWith<EndpointNotAvailableException> { api.proxmoxBackup.listGroups("v1", ) }
+        assertFailsWith<EndpointNotAvailableException> { api.proxmoxBackup.changePassword("v1", data = mapOf("k" to 1)) }
+        assertFailsWith<EndpointNotAvailableException> { api.proxmoxBackup.rotateToken("v1", ) }
+        assertFailsWith<EndpointNotAvailableException> { api.proxmoxBackup.revokeToken("v1", ) }
     }
 
     @Test

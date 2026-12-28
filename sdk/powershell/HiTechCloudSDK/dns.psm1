@@ -48,4 +48,3 @@ function Get-HCDnsDeleteRecord {
     Invoke-HCRequest -Method "DELETE" -Path "/api/service/{service_id}/dns/{zone_id}/records/{record_id}" -Params $Params
 }
 
-Export-ModuleMember -Function *

@@ -9,7 +9,7 @@ Typed (`py.typed`), Python 3.10+, depends only on `requests`.
 ## Installation
 
 ```bash
-pip install hitechcloud-sdk
+pip install "hitechcloud-sdk @ git+https://github.com/hitechcloudvn/hitechcloud-sdk@v2.3.0#subdirectory=sdk/python"
 ```
 
 ## Base URL
@@ -70,6 +70,8 @@ except HiTechCloudError as e:
 ```
 
 `429` is retried for every method and `502`/`503`/`504`/network errors only for `GET`/`HEAD`, honouring `Retry-After` (else exponential backoff with jitter), at most `maxRetries` times and never waiting longer than the retry-delay cap.
+
+Methods whose endpoint is not part of the User API (`openapi.json`): every `ProxmoxBackup`, `EmailMfaV2`, `PasskeyV2` and `VNeIdeKyc` method, and on `CloudInstance` the disk usage, storage, images, add/delete IP, VM rDNS and rebuild-network calls plus `CloudService` VM hostname, are deprecated since 2.3.0: they send no request and fail with `hitechcloud.EndpointNotAvailableError` (a `HiTechCloudError`). See the CHANGELOG for the calls that moved to the spec path (domain sync, email forwarding, availability, DNSSEC, power actions, bandwidth, IP edit).
 
 ## Options
 

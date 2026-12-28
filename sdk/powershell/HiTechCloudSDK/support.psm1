@@ -78,4 +78,3 @@ function Get-HCSupportGetKnowledgebaseArticle {
     Invoke-HCRequest -Method "GET" -Path "/api/knowledgebase/article/{article_id}" -Params $Params
 }
 
-Export-ModuleMember -Function *

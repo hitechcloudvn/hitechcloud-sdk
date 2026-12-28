@@ -28,9 +28,9 @@ whois-lookup() {
     hc_get "/api/whoislookup/{domain}" "$@"
 }
 
-# GET /api/domain/availability/{domain} - Check domain availability
+# POST /api/domain/lookup (pass name) - Check domain availability
 check-availability() {
-    hc_get "/api/domain/availability/{domain}" "$@"
+    hc_post "/api/domain/lookup" "$@"
 }
 
 # GET /api/domain/{id}/ns - Get domain nameservers
@@ -48,9 +48,9 @@ get-epp-code() {
     hc_get "/api/domain/{id}/epp" "$@"
 }
 
-# GET /api/domain/{id}/sync - Synchronize domain
+# POST /api/domain/{id}/sync - Synchronize domain
 sync() {
-    hc_get "/api/domain/{id}/sync" "$@"
+    hc_post "/api/domain/{id}/sync" "$@"
 }
 
 # GET /api/domain/{id}/reglock - Get domain lock status
@@ -78,14 +78,14 @@ update-contact() {
     hc_put "/api/domain/{id}/contact" "$@"
 }
 
-# GET /api/domain/{id}/email/forwarding - Get email forwarding
+# GET /api/domain/{id}/emforwarding - Get email forwarding
 get-email-forwarding() {
-    hc_get "/api/domain/{id}/email/forwarding" "$@"
+    hc_get "/api/domain/{id}/emforwarding" "$@"
 }
 
-# PUT /api/domain/{id}/email/forwarding - Update email forwarding
+# PUT /api/domain/{id}/emforwarding - Update email forwarding
 update-email-forwarding() {
-    hc_put "/api/domain/{id}/email/forwarding" "$@"
+    hc_put "/api/domain/{id}/emforwarding" "$@"
 }
 
 # GET /api/domain/order - List available TLDs

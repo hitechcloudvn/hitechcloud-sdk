@@ -18,9 +18,9 @@ export class HostingResource extends BaseResource {
     return this.t.request("GET", `/service/${seg(serviceId)}/status`);
   }
 
-  /** GET /service/{id}/bandwidth-graphs - Get bandwidth graphs */
+  /** GET /service/{id}/bandwidth - Get bandwidth graphs */
   getBandwidthGraphs(serviceId: PathParam): Promise<JsonObject> {
-    return this.t.request("GET", `/service/${seg(serviceId)}/bandwidth-graphs`);
+    return this.t.request("GET", `/service/${seg(serviceId)}/bandwidth`);
   }
 
   /** GET /service/{id}/bandwidth - Get bandwidth */

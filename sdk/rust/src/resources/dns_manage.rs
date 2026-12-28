@@ -7,8 +7,8 @@ use reqwest::Method;
 use serde::Serialize;
 use serde_json::Value;
 
-use crate::transport::Transport;
-use crate::Result;
+use crate::transport::{segment, Transport};
+use crate::{Error, Result};
 
 /// DNS Manage: domain DNS records, DNSSEC, nameserver registration (`client.dns_manage`).
 #[derive(Clone)]
@@ -143,7 +143,7 @@ impl DnsManageResource {
 
     /// Create DNSSEC record.
     ///
-    /// `POST /domain/{domain_id}/dnssec`
+    /// `PUT /domain/{domain_id}/dnssec`
     pub async fn create_dnssec(
         &self,
         domain_id: i64,
@@ -151,7 +151,7 @@ impl DnsManageResource {
     ) -> Result<Value> {
         self.t
             .call(
-                Method::POST,
+                Method::PUT,
                 &format!("/domain/{domain_id}/dnssec"),
                 Some(serde_json::to_value(data)?),
                 &[],
@@ -161,17 +161,30 @@ impl DnsManageResource {
 
     /// Delete DNSSEC record.
     ///
-    /// `DELETE /domain/{domain_id}/dnssec`
+    /// `DELETE /domain/{domain_id}/dnssec/{key}`; the key is `data.key` (or `data.id`).
     pub async fn delete_dnssec(
         &self,
         domain_id: i64,
         data: &(impl Serialize + ?Sized),
     ) -> Result<Value> {
+        let data = serde_json::to_value(data)?;
+        let key = ["key", "id"]
+            .iter()
+            .filter_map(|k| data.get(*k))
+            .find_map(|v| match v {
+                Value::String(s) if !s.is_empty() => Some(s.clone()),
+                Value::Number(n) => Some(n.to_string()),
+                _ => None,
+            })
+            .ok_or_else(|| {
+                Error::InvalidArgument("DnsManage::delete_dnssec: data.key is required".into())
+            })?;
+        let key = segment(&key);
         self.t
             .call(
                 Method::DELETE,
-                &format!("/domain/{domain_id}/dnssec"),
-                Some(serde_json::to_value(data)?),
+                &format!("/domain/{domain_id}/dnssec/{key}"),
+                None,
                 &[],
             )
             .await

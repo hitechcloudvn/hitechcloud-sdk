@@ -94,10 +94,11 @@ class CloudInstance extends BaseResource
 
     /**
      * Add IP
+     * @deprecated Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.
      */
     public function addIp(int $serviceId, int $vmId, array $data): array
     {
-        return $this->http->post('/service/' . $serviceId . '/vms/' . $vmId . '/ips', $data);
+        return $this->notAvailable('CloudInstance::addIp', 'POST service/{id}/vms/{vmid}/ips', 'IPs are listed with CloudInstance::listIps; add/remove them in the client area');
     }
 
     /**
@@ -126,42 +127,47 @@ class CloudInstance extends BaseResource
 
     /**
      * Get disk usage
+     * @deprecated Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.
      */
     public function getDiskUsage(int $serviceId, int $vmId): array
     {
-        return $this->http->get('/service/' . $serviceId . '/vms/' . $vmId . '/usage/disk');
+        return $this->notAvailable('CloudInstance::getDiskUsage', 'GET service/{id}/vms/{vmid}/usage/disk', 'use the client area');
     }
 
     /**
      * List storage
+     * @deprecated Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.
      */
     public function listStorage(int $serviceId, int $vmId): array
     {
-        return $this->http->get('/service/' . $serviceId . '/vms/' . $vmId . '/storage');
+        return $this->notAvailable('CloudInstance::listStorage', 'GET service/{id}/vms/{vmid}/storage', 'use the client area');
     }
 
     /**
      * Resize storage
+     * @deprecated Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.
      */
     public function resizeStorage(int $serviceId, int $vmId, int $diskId, array $data): array
     {
-        return $this->http->put('/service/' . $serviceId . '/vms/' . $vmId . '/storage/' . $diskId, $data);
+        return $this->notAvailable('CloudInstance::resizeStorage', 'PUT service/{id}/vms/{vmid}/storage/{disk_id}', 'use the client area');
     }
 
     /**
      * List images
+     * @deprecated Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.
      */
     public function listImages(int $serviceId): array
     {
-        return $this->http->get('/service/' . $serviceId . '/images');
+        return $this->notAvailable('CloudInstance::listImages', 'GET service/{id}/images', 'use the client area');
     }
 
     /**
      * Create image
+     * @deprecated Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.
      */
     public function createImage(int $serviceId, array $data): array
     {
-        return $this->http->post('/service/' . $serviceId . '/images', $data);
+        return $this->notAvailable('CloudInstance::createImage', 'POST service/{id}/images', 'use the client area');
     }
 
     /**
@@ -169,39 +175,43 @@ class CloudInstance extends BaseResource
      */
     public function getInterfaceIps(int $serviceId, int $vmId, string $iface): array
     {
-        return $this->http->get('/service/' . $serviceId . '/vms/' . $vmId . '/interfaces/' . $iface . '/ips');
+        return $this->http->get('/service/' . $serviceId . '/vms/' . $vmId . '/ips', ['iface' => $iface]);
     }
 
     /**
      * Delete IP
+     * @deprecated Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.
      */
     public function deleteIp(int $serviceId, int $vmId, int $ipId): array
     {
-        return $this->http->delete('/service/' . $serviceId . '/vms/' . $vmId . '/ips/' . $ipId);
+        return $this->notAvailable('CloudInstance::deleteIp', 'DELETE service/{id}/vms/{vmid}/ips/{ip_id}', 'IPs are listed with CloudInstance::listIps; add/remove them in the client area');
     }
 
     /**
      * Get rDNS
+     * @deprecated Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.
      */
     public function getRdns(int $serviceId, int $vmId): array
     {
-        return $this->http->get('/service/' . $serviceId . '/vms/' . $vmId . '/rdns');
+        return $this->notAvailable('CloudInstance::getRdns', 'GET service/{id}/vms/{vmid}/rdns', 'use NetworkServices::getRdns/setRdns (service/{id}/rdns)');
     }
 
     /**
      * Set rDNS
+     * @deprecated Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.
      */
     public function setRdns(int $serviceId, int $vmId, array $data): array
     {
-        return $this->http->post('/service/' . $serviceId . '/vms/' . $vmId . '/rdns', $data);
+        return $this->notAvailable('CloudInstance::setRdns', 'POST service/{id}/vms/{vmid}/rdns', 'use NetworkServices::getRdns/setRdns (service/{id}/rdns)');
     }
 
     /**
      * Rebuild network
+     * @deprecated Not available in the HiTechCloud User API; always throws EndpointNotAvailableException.
      */
     public function rebuildNetwork(int $serviceId, int $vmId): array
     {
-        return $this->http->post('/service/' . $serviceId . '/vms/' . $vmId . '/rebuild_network');
+        return $this->notAvailable('CloudInstance::rebuildNetwork', 'POST service/{id}/vms/{vmid}/rebuild_network', 'use the client area');
     }
 
 }

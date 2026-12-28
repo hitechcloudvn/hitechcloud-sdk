@@ -7,8 +7,8 @@
 ```java
 <dependency>
     <groupId>vn.hitechcloud</groupId>
-    <artifactId>sdk</artifactId>
-    <version>1.0.0</version>
+    <artifactId>hitechcloud-sdk</artifactId>
+    <version>2.3.0</version> <!-- GitHub Packages: https://maven.pkg.github.com/hitechcloudvn/hitechcloud-sdk -->
 </dependency>
 ```
 

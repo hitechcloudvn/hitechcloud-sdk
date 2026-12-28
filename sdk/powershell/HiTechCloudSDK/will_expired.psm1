@@ -60,4 +60,3 @@ function Get-HCWillExpiredSetAutorenew {
     Invoke-HCRequest -Method "PUT" -Path "/api/willexpired/{type}/{id}/autorenew" -Params $Params
 }
 
-Export-ModuleMember -Function *

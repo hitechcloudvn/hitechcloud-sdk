@@ -2,7 +2,26 @@
 
 # HiTechCloud hitechcloud-sdk — Julia SDK
 
-> **Trạng thái:** Dự kiến — hoan nghênh đóng góp!
+> **Trạng thái:** v1 (cộng đồng duy trì, chưa kiểm thử trong CI). Phiên bản 2.3.0. Dùng cho production nên chọn
+> SDK v2 (Go, Python, Node.js, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart) trong [README chính](../../README.vi.md).
+
+### Tham số đường dẫn, môi trường, endpoint không có (2.3.0)
+
+Đường dẫn có placeholder như `{id}`, `{vmid}`. Truyền chúng thành tham số có tên của lời gọi; SDK điền vào
+đường dẫn (thiếu thì báo lỗi phía client, không gửi request), các tham số còn lại thành query string
+(GET/DELETE) hoặc thân JSON (POST/PUT). Base URL: `https://api.hitechcloud.vn` (production) và
+`https://ote.hitechcloud.vn` (môi trường thử OTE).
+
+```julia
+using HiTechCloud
+client = Client(; token = "your-token", base_url = HiTechCloud.BASE_URL_PRODUCTION)  # or BASE_URL_OTE
+HiTechCloud.get(client.services; id = 123)
+```
+
+Lệnh nguồn nhận `poweron`, `poweroff`, `reboot` (bí danh on/start, off/stop/shutdown, restart/reset).
+Các phương thức có endpoint không thuộc HiTechCloud User API (`proxmoxBackup`, `emailMfaV2`, `passkeyV2`,
+`vneidekyc`, và các lời gọi disk-usage, storage, images, thêm/xoá IP, rDNS VM, rebuild-network, hostname VM)
+báo lỗi "not available in the HiTechCloud User API" và không gửi request.
 
 ## Cài đặt
 

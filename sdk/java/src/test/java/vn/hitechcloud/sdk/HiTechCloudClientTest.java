@@ -21,7 +21,7 @@ class HiTechCloudClientTest {
     private final Deque<String[]> replies = new ArrayDeque<>();
     private final List<String[]> calls = new ArrayList<>();
 
-    /** reply = {status, body, retryAfter-or-null}; call = {method, path?query, authorization, user-agent}. */
+    /** reply = {status, body, retryAfter-or-null}; call = {method, path?query, authorization, user-agent, body}. */
     private String start() throws IOException {
         server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
         server.createContext("/", exchange -> {
@@ -31,6 +31,7 @@ class HiTechCloudClientTest {
                 exchange.getRequestURI().getPath() + (q == null ? "" : "?" + q),
                 String.valueOf(exchange.getRequestHeaders().getFirst("Authorization")),
                 exchange.getRequestHeaders().getFirst("User-Agent"),
+                new String(exchange.getRequestBody().readAllBytes(), StandardCharsets.UTF_8),
             });
             String[] r = replies.poll();
             if (r == null) r = new String[] {"500", "{}", null};
@@ -119,5 +120,69 @@ class HiTechCloudClientTest {
     void exceptionHierarchy() {
         assertTrue(HiTechCloudException.class.isAssignableFrom(AuthenticationException.class));
         assertTrue(AuthenticationException.class.isAssignableFrom(TwoFactorRequiredException.class));
+    }
+
+    private HiTechCloudClient okClient(int n) throws Exception {
+        String base = start();
+        for (int i = 0; i < n; i++) replies.add(new String[] {"200", "{\"success\":true}", null});
+        return new HiTechCloudClient("hbuat_x", base, 5, 0);
+    }
+
+    @Test
+    void remappedEndpointsFollowTheSpec() throws Exception {
+        HiTechCloudClient c = okClient(13);
+        c.domains().syncDomain(7);
+        c.domains().emailForwarding(7);
+        c.domains().updateEmailForwarding(7, Map.of("from", "a@x.vn", "to", "b@y.vn"));
+        c.domains().availability("example.vn");
+        c.dnsManage().createDnssec(7, Map.of("flags", "257"));
+        c.dnsManage().deleteDnssec(7, "k1");
+        c.bareMetal().updateIp(5, "10", Map.of("domain", "h.example.vn"));
+        c.bareMetal().power(5, "on", null);
+        c.bareMetal().power(5, "SHUTDOWN", null);
+        c.bareMetal().power(5, "restart", null);
+        c.hosting().bandwidthGraphs(5);
+        c.cloudInstance().interfaceIps(5, 9, "eth0");
+        c.aiFactory().updateTemplate(5, 3, Map.of("name", "t"));
+        String[][] want = {
+            {"POST", "/api/domain/7/sync"},
+            {"GET", "/api/domain/7/emforwarding"},
+            {"PUT", "/api/domain/7/emforwarding"},
+            {"POST", "/api/domain/lookup"},
+            {"PUT", "/api/domain/7/dnssec"},
+            {"DELETE", "/api/domain/7/dnssec/k1"},
+            {"POST", "/api/service/5/ips/10"},
+            {"POST", "/api/service/5/poweron"},
+            {"POST", "/api/service/5/poweroff"},
+            {"POST", "/api/service/5/reboot"},
+            {"GET", "/api/service/5/bandwidth"},
+            {"GET", "/api/service/5/vms/9/ips?iface=eth0"},
+            {"POST", "/api/service/5/templates/3/update"},
+        };
+        assertEquals(want.length, calls.size());
+        for (int i = 0; i < want.length; i++) {
+            assertEquals(want[i][0], calls.get(i)[0], want[i][1]);
+            assertEquals(want[i][1], calls.get(i)[1]);
+        }
+        assertTrue(calls.get(3)[4].contains("\"name\":\"example.vn\""), calls.get(3)[4]);
+    }
+
+    @Test
+    @SuppressWarnings("deprecation")
+    void unavailableEndpointsThrowWithoutRequest() throws Exception {
+        HiTechCloudClient c = okClient(0);
+        EndpointNotAvailableException e = assertThrows(EndpointNotAvailableException.class, () -> c.proxmoxBackup().pbs(5));
+        assertTrue(e.getMessage().contains("not available in the HiTechCloud User API"), e.getMessage());
+        assertThrows(EndpointNotAvailableException.class, () -> c.cloudInstance().diskUsage(5, 9));
+        assertThrows(EndpointNotAvailableException.class, () -> c.cloudInstance().setVmRdns(5, 9, Map.of()));
+        assertThrows(EndpointNotAvailableException.class, () -> c.cloudInstance().addVmIp(5, 9, Map.of()));
+        assertThrows(EndpointNotAvailableException.class, () -> c.cloudService().setHostname(5, 9, Map.of()));
+        assertThrows(EndpointNotAvailableException.class, () -> c.emailMfaV2().send(Map.of()));
+        assertThrows(EndpointNotAvailableException.class, () -> c.passkeyV2().status("client", 1));
+        assertThrows(EndpointNotAvailableException.class, () -> c.vneidekyc().clientStatus(1));
+        assertTrue(HiTechCloudException.class.isAssignableFrom(EndpointNotAvailableException.class));
+        assertThrows(IllegalArgumentException.class, () -> c.bareMetal().power(5, "explode", null));
+        assertThrows(IllegalArgumentException.class, () -> c.dnsManage().deleteDnssec(7));
+        assertEquals(0, calls.size());
     }
 }

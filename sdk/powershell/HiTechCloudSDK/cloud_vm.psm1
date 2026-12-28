@@ -54,4 +54,3 @@ function Get-HCCloudVmEnablePxe {
     Invoke-HCRequest -Method "POST" -Path "/api/service/{id}/vms/{vmid}/tuntap" -Params $Params
 }
 
-Export-ModuleMember -Function *

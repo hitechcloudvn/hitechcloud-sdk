@@ -5,7 +5,7 @@
 #' @param max_retries Max retries
 #' @return Client object
 #' @export
-Client <- function(base_url = "https://api.hitechcloud.vn", token = NULL, timeout = 30, max_retries = 3) {
+Client <- function(base_url = HC_BASE_URL_PRODUCTION, token = NULL, timeout = 30, max_retries = 3) {
   http <- HttpClient(base_url, token, timeout, max_retries)
   env <- new.env(parent = emptyenv())
   env$http <- http

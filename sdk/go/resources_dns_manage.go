@@ -1,6 +1,9 @@
 package hitechcloud
 
-import "fmt"
+import (
+	"fmt"
+	"net/url"
+)
 
 // DnsManageResource handles DnsManage endpoints
 type DnsManageResource struct {
@@ -49,10 +52,21 @@ func (r *DnsManageResource) GetDnssec(domainId int) (map[string]interface{}, err
 
 // CreateDnssec - Create DNSSEC record
 func (r *DnsManageResource) CreateDnssec(domainId int, data map[string]interface{}) (map[string]interface{}, error) {
-	return r.client.Post(fmt.Sprintf("/domain/%d/dnssec", domainId), data)
+	return r.client.Put(fmt.Sprintf("/domain/%d/dnssec", domainId), data)
 }
 
-// DeleteDnssec - Delete DNSSEC record
+// DeleteDnssec - Delete DNSSEC record. The key is data["key"] (or data["id"]):
+// DELETE /domain/{id}/dnssec/{key}.
 func (r *DnsManageResource) DeleteDnssec(domainId int, data map[string]interface{}) (map[string]interface{}, error) {
-	return r.client.Delete(fmt.Sprintf("/domain/%d/dnssec", domainId))
+	key := ""
+	for _, k := range []string{"key", "id"} {
+		if v, ok := data[k]; ok && v != nil && fmt.Sprint(v) != "" {
+			key = fmt.Sprint(v)
+			break
+		}
+	}
+	if key == "" {
+		return nil, invalidArgument("DnsManage.DeleteDnssec: data[\"key\"] is required")
+	}
+	return r.client.Delete(fmt.Sprintf("/domain/%d/dnssec/%s", domainId, url.PathEscape(key)))
 }

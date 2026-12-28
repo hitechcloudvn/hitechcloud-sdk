@@ -64,9 +64,10 @@ public class CloudInstance extends BaseResource {
         return http.get(String.format("/service/%s/vms/%s/ips", id, vmid));
     }
 
-    /** Add VM IP */
+    /** Add VM IP @deprecated not available in the HiTechCloud User API; always throws EndpointNotAvailableException. */
+    @Deprecated
     public Map<String, Object> addVmIp(int id, int vmid, Map<String, Object> data) throws Exception {
-        return http.post(String.format("/service/%s/vms/%s/ips", id, vmid), data);
+        return notAvailable("CloudInstance.addVmIp", "POST service/{id}/vms/{vmid}/ips", "IPs are listed with CloudInstance.vmIps; add/remove them in the client area");
     }
 
     /** Get VM interfaces */
@@ -84,54 +85,63 @@ public class CloudInstance extends BaseResource {
         return http.get(String.format("/service/%s/vms/%s/usage/net", id, vmid));
     }
 
-    /** Get disk usage */
+    /** Get disk usage @deprecated not available in the HiTechCloud User API; always throws EndpointNotAvailableException. */
+    @Deprecated
     public Map<String, Object> diskUsage(int id, int vmid) throws Exception {
-        return http.get(String.format("/service/%s/vms/%s/usage/disk", id, vmid));
+        return notAvailable("CloudInstance.diskUsage", "GET service/{id}/vms/{vmid}/usage/disk", "use the client area");
     }
 
-    /** Get storage */
+    /** Get storage @deprecated not available in the HiTechCloud User API; always throws EndpointNotAvailableException. */
+    @Deprecated
     public Map<String, Object> storage(int id, int vmid) throws Exception {
-        return http.get(String.format("/service/%s/vms/%s/storage", id, vmid));
+        return notAvailable("CloudInstance.storage", "GET service/{id}/vms/{vmid}/storage", "use the client area");
     }
 
-    /** Update storage */
+    /** Update storage @deprecated not available in the HiTechCloud User API; always throws EndpointNotAvailableException. */
+    @Deprecated
     public Map<String, Object> updateStorage(int id, int vmid, int diskid, Map<String, Object> data) throws Exception {
-        return http.put(String.format("/service/%s/vms/%s/storage/%s", id, vmid, diskid), data);
+        return notAvailable("CloudInstance.updateStorage", "PUT service/{id}/vms/{vmid}/storage/{disk_id}", "use the client area");
     }
 
-    /** List images */
+    /** List images @deprecated not available in the HiTechCloud User API; always throws EndpointNotAvailableException. */
+    @Deprecated
     public Map<String, Object> images(int id) throws Exception {
-        return http.get(String.format("/service/%s/images", id));
+        return notAvailable("CloudInstance.images", "GET service/{id}/images", "use the client area");
     }
 
-    /** Create image */
+    /** Create image @deprecated not available in the HiTechCloud User API; always throws EndpointNotAvailableException. */
+    @Deprecated
     public Map<String, Object> createImage(int id, Map<String, Object> data) throws Exception {
-        return http.post(String.format("/service/%s/images", id), data);
+        return notAvailable("CloudInstance.createImage", "POST service/{id}/images", "use the client area");
     }
 
     /** Get interface IPs */
     public Map<String, Object> interfaceIps(int id, int vmid, String iface) throws Exception {
-        return http.get(String.format("/service/%s/vms/%s/interfaces/%s/ips", id, vmid, iface));
+        return http.get(String.format("/service/%s/vms/%s/ips", id, vmid), java.util.Collections.singletonMap("iface", iface));
     }
 
-    /** Delete VM IP */
+    /** Delete VM IP @deprecated not available in the HiTechCloud User API; always throws EndpointNotAvailableException. */
+    @Deprecated
     public Map<String, Object> deleteVmIp(int id, int vmid, int ipid) throws Exception {
-        return http.delete(String.format("/service/%s/vms/%s/ips/%s", id, vmid, ipid));
+        return notAvailable("CloudInstance.deleteVmIp", "DELETE service/{id}/vms/{vmid}/ips/{ip_id}", "IPs are listed with CloudInstance.vmIps; add/remove them in the client area");
     }
 
-    /** Get VM rDNS */
+    /** Get VM rDNS @deprecated not available in the HiTechCloud User API; always throws EndpointNotAvailableException. */
+    @Deprecated
     public Map<String, Object> vmRdns(int id, int vmid) throws Exception {
-        return http.get(String.format("/service/%s/vms/%s/rdns", id, vmid));
+        return notAvailable("CloudInstance.vmRdns", "GET service/{id}/vms/{vmid}/rdns", "use NetworkServices.rdns/setRdns (service/{id}/rdns)");
     }
 
-    /** Set VM rDNS */
+    /** Set VM rDNS @deprecated not available in the HiTechCloud User API; always throws EndpointNotAvailableException. */
+    @Deprecated
     public Map<String, Object> setVmRdns(int id, int vmid, Map<String, Object> data) throws Exception {
-        return http.post(String.format("/service/%s/vms/%s/rdns", id, vmid), data);
+        return notAvailable("CloudInstance.setVmRdns", "POST service/{id}/vms/{vmid}/rdns", "use NetworkServices.rdns/setRdns (service/{id}/rdns)");
     }
 
-    /** Rebuild network */
+    /** Rebuild network @deprecated not available in the HiTechCloud User API; always throws EndpointNotAvailableException. */
+    @Deprecated
     public Map<String, Object> rebuildNetwork(int id, int vmid) throws Exception {
-        return http.post(String.format("/service/%s/vms/%s/rebuild_network", id, vmid), null);
+        return notAvailable("CloudInstance.rebuildNetwork", "POST service/{id}/vms/{vmid}/rebuild_network", "use the client area");
     }
 
 }

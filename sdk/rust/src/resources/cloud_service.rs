@@ -8,7 +8,7 @@ use serde::Serialize;
 use serde_json::Value;
 
 use crate::transport::{segment, Transport};
-use crate::Result;
+use crate::{Error, Result};
 
 /// Cloud Service: VM shutdown, reset, hostname, IP pools, networks, interfaces (`client.cloud_service`).
 #[derive(Clone)]
@@ -52,20 +52,21 @@ impl CloudServiceResource {
     /// Set hostname.
     ///
     /// `POST /service/{service_id}/vms/{vm_id}/hostname`
+    ///
+    /// **Deprecated:** `POST service/{service_id}/vms/{vm_id}/hostname` is not part of the HiTechCloud User API; returns
+    /// [`Error::EndpointNotAvailable`] without sending a request.
     pub async fn set_hostname(
         &self,
         service_id: i64,
         vm_id: i64,
         data: &(impl Serialize + ?Sized),
     ) -> Result<Value> {
-        self.t
-            .call(
-                Method::POST,
-                &format!("/service/{service_id}/vms/{vm_id}/hostname"),
-                Some(serde_json::to_value(data)?),
-                &[],
-            )
-            .await
+        let _ = (service_id, vm_id, data);
+        Err(Error::not_available(
+            "CloudService::set_hostname",
+            "POST service/{service_id}/vms/{vm_id}/hostname",
+            "use BareMetal::set_hostname (service/{id}/hostname)",
+        ))
     }
 
     /// Get IP pool.

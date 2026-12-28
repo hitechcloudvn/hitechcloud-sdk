@@ -24,7 +24,7 @@ func (r *HostingResource) GetStatus(serviceId int) (map[string]interface{}, erro
 
 // GetBandwidthGraphs - Get bandwidth graphs
 func (r *HostingResource) GetBandwidthGraphs(serviceId int) (map[string]interface{}, error) {
-	return r.client.Get(fmt.Sprintf("/service/%d/bandwidth-graphs", serviceId), nil)
+	return r.client.Get(fmt.Sprintf("/service/%d/bandwidth", serviceId), nil)
 }
 
 // GetBandwidth - Get bandwidth

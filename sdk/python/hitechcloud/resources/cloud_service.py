@@ -15,8 +15,15 @@ class CloudServiceResource(BaseResource):
         return self._http.post(f"/service/{service_id}/vms/{vmid}/reset")
 
     def change_hostname(self, service_id: int, vmid: int, hostname: str) -> dict:
-        """POST /service/{id}/vms/{vmid}/hostname - Update VM hostname"""
-        return self._http.post(f"/service/{service_id}/vms/{vmid}/hostname", {"hostname": hostname})
+        """Deprecated: POST service/{id}/vms/{vmid}/hostname is not in the User API; raises EndpointNotAvailableError.
+
+        Update VM hostname
+        """
+        self._not_available(
+            "CloudService.change_hostname",
+            "POST service/{id}/vms/{vmid}/hostname",
+            "use bare_metal.update_hostname (service/{id}/hostname)",
+        )
 
     def list_ip_pools(self, service_id: int, vmid: int) -> dict:
         """GET /service/{id}/vms/{vmid}/ippool - List IP pools"""

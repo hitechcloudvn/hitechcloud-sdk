@@ -5,7 +5,8 @@
 ## Installation
 
 ```bash
-gem install hitechcloud
+# Gemfile
+gem "hitechcloud", git: "https://github.com/hitechcloudvn/hitechcloud-sdk", glob: "sdk/ruby/*.gemspec", tag: "v2.3.0"
 ```
 
 ## Initialization

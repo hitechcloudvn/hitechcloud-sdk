@@ -7,33 +7,39 @@ public class PasskeyV2 : BaseResource
 {
     public PasskeyV2(HttpClientWrapper http) : base(http) { }
 
-    public async Task<Dictionary<string, object?>> StatusAsync(string userType, int userId)
+    [Obsolete("Not available in the HiTechCloud User API; always fails with EndpointNotAvailableException.")]
+    public Task<Dictionary<string, object?>> StatusAsync(string userType, int userId)
     {
-        return await Http.GetAsync(string.Format("/passkeyv2/status/{0}/{1}", userType, userId));
+        return NotAvailable("PasskeyV2.StatusAsync", "GET passkeyv2/status/{user_type}/{user_id}", "use the client area");
     }
 
-    public async Task<Dictionary<string, object?>> CredentialsAsync(string userType, int userId)
+    [Obsolete("Not available in the HiTechCloud User API; always fails with EndpointNotAvailableException.")]
+    public Task<Dictionary<string, object?>> CredentialsAsync(string userType, int userId)
     {
-        return await Http.GetAsync(string.Format("/passkeyv2/credentials/{0}/{1}", userType, userId));
+        return NotAvailable("PasskeyV2.CredentialsAsync", "GET passkeyv2/credentials/{user_type}/{user_id}", "use the client area");
     }
 
-    public async Task<Dictionary<string, object?>> DeleteCredentialAsync(string userType, int userId, Dictionary<string, object> data)
+    [Obsolete("Not available in the HiTechCloud User API; always fails with EndpointNotAvailableException.")]
+    public Task<Dictionary<string, object?>> DeleteCredentialAsync(string userType, int userId, Dictionary<string, object> data)
     {
-        return await Http.PostAsync(string.Format("/passkeyv2/credentials/{0}/{1}/delete", userType, userId), data);
+        return NotAvailable("PasskeyV2.DeleteCredentialAsync", "POST passkeyv2/credentials/{user_type}/{user_id}/delete", "use the client area");
     }
 
-    public async Task<Dictionary<string, object?>> SendEmailOtpAsync(Dictionary<string, object> data)
+    [Obsolete("Not available in the HiTechCloud User API; always fails with EndpointNotAvailableException.")]
+    public Task<Dictionary<string, object?>> SendEmailOtpAsync(Dictionary<string, object> data)
     {
-        return await Http.PostAsync("/passkeyv2/email_otp/send", data);
+        return NotAvailable("PasskeyV2.SendEmailOtpAsync", "POST passkeyv2/email_otp/send", "use the client area");
     }
 
-    public async Task<Dictionary<string, object?>> VerifyEmailOtpAsync(Dictionary<string, object> data)
+    [Obsolete("Not available in the HiTechCloud User API; always fails with EndpointNotAvailableException.")]
+    public Task<Dictionary<string, object?>> VerifyEmailOtpAsync(Dictionary<string, object> data)
     {
-        return await Http.PostAsync("/passkeyv2/email_otp/verify", data);
+        return NotAvailable("PasskeyV2.VerifyEmailOtpAsync", "POST passkeyv2/email_otp/verify", "use the client area");
     }
 
-    public async Task<Dictionary<string, object?>> DisableMfaAsync(string userType, int userId)
+    [Obsolete("Not available in the HiTechCloud User API; always fails with EndpointNotAvailableException.")]
+    public Task<Dictionary<string, object?>> DisableMfaAsync(string userType, int userId)
     {
-        return await Http.PostAsync(string.Format("/passkeyv2/disable/{0}/{1}", userType, userId), null);
+        return NotAvailable("PasskeyV2.DisableMfaAsync", "POST passkeyv2/disable/{user_type}/{user_id}", "use the client area");
     }
 }

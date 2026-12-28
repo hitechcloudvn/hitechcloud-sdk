@@ -73,7 +73,7 @@
 }
 
 - (void)editIp:(nullable NSDictionary *)params completion:(HCCompletionBlock)completion {
-    [self.httpClient put:@"/api/service/{id}/ips/{ip}" params:params completion:completion];
+    [self.httpClient post:@"/api/service/{id}/ips/{ip}" params:params completion:completion];
 }
 
 - (void)getReinstallDetails:(nullable NSDictionary *)params completion:(HCCompletionBlock)completion {
@@ -89,7 +89,7 @@
 }
 
 - (void)powerAction:(nullable NSDictionary *)params completion:(HCCompletionBlock)completion {
-    [self.httpClient post:@"/api/service/{id}/power/{action}" params:params completion:completion];
+    [self.httpClient post:@"/api/service/{id}/{action}" params:params completion:completion];
 }
 
 - (void)listServersInStock:(nullable NSDictionary *)params completion:(HCCompletionBlock)completion {

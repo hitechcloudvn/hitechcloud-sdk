@@ -7,8 +7,8 @@ use reqwest::Method;
 use serde::Serialize;
 use serde_json::Value;
 
-use crate::transport::{segment, Transport};
-use crate::Result;
+use crate::transport::Transport;
+use crate::{Error, Result};
 
 /// Cloud Instance: full VM lifecycle management (`client.cloud_instance`).
 #[derive(Clone)]
@@ -193,20 +193,21 @@ impl CloudInstanceResource {
     /// Add IP.
     ///
     /// `POST /service/{service_id}/vms/{vm_id}/ips`
+    ///
+    /// **Deprecated:** `POST service/{service_id}/vms/{vm_id}/ips` is not part of the HiTechCloud User API; returns
+    /// [`Error::EndpointNotAvailable`] without sending a request.
     pub async fn add_ip(
         &self,
         service_id: i64,
         vm_id: i64,
         data: &(impl Serialize + ?Sized),
     ) -> Result<Value> {
-        self.t
-            .call(
-                Method::POST,
-                &format!("/service/{service_id}/vms/{vm_id}/ips"),
-                Some(serde_json::to_value(data)?),
-                &[],
-            )
-            .await
+        let _ = (service_id, vm_id, data);
+        Err(Error::not_available(
+            "CloudInstance::add_ip",
+            "POST service/{service_id}/vms/{vm_id}/ips",
+            "IPs are listed with CloudInstance::list_ips; add/remove them in the client area",
+        ))
     }
 
     /// List interfaces.
@@ -254,34 +255,39 @@ impl CloudInstanceResource {
     /// Get disk usage.
     ///
     /// `GET /service/{service_id}/vms/{vm_id}/usage/disk`
+    ///
+    /// **Deprecated:** `GET service/{service_id}/vms/{vm_id}/usage/disk` is not part of the HiTechCloud User API; returns
+    /// [`Error::EndpointNotAvailable`] without sending a request.
     pub async fn get_disk_usage(&self, service_id: i64, vm_id: i64) -> Result<Value> {
-        self.t
-            .call(
-                Method::GET,
-                &format!("/service/{service_id}/vms/{vm_id}/usage/disk"),
-                None,
-                &[],
-            )
-            .await
+        let _ = (service_id, vm_id);
+        Err(Error::not_available(
+            "CloudInstance::get_disk_usage",
+            "GET service/{service_id}/vms/{vm_id}/usage/disk",
+            "use the client area",
+        ))
     }
 
     /// List storage.
     ///
     /// `GET /service/{service_id}/vms/{vm_id}/storage`
+    ///
+    /// **Deprecated:** `GET service/{service_id}/vms/{vm_id}/storage` is not part of the HiTechCloud User API; returns
+    /// [`Error::EndpointNotAvailable`] without sending a request.
     pub async fn list_storage(&self, service_id: i64, vm_id: i64) -> Result<Value> {
-        self.t
-            .call(
-                Method::GET,
-                &format!("/service/{service_id}/vms/{vm_id}/storage"),
-                None,
-                &[],
-            )
-            .await
+        let _ = (service_id, vm_id);
+        Err(Error::not_available(
+            "CloudInstance::list_storage",
+            "GET service/{service_id}/vms/{vm_id}/storage",
+            "use the client area",
+        ))
     }
 
     /// Resize storage.
     ///
     /// `PUT /service/{service_id}/vms/{vm_id}/storage/{disk_id}`
+    ///
+    /// **Deprecated:** `PUT service/{service_id}/vms/{vm_id}/storage/{disk_id}` is not part of the HiTechCloud User API; returns
+    /// [`Error::EndpointNotAvailable`] without sending a request.
     pub async fn resize_storage(
         &self,
         service_id: i64,
@@ -289,64 +295,63 @@ impl CloudInstanceResource {
         disk_id: i64,
         data: &(impl Serialize + ?Sized),
     ) -> Result<Value> {
-        self.t
-            .call(
-                Method::PUT,
-                &format!("/service/{service_id}/vms/{vm_id}/storage/{disk_id}"),
-                Some(serde_json::to_value(data)?),
-                &[],
-            )
-            .await
+        let _ = (service_id, vm_id, disk_id, data);
+        Err(Error::not_available(
+            "CloudInstance::resize_storage",
+            "PUT service/{service_id}/vms/{vm_id}/storage/{disk_id}",
+            "use the client area",
+        ))
     }
 
     /// List images.
     ///
     /// `GET /service/{service_id}/images`
+    ///
+    /// **Deprecated:** `GET service/{service_id}/images` is not part of the HiTechCloud User API; returns
+    /// [`Error::EndpointNotAvailable`] without sending a request.
     pub async fn list_images(&self, service_id: i64) -> Result<Value> {
-        self.t
-            .call(
-                Method::GET,
-                &format!("/service/{service_id}/images"),
-                None,
-                &[],
-            )
-            .await
+        let _ = (service_id,);
+        Err(Error::not_available(
+            "CloudInstance::list_images",
+            "GET service/{service_id}/images",
+            "use the client area",
+        ))
     }
 
     /// Create image.
     ///
     /// `POST /service/{service_id}/images`
+    ///
+    /// **Deprecated:** `POST service/{service_id}/images` is not part of the HiTechCloud User API; returns
+    /// [`Error::EndpointNotAvailable`] without sending a request.
     pub async fn create_image(
         &self,
         service_id: i64,
         data: &(impl Serialize + ?Sized),
     ) -> Result<Value> {
-        self.t
-            .call(
-                Method::POST,
-                &format!("/service/{service_id}/images"),
-                Some(serde_json::to_value(data)?),
-                &[],
-            )
-            .await
+        let _ = (service_id, data);
+        Err(Error::not_available(
+            "CloudInstance::create_image",
+            "POST service/{service_id}/images",
+            "use the client area",
+        ))
     }
 
     /// Get interface IPs.
     ///
-    /// `GET /service/{service_id}/vms/{vm_id}/interfaces/{iface}/ips`
+    /// `GET /service/{service_id}/vms/{vm_id}/ips?iface={iface}`
     pub async fn get_interface_ips(
         &self,
         service_id: i64,
         vm_id: i64,
         iface: &str,
     ) -> Result<Value> {
-        let iface = segment(iface);
         self.t
             .call(
                 Method::GET,
-                &format!("/service/{service_id}/vms/{vm_id}/interfaces/{iface}/ips"),
+                &format!("/service/{service_id}/vms/{vm_id}/ips"),
                 None,
-                &[],
+                &[("iface", iface)],
             )
             .await
     }
@@ -354,61 +359,65 @@ impl CloudInstanceResource {
     /// Delete IP.
     ///
     /// `DELETE /service/{service_id}/vms/{vm_id}/ips/{ip_id}`
+    ///
+    /// **Deprecated:** `DELETE service/{service_id}/vms/{vm_id}/ips/{ip_id}` is not part of the HiTechCloud User API; returns
+    /// [`Error::EndpointNotAvailable`] without sending a request.
     pub async fn delete_ip(&self, service_id: i64, vm_id: i64, ip_id: i64) -> Result<Value> {
-        self.t
-            .call(
-                Method::DELETE,
-                &format!("/service/{service_id}/vms/{vm_id}/ips/{ip_id}"),
-                None,
-                &[],
-            )
-            .await
+        let _ = (service_id, vm_id, ip_id);
+        Err(Error::not_available(
+            "CloudInstance::delete_ip",
+            "DELETE service/{service_id}/vms/{vm_id}/ips/{ip_id}",
+            "IPs are listed with CloudInstance::list_ips; add/remove them in the client area",
+        ))
     }
 
     /// Get rDNS.
     ///
     /// `GET /service/{service_id}/vms/{vm_id}/rdns`
+    ///
+    /// **Deprecated:** `GET service/{service_id}/vms/{vm_id}/rdns` is not part of the HiTechCloud User API; returns
+    /// [`Error::EndpointNotAvailable`] without sending a request.
     pub async fn get_rdns(&self, service_id: i64, vm_id: i64) -> Result<Value> {
-        self.t
-            .call(
-                Method::GET,
-                &format!("/service/{service_id}/vms/{vm_id}/rdns"),
-                None,
-                &[],
-            )
-            .await
+        let _ = (service_id, vm_id);
+        Err(Error::not_available(
+            "CloudInstance::get_rdns",
+            "GET service/{service_id}/vms/{vm_id}/rdns",
+            "use NetworkServices::get_rdns/set_rdns (service/{id}/rdns)",
+        ))
     }
 
     /// Set rDNS.
     ///
     /// `POST /service/{service_id}/vms/{vm_id}/rdns`
+    ///
+    /// **Deprecated:** `POST service/{service_id}/vms/{vm_id}/rdns` is not part of the HiTechCloud User API; returns
+    /// [`Error::EndpointNotAvailable`] without sending a request.
     pub async fn set_rdns(
         &self,
         service_id: i64,
         vm_id: i64,
         data: &(impl Serialize + ?Sized),
     ) -> Result<Value> {
-        self.t
-            .call(
-                Method::POST,
-                &format!("/service/{service_id}/vms/{vm_id}/rdns"),
-                Some(serde_json::to_value(data)?),
-                &[],
-            )
-            .await
+        let _ = (service_id, vm_id, data);
+        Err(Error::not_available(
+            "CloudInstance::set_rdns",
+            "POST service/{service_id}/vms/{vm_id}/rdns",
+            "use NetworkServices::get_rdns/set_rdns (service/{id}/rdns)",
+        ))
     }
 
     /// Rebuild network.
     ///
     /// `POST /service/{service_id}/vms/{vm_id}/rebuild_network`
+    ///
+    /// **Deprecated:** `POST service/{service_id}/vms/{vm_id}/rebuild_network` is not part of the HiTechCloud User API; returns
+    /// [`Error::EndpointNotAvailable`] without sending a request.
     pub async fn rebuild_network(&self, service_id: i64, vm_id: i64) -> Result<Value> {
-        self.t
-            .call(
-                Method::POST,
-                &format!("/service/{service_id}/vms/{vm_id}/rebuild_network"),
-                None,
-                &[],
-            )
-            .await
+        let _ = (service_id, vm_id);
+        Err(Error::not_available(
+            "CloudInstance::rebuild_network",
+            "POST service/{service_id}/vms/{vm_id}/rebuild_network",
+            "use the client area",
+        ))
     }
 }

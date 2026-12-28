@@ -18,9 +18,9 @@ get-status() {
     hc_get "/api/service/{id}/status" "$@"
 }
 
-# GET /api/service/{id}/bandwidth-graphs - Return bandwidth usage graphs
+# GET /api/service/{id}/bandwidth - Return bandwidth usage graphs
 get-bandwidth-graphs() {
-    hc_get "/api/service/{id}/bandwidth-graphs" "$@"
+    hc_get "/api/service/{id}/bandwidth" "$@"
 }
 
 # GET /api/service/{id}/bandwidth - Return bandwidth usage and billing

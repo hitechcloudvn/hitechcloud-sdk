@@ -72,7 +72,7 @@ end
 # POST /api/service/{id}/vms/{vmid}/ips - Assign IP to VM
 function assign_ip(r::CloudInstanceResource; kwargs...)
     params = Dict(kwargs)
-    http_post(r.http, "/api/service/{id}/vms/{vmid}/ips"; params = params)
+    hc_unavailable("not available in the HiTechCloud User API: POST service/{id}/vms/{vmid}/ips (list IPs with GET service/{id}/vms/{vmid}/ips; add or remove them in the client area)")
 end
 
 # GET /api/service/{id}/vms/{vmid}/interfaces - List network interfaces
@@ -96,59 +96,59 @@ end
 # GET /api/service/{id}/vms/{vmid}/usage/disk - Disk usage graph
 function get_disk_usage(r::CloudInstanceResource; kwargs...)
     params = Dict(kwargs)
-    http_get(r.http, "/api/service/{id}/vms/{vmid}/usage/disk"; params = params)
+    hc_unavailable("not available in the HiTechCloud User API: GET service/{id}/vms/{vmid}/usage/disk (use the client area)")
 end
 
 # GET /api/service/{id}/vms/{vmid}/storage - List disks attached to VM
 function list_disks(r::CloudInstanceResource; kwargs...)
     params = Dict(kwargs)
-    http_get(r.http, "/api/service/{id}/vms/{vmid}/storage"; params = params)
+    hc_unavailable("not available in the HiTechCloud User API: GET service/{id}/vms/{vmid}/storage (use the client area)")
 end
 
 # PUT /api/service/{id}/vms/{vmid}/storage/{diskid} - Resize disk
 function resize_disk(r::CloudInstanceResource; kwargs...)
     params = Dict(kwargs)
-    http_put(r.http, "/api/service/{id}/vms/{vmid}/storage/{diskid}"; params = params)
+    hc_unavailable("not available in the HiTechCloud User API: PUT service/{id}/vms/{vmid}/storage/{diskid} (use the client area)")
 end
 
 # GET /api/service/{id}/images - List ISO images
 function list_iso_images(r::CloudInstanceResource; kwargs...)
     params = Dict(kwargs)
-    http_get(r.http, "/api/service/{id}/images"; params = params)
+    hc_unavailable("not available in the HiTechCloud User API: GET service/{id}/images (use the client area)")
 end
 
 # POST /api/service/{id}/images - Add ISO image
 function add_iso_image(r::CloudInstanceResource; kwargs...)
     params = Dict(kwargs)
-    http_post(r.http, "/api/service/{id}/images"; params = params)
+    hc_unavailable("not available in the HiTechCloud User API: POST service/{id}/images (use the client area)")
 end
 
-# GET /api/service/{id}/vms/{vmid}/interfaces/{iface}/ips - List available IPs
+# GET /api/service/{id}/vms/{vmid}/ips (iface as query) - List available IPs
 function list_available_ips(r::CloudInstanceResource; kwargs...)
     params = Dict(kwargs)
-    http_get(r.http, "/api/service/{id}/vms/{vmid}/interfaces/{iface}/ips"; params = params)
+    http_get(r.http, "/api/service/{id}/vms/{vmid}/ips"; params = params)
 end
 
 # DELETE /api/service/{id}/vms/{vmid}/ips/{ipid} - Remove IP from VM
 function remove_ip(r::CloudInstanceResource; kwargs...)
     params = Dict(kwargs)
-    http_delete(r.http, "/api/service/{id}/vms/{vmid}/ips/{ipid}"; params = params)
+    hc_unavailable("not available in the HiTechCloud User API: DELETE service/{id}/vms/{vmid}/ips/{ipid} (list IPs with GET service/{id}/vms/{vmid}/ips; add or remove them in the client area)")
 end
 
 # GET /api/service/{id}/vms/{vmid}/rdns - Get reverse DNS entries
 function get_rdns(r::CloudInstanceResource; kwargs...)
     params = Dict(kwargs)
-    http_get(r.http, "/api/service/{id}/vms/{vmid}/rdns"; params = params)
+    hc_unavailable("not available in the HiTechCloud User API: GET service/{id}/vms/{vmid}/rdns (use the Network Services rDNS call (service/{id}/rdns))")
 end
 
 # POST /api/service/{id}/vms/{vmid}/rdns - Update reverse DNS entries
 function update_rdns(r::CloudInstanceResource; kwargs...)
     params = Dict(kwargs)
-    http_post(r.http, "/api/service/{id}/vms/{vmid}/rdns"; params = params)
+    hc_unavailable("not available in the HiTechCloud User API: POST service/{id}/vms/{vmid}/rdns (use the Network Services rDNS call (service/{id}/rdns))")
 end
 
 # POST /api/service/{id}/vms/{vmid}/rebuild_network - Rebuild network
 function rebuild_network(r::CloudInstanceResource; kwargs...)
     params = Dict(kwargs)
-    http_post(r.http, "/api/service/{id}/vms/{vmid}/rebuild_network"; params = params)
+    hc_unavailable("not available in the HiTechCloud User API: POST service/{id}/vms/{vmid}/rebuild_network (use the client area)")
 end

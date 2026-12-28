@@ -69,12 +69,12 @@ impl HostingResource {
 
     /// Get bandwidth graphs.
     ///
-    /// `GET /service/{service_id}/bandwidth-graphs`
+    /// `GET /service/{service_id}/bandwidth`
     pub async fn get_bandwidth_graphs(&self, service_id: i64) -> Result<Value> {
         self.t
             .call(
                 Method::GET,
-                &format!("/service/{service_id}/bandwidth-graphs"),
+                &format!("/service/{service_id}/bandwidth"),
                 None,
                 &[],
             )

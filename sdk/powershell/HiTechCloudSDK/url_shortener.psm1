@@ -36,4 +36,3 @@ function Get-HCUrlShortenerDeleteLink {
     Invoke-HCRequest -Method "DELETE" -Path "/api/url-shortener/links/{id}" -Params $Params
 }
 
-Export-ModuleMember -Function *

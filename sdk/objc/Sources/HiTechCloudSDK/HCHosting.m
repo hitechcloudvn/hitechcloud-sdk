@@ -25,7 +25,7 @@
 }
 
 - (void)getBandwidthGraphs:(nullable NSDictionary *)params completion:(HCCompletionBlock)completion {
-    [self.httpClient get:@"/api/service/{id}/bandwidth-graphs" params:params completion:completion];
+    [self.httpClient get:@"/api/service/{id}/bandwidth" params:params completion:completion];
 }
 
 - (void)getBandwidthUsage:(nullable NSDictionary *)params completion:(HCCompletionBlock)completion {

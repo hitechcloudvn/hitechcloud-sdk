@@ -33,7 +33,7 @@ class Hosting extends BaseResource
      */
     public function getBandwidthGraphs(int $serviceId): array
     {
-        return $this->http->get('/service/' . $serviceId . '/bandwidth-graphs');
+        return $this->http->get('/service/' . $serviceId . '/bandwidth');
     }
 
     /**

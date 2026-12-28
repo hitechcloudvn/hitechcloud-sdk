@@ -4,9 +4,9 @@ import Foundation
 /// Constants of the HiTechCloud User API SDK.
 public enum HiTechCloudInfo {
     /// SDK version.
-    public static let version = "2.2.0"
+    public static let version = "2.3.0"
     /// Default User-Agent.
-    public static let userAgent = "hitechcloud-sdk-swift/2.2.0"
+    public static let userAgent = "hitechcloud-sdk-swift/2.3.0"
     /// Named base URL presets.
     public static let presets: [String: String] = [
         "production": "https://api.hitechcloud.vn/api",

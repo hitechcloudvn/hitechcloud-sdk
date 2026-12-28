@@ -95,10 +95,15 @@ impl DomainsResource {
 
     /// Sync domain.
     ///
-    /// `GET /domain/{domain_id}/sync`
+    /// `POST /domain/{domain_id}/sync`
     pub async fn sync(&self, domain_id: i64) -> Result<Value> {
         self.t
-            .call(Method::GET, &format!("/domain/{domain_id}/sync"), None, &[])
+            .call(
+                Method::POST,
+                &format!("/domain/{domain_id}/sync"),
+                None,
+                &[],
+            )
             .await
     }
 
@@ -186,12 +191,12 @@ impl DomainsResource {
 
     /// Get email forwarding.
     ///
-    /// `GET /domain/{domain_id}/email/forwarding`
+    /// `GET /domain/{domain_id}/emforwarding`
     pub async fn get_email_forwarding(&self, domain_id: i64) -> Result<Value> {
         self.t
             .call(
                 Method::GET,
-                &format!("/domain/{domain_id}/email/forwarding"),
+                &format!("/domain/{domain_id}/emforwarding"),
                 None,
                 &[],
             )
@@ -200,7 +205,7 @@ impl DomainsResource {
 
     /// Set email forwarding.
     ///
-    /// `PUT /domain/{domain_id}/email/forwarding`
+    /// `PUT /domain/{domain_id}/emforwarding`
     pub async fn set_email_forwarding(
         &self,
         domain_id: i64,
@@ -209,7 +214,7 @@ impl DomainsResource {
         self.t
             .call(
                 Method::PUT,
-                &format!("/domain/{domain_id}/email/forwarding"),
+                &format!("/domain/{domain_id}/emforwarding"),
                 Some(serde_json::to_value(data)?),
                 &[],
             )
@@ -220,12 +225,11 @@ impl DomainsResource {
     ///
     /// `GET /domain/availability/{domain}`
     pub async fn check_availability(&self, domain: &str) -> Result<Value> {
-        let domain = segment(domain);
         self.t
             .call(
-                Method::GET,
-                &format!("/domain/availability/{domain}"),
-                None,
+                Method::POST,
+                "/domain/lookup",
+                Some(serde_json::json!({ "name": domain })),
                 &[],
             )
             .await

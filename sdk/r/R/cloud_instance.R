@@ -102,7 +102,7 @@ listVmIps <- function(self, ...) {
 #' @param ... Additional parameters
 #' @return API response
 assignIp <- function(self, ...) {
-  self$http$post("/api/service/{id}/vms/{vmid}/ips", list(...))
+  hc_unavailable("not available in the HiTechCloud User API: POST service/{id}/vms/{vmid}/ips (list IPs with GET service/{id}/vms/{vmid}/ips; add or remove them in the client area)")
 }
 
 #' GET /api/service/{id}/vms/{vmid}/interfaces - List network interfaces
@@ -134,7 +134,7 @@ getNetworkUsage <- function(self, ...) {
 #' @param ... Additional parameters
 #' @return API response
 getDiskUsage <- function(self, ...) {
-  self$http$get("/api/service/{id}/vms/{vmid}/usage/disk", list(...))
+  hc_unavailable("not available in the HiTechCloud User API: GET service/{id}/vms/{vmid}/usage/disk (use the client area)")
 }
 
 #' GET /api/service/{id}/vms/{vmid}/storage - List disks attached to VM
@@ -142,7 +142,7 @@ getDiskUsage <- function(self, ...) {
 #' @param ... Additional parameters
 #' @return API response
 listDisks <- function(self, ...) {
-  self$http$get("/api/service/{id}/vms/{vmid}/storage", list(...))
+  hc_unavailable("not available in the HiTechCloud User API: GET service/{id}/vms/{vmid}/storage (use the client area)")
 }
 
 #' PUT /api/service/{id}/vms/{vmid}/storage/{diskid} - Resize disk
@@ -150,7 +150,7 @@ listDisks <- function(self, ...) {
 #' @param ... Additional parameters
 #' @return API response
 resizeDisk <- function(self, ...) {
-  self$http$put("/api/service/{id}/vms/{vmid}/storage/{diskid}", list(...))
+  hc_unavailable("not available in the HiTechCloud User API: PUT service/{id}/vms/{vmid}/storage/{diskid} (use the client area)")
 }
 
 #' GET /api/service/{id}/images - List ISO images
@@ -158,7 +158,7 @@ resizeDisk <- function(self, ...) {
 #' @param ... Additional parameters
 #' @return API response
 listIsoImages <- function(self, ...) {
-  self$http$get("/api/service/{id}/images", list(...))
+  hc_unavailable("not available in the HiTechCloud User API: GET service/{id}/images (use the client area)")
 }
 
 #' POST /api/service/{id}/images - Add ISO image
@@ -166,15 +166,15 @@ listIsoImages <- function(self, ...) {
 #' @param ... Additional parameters
 #' @return API response
 addIsoImage <- function(self, ...) {
-  self$http$post("/api/service/{id}/images", list(...))
+  hc_unavailable("not available in the HiTechCloud User API: POST service/{id}/images (use the client area)")
 }
 
-#' GET /api/service/{id}/vms/{vmid}/interfaces/{iface}/ips - List available IPs
+#' GET /api/service/{id}/vms/{vmid}/ips (iface as query) - List available IPs
 #' @param self Resource object
 #' @param ... Additional parameters
 #' @return API response
 listAvailableIps <- function(self, ...) {
-  self$http$get("/api/service/{id}/vms/{vmid}/interfaces/{iface}/ips", list(...))
+  self$http$get("/api/service/{id}/vms/{vmid}/ips", list(...))
 }
 
 #' DELETE /api/service/{id}/vms/{vmid}/ips/{ipid} - Remove IP from VM
@@ -182,7 +182,7 @@ listAvailableIps <- function(self, ...) {
 #' @param ... Additional parameters
 #' @return API response
 removeIp <- function(self, ...) {
-  self$http$delete("/api/service/{id}/vms/{vmid}/ips/{ipid}", list(...))
+  hc_unavailable("not available in the HiTechCloud User API: DELETE service/{id}/vms/{vmid}/ips/{ipid} (list IPs with GET service/{id}/vms/{vmid}/ips; add or remove them in the client area)")
 }
 
 #' GET /api/service/{id}/vms/{vmid}/rdns - Get reverse DNS entries
@@ -190,7 +190,7 @@ removeIp <- function(self, ...) {
 #' @param ... Additional parameters
 #' @return API response
 getRdns <- function(self, ...) {
-  self$http$get("/api/service/{id}/vms/{vmid}/rdns", list(...))
+  hc_unavailable("not available in the HiTechCloud User API: GET service/{id}/vms/{vmid}/rdns (use the Network Services rDNS call (service/{id}/rdns))")
 }
 
 #' POST /api/service/{id}/vms/{vmid}/rdns - Update reverse DNS entries
@@ -198,7 +198,7 @@ getRdns <- function(self, ...) {
 #' @param ... Additional parameters
 #' @return API response
 updateRdns <- function(self, ...) {
-  self$http$post("/api/service/{id}/vms/{vmid}/rdns", list(...))
+  hc_unavailable("not available in the HiTechCloud User API: POST service/{id}/vms/{vmid}/rdns (use the Network Services rDNS call (service/{id}/rdns))")
 }
 
 #' POST /api/service/{id}/vms/{vmid}/rebuild_network - Rebuild network
@@ -206,6 +206,6 @@ updateRdns <- function(self, ...) {
 #' @param ... Additional parameters
 #' @return API response
 rebuildNetwork <- function(self, ...) {
-  self$http$post("/api/service/{id}/vms/{vmid}/rebuild_network", list(...))
+  hc_unavailable("not available in the HiTechCloud User API: POST service/{id}/vms/{vmid}/rebuild_network (use the client area)")
 }
 

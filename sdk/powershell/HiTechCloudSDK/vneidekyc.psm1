@@ -3,97 +3,96 @@
 function Get-HCVneidekycStartPersonalEkyc {
     [CmdletBinding()]
     param([hashtable]$Params = @{})
-    Invoke-HCRequest -Method "GET" -Path "/api/vneidekyc/ekyc/session" -Params $Params
+    throw "not available in the HiTechCloud User API: GET vneidekyc/ekyc/session (use the client area)"
 }
 
 function Get-HCVneidekycGetEkycSession {
     [CmdletBinding()]
     param([hashtable]$Params = @{})
-    Invoke-HCRequest -Method "GET" -Path "/api/vneidekyc/ekyc/session/{session_hash}" -Params $Params
+    throw "not available in the HiTechCloud User API: GET vneidekyc/ekyc/session/{session_hash} (use the client area)"
 }
 
 function Get-HCVneidekycListClientSessions {
     [CmdletBinding()]
     param([hashtable]$Params = @{})
-    Invoke-HCRequest -Method "GET" -Path "/api/vneidekyc/ekyc/list/{client_id}" -Params $Params
+    throw "not available in the HiTechCloud User API: GET vneidekyc/ekyc/list/{client_id} (use the client area)"
 }
 
 function Get-HCVneidekycUploadFile {
     [CmdletBinding()]
     param([hashtable]$Params = @{})
-    Invoke-HCRequest -Method "POST" -Path "/api/vneidekyc/ekyc/{session_hash}/upload" -Params $Params
+    throw "not available in the HiTechCloud User API: POST vneidekyc/ekyc/{session_hash}/upload (use the client area)"
 }
 
 function Get-HCVneidekycSubmitEkyc {
     [CmdletBinding()]
     param([hashtable]$Params = @{})
-    Invoke-HCRequest -Method "POST" -Path "/api/vneidekyc/ekyc/{session_hash}/submit" -Params $Params
+    throw "not available in the HiTechCloud User API: POST vneidekyc/ekyc/{session_hash}/submit (use the client area)"
 }
 
 function Get-HCVneidekycCancelSession {
     [CmdletBinding()]
     param([hashtable]$Params = @{})
-    Invoke-HCRequest -Method "POST" -Path "/api/vneidekyc/ekyc/{session_hash}/cancel" -Params $Params
+    throw "not available in the HiTechCloud User API: POST vneidekyc/ekyc/{session_hash}/cancel (use the client area)"
 }
 
 function Get-HCVneidekycAcceptEkyc {
     [CmdletBinding()]
     param([hashtable]$Params = @{})
-    Invoke-HCRequest -Method "POST" -Path "/api/vneidekyc/ekyc/{session_hash}/accept" -Params $Params
+    throw "not available in the HiTechCloud User API: POST vneidekyc/ekyc/{session_hash}/accept (use the client area)"
 }
 
 function Get-HCVneidekycRejectEkyc {
     [CmdletBinding()]
     param([hashtable]$Params = @{})
-    Invoke-HCRequest -Method "POST" -Path "/api/vneidekyc/ekyc/{session_hash}/reject" -Params $Params
+    throw "not available in the HiTechCloud User API: POST vneidekyc/ekyc/{session_hash}/reject (use the client area)"
 }
 
 function Get-HCVneidekycLookupOrganization {
     [CmdletBinding()]
     param([hashtable]$Params = @{})
-    Invoke-HCRequest -Method "POST" -Path "/api/vneidekyc/org/lookup" -Params $Params
+    throw "not available in the HiTechCloud User API: POST vneidekyc/org/lookup (use the client area)"
 }
 
 function Get-HCVneidekycStartOrgVerification {
     [CmdletBinding()]
     param([hashtable]$Params = @{})
-    Invoke-HCRequest -Method "POST" -Path "/api/vneidekyc/org/start" -Params $Params
+    throw "not available in the HiTechCloud User API: POST vneidekyc/org/start (use the client area)"
 }
 
 function Get-HCVneidekycGetOrganization {
     [CmdletBinding()]
     param([hashtable]$Params = @{})
-    Invoke-HCRequest -Method "GET" -Path "/api/vneidekyc/org/{org_hash}" -Params $Params
+    throw "not available in the HiTechCloud User API: GET vneidekyc/org/{org_hash} (use the client area)"
 }
 
 function Get-HCVneidekycAcceptOrganization {
     [CmdletBinding()]
     param([hashtable]$Params = @{})
-    Invoke-HCRequest -Method "POST" -Path "/api/vneidekyc/org/{org_hash}/accept" -Params $Params
+    throw "not available in the HiTechCloud User API: POST vneidekyc/org/{org_hash}/accept (use the client area)"
 }
 
 function Get-HCVneidekycRejectOrganization {
     [CmdletBinding()]
     param([hashtable]$Params = @{})
-    Invoke-HCRequest -Method "POST" -Path "/api/vneidekyc/org/{org_hash}/reject" -Params $Params
+    throw "not available in the HiTechCloud User API: POST vneidekyc/org/{org_hash}/reject (use the client area)"
 }
 
 function Get-HCVneidekycUploadSignedPdf {
     [CmdletBinding()]
     param([hashtable]$Params = @{})
-    Invoke-HCRequest -Method "POST" -Path "/api/vneidekyc/pdf/upload" -Params $Params
+    throw "not available in the HiTechCloud User API: POST vneidekyc/pdf/upload (use the client area)"
 }
 
 function Get-HCVneidekycGetSignedPdf {
     [CmdletBinding()]
     param([hashtable]$Params = @{})
-    Invoke-HCRequest -Method "GET" -Path "/api/vneidekyc/pdf/{pdf_hash}" -Params $Params
+    throw "not available in the HiTechCloud User API: GET vneidekyc/pdf/{pdf_hash} (use the client area)"
 }
 
 function Get-HCVneidekycGetClientStatus {
     [CmdletBinding()]
     param([hashtable]$Params = @{})
-    Invoke-HCRequest -Method "GET" -Path "/api/vneidekyc/client/{client_id}/status" -Params $Params
+    throw "not available in the HiTechCloud User API: GET vneidekyc/client/{client_id}/status (use the client area)"
 }
 
-Export-ModuleMember -Function *

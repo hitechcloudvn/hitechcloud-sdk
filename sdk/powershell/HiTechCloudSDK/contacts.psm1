@@ -30,4 +30,3 @@ function Get-HCContactsUpdate {
     Invoke-HCRequest -Method "PUT" -Path "/api/contact/{id}" -Params $Params
 }
 
-Export-ModuleMember -Function *

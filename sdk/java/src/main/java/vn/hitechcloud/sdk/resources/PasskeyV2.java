@@ -9,34 +9,40 @@ public class PasskeyV2 extends BaseResource {
         super(http);
     }
 
-    /** Get status */
+    /** Get status @deprecated not available in the HiTechCloud User API; always throws EndpointNotAvailableException. */
+    @Deprecated
     public Map<String, Object> status(String userType, int userId) throws Exception {
-        return http.get(String.format("/passkeyv2/status/%s/%s", userType, userId));
+        return notAvailable("PasskeyV2.status", "GET passkeyv2/status/{user_type}/{user_id}", "use the client area");
     }
 
-    /** List credentials */
+    /** List credentials @deprecated not available in the HiTechCloud User API; always throws EndpointNotAvailableException. */
+    @Deprecated
     public Map<String, Object> credentials(String userType, int userId) throws Exception {
-        return http.get(String.format("/passkeyv2/credentials/%s/%s", userType, userId));
+        return notAvailable("PasskeyV2.credentials", "GET passkeyv2/credentials/{user_type}/{user_id}", "use the client area");
     }
 
-    /** Delete credential */
+    /** Delete credential @deprecated not available in the HiTechCloud User API; always throws EndpointNotAvailableException. */
+    @Deprecated
     public Map<String, Object> deleteCredential(String userType, int userId, Map<String, Object> data) throws Exception {
-        return http.post(String.format("/passkeyv2/credentials/%s/%s/delete", userType, userId), data);
+        return notAvailable("PasskeyV2.deleteCredential", "POST passkeyv2/credentials/{user_type}/{user_id}/delete", "use the client area");
     }
 
-    /** Send email OTP */
+    /** Send email OTP @deprecated not available in the HiTechCloud User API; always throws EndpointNotAvailableException. */
+    @Deprecated
     public Map<String, Object> sendEmailOtp(Map<String, Object> data) throws Exception {
-        return http.post("/passkeyv2/email_otp/send", data);
+        return notAvailable("PasskeyV2.sendEmailOtp", "POST passkeyv2/email_otp/send", "use the client area");
     }
 
-    /** Verify email OTP */
+    /** Verify email OTP @deprecated not available in the HiTechCloud User API; always throws EndpointNotAvailableException. */
+    @Deprecated
     public Map<String, Object> verifyEmailOtp(Map<String, Object> data) throws Exception {
-        return http.post("/passkeyv2/email_otp/verify", data);
+        return notAvailable("PasskeyV2.verifyEmailOtp", "POST passkeyv2/email_otp/verify", "use the client area");
     }
 
-    /** Disable MFA */
+    /** Disable MFA @deprecated not available in the HiTechCloud User API; always throws EndpointNotAvailableException. */
+    @Deprecated
     public Map<String, Object> disableMfa(String userType, int userId) throws Exception {
-        return http.post(String.format("/passkeyv2/disable/%s/%s", userType, userId), null);
+        return notAvailable("PasskeyV2.disableMfa", "POST passkeyv2/disable/{user_type}/{user_id}", "use the client area");
     }
 
 }

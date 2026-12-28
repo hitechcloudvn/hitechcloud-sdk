@@ -17,9 +17,9 @@ module HiTechCloud
           @http.get("/service/%{id}/status" % { id: id })
         end
 
-        # Get bandwidth graphs
+        # Get bandwidth graphs (GET /service/{id}/bandwidth, same data as #bandwidth)
         def bandwidth_graphs(id)
-          @http.get("/service/%{id}/bandwidth-graphs" % { id: id })
+          @http.get("/service/%{id}/bandwidth" % { id: id })
         end
 
         # Get bandwidth

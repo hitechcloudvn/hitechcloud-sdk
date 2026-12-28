@@ -4,20 +4,20 @@ namespace HiTechCloud.SDK
 type NotificationsResource(httpClient: HttpClient) =
 
     /// GET /api/notifications - List all notifications
-    member this.List() =
+    member this.List(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/notifications")
+            return! httpClient.RequestAsync("GET", "/api/notifications", defaultArg parameters Map.empty)
         }
 
     /// GET /api/notifications/new - Return only new portal notifications
-    member this.ListNew() =
+    member this.ListNew(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/notifications/new")
+            return! httpClient.RequestAsync("GET", "/api/notifications/new", defaultArg parameters Map.empty)
         }
 
     /// PUT /api/notifications/{id}/ack - Mark notification as read
-    member this.Acknowledge() =
+    member this.Acknowledge(?parameters: Map<string, string>) =
         async {
-            return! httpClient.putAsync("/api/notifications/{id}/ack")
+            return! httpClient.RequestAsync("PUT", "/api/notifications/{id}/ack", defaultArg parameters Map.empty)
         }
 

@@ -33,10 +33,10 @@ function whois_lookup(r::DomainsResource; kwargs...)
     http_get(r.http, "/api/whoislookup/{domain}"; params = params)
 end
 
-# GET /api/domain/availability/{domain} - Check domain availability
+# POST /api/domain/lookup (pass name) - Check domain availability
 function check_availability(r::DomainsResource; kwargs...)
     params = Dict(kwargs)
-    http_get(r.http, "/api/domain/availability/{domain}"; params = params)
+    http_post(r.http, "/api/domain/lookup"; params = params)
 end
 
 # GET /api/domain/{id}/ns - Get domain nameservers
@@ -57,10 +57,10 @@ function get_epp_code(r::DomainsResource; kwargs...)
     http_get(r.http, "/api/domain/{id}/epp"; params = params)
 end
 
-# GET /api/domain/{id}/sync - Synchronize domain
+# POST /api/domain/{id}/sync - Synchronize domain
 function sync(r::DomainsResource; kwargs...)
     params = Dict(kwargs)
-    http_get(r.http, "/api/domain/{id}/sync"; params = params)
+    http_post(r.http, "/api/domain/{id}/sync"; params = params)
 end
 
 # GET /api/domain/{id}/reglock - Get domain lock status
@@ -93,16 +93,16 @@ function update_contact(r::DomainsResource; kwargs...)
     http_put(r.http, "/api/domain/{id}/contact"; params = params)
 end
 
-# GET /api/domain/{id}/email/forwarding - Get email forwarding
+# GET /api/domain/{id}/emforwarding - Get email forwarding
 function get_email_forwarding(r::DomainsResource; kwargs...)
     params = Dict(kwargs)
-    http_get(r.http, "/api/domain/{id}/email/forwarding"; params = params)
+    http_get(r.http, "/api/domain/{id}/emforwarding"; params = params)
 end
 
-# PUT /api/domain/{id}/email/forwarding - Update email forwarding
+# PUT /api/domain/{id}/emforwarding - Update email forwarding
 function update_email_forwarding(r::DomainsResource; kwargs...)
     params = Dict(kwargs)
-    http_put(r.http, "/api/domain/{id}/email/forwarding"; params = params)
+    http_put(r.http, "/api/domain/{id}/emforwarding"; params = params)
 end
 
 # GET /api/domain/order - List available TLDs

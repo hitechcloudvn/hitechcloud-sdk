@@ -1,6 +1,9 @@
 package hitechcloud
 
-import "fmt"
+import (
+	"fmt"
+	"strings"
+)
 
 // BareMetalResource handles BareMetal endpoints
 type BareMetalResource struct {
@@ -84,7 +87,7 @@ func (r *BareMetalResource) GetIp(serviceId int, ip string) (map[string]interfac
 
 // UpdateIp - Update IP
 func (r *BareMetalResource) UpdateIp(serviceId int, ip string, data map[string]interface{}) (map[string]interface{}, error) {
-	return r.client.Put(fmt.Sprintf("/service/%d/ips/%s", serviceId, ip), data)
+	return r.client.Post(fmt.Sprintf("/service/%d/ips/%s", serviceId, ip), data)
 }
 
 // GetReinstall - Get reinstall info
@@ -102,9 +105,21 @@ func (r *BareMetalResource) GetStatus(serviceId int) (map[string]interface{}, er
 	return r.client.Get(fmt.Sprintf("/service/%d/status", serviceId), nil)
 }
 
-// PowerAction - Power action
+// PowerAction - Power action: POST /service/{id}/poweron|poweroff|reboot. action is one of
+// poweron (on, start), poweroff (off, stop, shutdown) or reboot (restart, reset).
 func (r *BareMetalResource) PowerAction(serviceId int, action string) (map[string]interface{}, error) {
-	return r.client.Post(fmt.Sprintf("/service/%d/power/%s", serviceId, action), nil)
+	var route string
+	switch strings.ToLower(strings.TrimSpace(action)) {
+	case "poweron", "on", "start":
+		route = "poweron"
+	case "poweroff", "off", "stop", "shutdown":
+		route = "poweroff"
+	case "reboot", "restart", "reset":
+		route = "reboot"
+	default:
+		return nil, invalidArgument(fmt.Sprintf("BareMetal.PowerAction: unsupported action %q (use poweron, poweroff or reboot)", action))
+	}
+	return r.client.Post(fmt.Sprintf("/service/%d/%s", serviceId, route), nil)
 }
 
 // GetServerStock - Get server stock

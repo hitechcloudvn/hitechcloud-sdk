@@ -8,7 +8,7 @@ use serde::Serialize;
 use serde_json::Value;
 
 use crate::transport::{segment, Transport};
-use crate::Result;
+use crate::{Error, Result};
 
 /// Bare Metal & Colocation: reinstall, diagnostics, rescue, server info, IPs, VLANs, power (`client.bare_metal`).
 #[derive(Clone)]
@@ -246,7 +246,7 @@ impl BareMetalResource {
 
     /// Update IP.
     ///
-    /// `PUT /service/{service_id}/ips/{ip}`
+    /// `POST /service/{service_id}/ips/{ip}`
     pub async fn update_ip(
         &self,
         service_id: i64,
@@ -256,7 +256,7 @@ impl BareMetalResource {
         let ip = segment(ip);
         self.t
             .call(
-                Method::PUT,
+                Method::POST,
                 &format!("/service/{service_id}/ips/{ip}"),
                 Some(serde_json::to_value(data)?),
                 &[],
@@ -312,13 +312,23 @@ impl BareMetalResource {
 
     /// Power action.
     ///
-    /// `POST /service/{service_id}/power/{action}`
+    /// `POST /service/{service_id}/poweron|poweroff|reboot`; `action` also accepts on/start,
+    /// off/stop/shutdown and restart/reset.
     pub async fn power_action(&self, service_id: i64, action: &str) -> Result<Value> {
-        let action = segment(action);
+        let route = match action.trim().to_ascii_lowercase().as_str() {
+            "poweron" | "on" | "start" => "poweron",
+            "poweroff" | "off" | "stop" | "shutdown" => "poweroff",
+            "reboot" | "restart" | "reset" => "reboot",
+            _ => {
+                return Err(Error::InvalidArgument(format!(
+                    "BareMetal::power_action: unsupported action {action:?} (use poweron, poweroff or reboot)"
+                )))
+            }
+        };
         self.t
             .call(
                 Method::POST,
-                &format!("/service/{service_id}/power/{action}"),
+                &format!("/service/{service_id}/{route}"),
                 None,
                 &[],
             )

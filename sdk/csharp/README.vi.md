@@ -15,21 +15,19 @@ await client.LoginAsync("demo@ote.hitechcloud.vn", "ote-demo-2026"); // JWT + re
 var raw = await client.RequestAsync("GET", "/details");
 ```
 
-JWT được làm mới một lần khi gặp `401` (`POST /token`); bước 2FA gửi mã trong `code`/`mfa` theo phản hồi của máy chủ. `429` được thử lại cho mọi phương thức, `502`/`503`/`504` chỉ cho GET, theo `Retry-After`. User-Agent: `hitechcloud-sdk-csharp/2.1.0`. Tài liệu: <https://developers.hitechcloud.vn/sdk>
+JWT được làm mới một lần khi gặp `401` (`POST /token`); bước 2FA gửi mã trong `code`/`mfa` theo phản hồi của máy chủ. `429` được thử lại cho mọi phương thức, `502`/`503`/`504` chỉ cho GET, theo `Retry-After`. User-Agent: `hitechcloud-sdk-csharp/2.3.0`. Tài liệu: <https://developers.hitechcloud.vn/sdk>
 
 ## Cài đặt
 
-### NuGet
+Gói chưa có trên nuget.org (sẽ bật khi tài khoản được cấu hình). Build từ tag git rồi tham chiếu gói cục bộ:
 
-```
-dotnet add package HiTechCloud.SDK
+```bash
+git clone --branch v2.3.0 --depth 1 https://github.com/hitechcloudvn/hitechcloud-sdk.git
+dotnet pack hitechcloud-sdk/sdk/csharp/HiTechCloud.SDK.csproj -c Release -o ./nupkgs
+dotnet add package HiTechCloud.SDK --version 2.3.0 --source ./nupkgs
 ```
 
-Hoặc thêm package reference trực tiếp:
-
-```xml
-<PackageReference Include="HiTechCloud.SDK" Version="1.0.0" />
-```
+Hoặc tham chiếu thẳng project: `<ProjectReference Include="path/to/hitechcloud-sdk/sdk/csharp/HiTechCloud.SDK.csproj" />`.
 
 ## Bắt đầu nhanh
 
@@ -160,6 +158,10 @@ dotnet test
 - Repository: https://github.com/hitechcloudvn/hitechcloud-sdk
 - API endpoint: https://api.hitechcloud.vn/api
 - Sandbox (OTE): https://ote.hitechcloud.vn/api
+
+## Endpoint không có trong User API (2.3.0)
+
+Mọi lời gọi khớp spec User API (`openapi.json`, CI kiểm bằng `tools/check_spec_paths.py`). Các hàm có endpoint không tồn tại trong User API vẫn giữ để tương thích nhưng đã deprecated và ném `EndpointNotAvailableException` (lớp con của `HiTechCloudException`) mà không gửi request: Proxmox Backup (`pbs*`), Email MFA v2, Passkey v2, VNeID eKYC, và các lệnh mức VM của Cloud Instance / Cloud Service: dung lượng đĩa, storage, images, thêm/xoá IP, rDNS, hostname, rebuild network. Dùng lệnh mức dịch vụ nếu có (rDNS của Network Services, hostname của Bare Metal). Đã sửa theo spec: đồng bộ tên miền (POST), chuyển tiếp email (`/domain/{id}/emforwarding`), kiểm tra tên miền (`POST /domain/lookup`), thêm DNSSEC (PUT) và xoá (`/dnssec/{key}`), cập nhật IP bare metal (POST), nguồn (`/service/{id}/poweron|poweroff|reboot`), biểu đồ băng thông (`/service/{id}/bandwidth`), IP theo interface (`/vms/{vmid}/ips?iface=`).
 
 ## Giấy phép
 

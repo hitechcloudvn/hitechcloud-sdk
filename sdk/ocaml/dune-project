@@ -1,6 +1,6 @@
 (lang dune 3.0)
 (name hitechcloud_sdk)
-(version 0.1.0)
+(version 2.3.0)
 (package
  (name hitechcloud_sdk)
  (synopsis "HiTechCloud SDK for OCaml")

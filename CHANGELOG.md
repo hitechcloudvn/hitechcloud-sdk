@@ -7,6 +7,22 @@ All notable changes to the HiTechCloud SDK will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.3.0] - 2026-12-29
+
+### Fixed
+- Every SDK call now matches the production User API spec. `openapi.json` is replaced by a copy of <https://api.hitechcloud.vn/openapi.json> (Swagger 2.0, 297 paths / 353 operations; the old file was a hand-written OpenAPI 3.0 subset with 88 paths), and the new CI step `tools/check_spec_paths.py` fails when any SDK (all 20 languages) or `mcp/server.js` calls a path or method that is not in it.
+- Remapped to the spec in every language: domain sync is `POST /domain/{id}/sync`; e-mail forwarding is `/domain/{id}/emforwarding`; domain availability is `POST /domain/lookup` with `{"name": ...}`; DNSSEC add is `PUT /domain/{id}/dnssec` and delete is `DELETE /domain/{id}/dnssec/{key}` (no key = argument error, no request); bare-metal IP edit is `POST /service/{id}/ips/{ip}`; power actions are `POST /service/{id}/poweron|poweroff|reboot` (aliases on/start, off/stop/shutdown, restart/reset; anything else = argument error); bandwidth graphs are `GET /service/{id}/bandwidth`; interface IPs are `GET /service/{id}/vms/{vm}/ips?iface=...`; Java/C#/Ruby AI Factory template update is `POST /service/{id}/templates/{tid}/update`.
+- v1 SDKs (C, Clojure, F#, Julia, Objective-C, OCaml, PowerShell, R, Shell): path placeholders such as `{id}` are now filled from the named parameters (they were sent literally); a missing value is a client-side error. OTE base URL preset added. Several of them did not compile/load (C, F#, Clojure `deps.edn`, Julia, OCaml module name, Objective-C header, PowerShell module scope) and were repaired, but they are still community-maintained and not tested in CI.
+- `mcp/server.js`: start/stop use `poweron`/`poweroff`, DNS zones use `GET /dns` (1.0.1).
+- Versions are aligned at 2.3.0 in every package (Go, Python, Node.js, Rust, Java, C#, Ruby and PHP were still 2.1.0 at tag v2.2.0).
+
+### Deprecated
+- Methods whose endpoint does not exist in the User API keep their names and signatures but raise a new *EndpointNotAvailable* error (`EndpointNotAvailableError` / `EndpointNotAvailableException`, Go `ErrEndpointNotAvailable`, Rust `Error::EndpointNotAvailable`, Swift `.endpointNotAvailable`) without sending a request: all of `ProxmoxBackup` (`service/{id}/pbs*`), `EmailMfaV2`, `PasskeyV2` and `Vneidekyc`; CloudInstance disk usage, storage list/resize, images list/create, VM IP add/delete, VM rDNS get/set (use NetworkServices rDNS on `service/{id}/rdns`) and rebuild network; CloudService VM `setHostname` (use BareMetal `setHostname` on `service/{id}/hostname`). They returned 404 before.
+
+### Changed
+- Install instructions: npm and PyPI packages are not published, so Node.js installs from the `hitechcloud-sdk-<version>.tgz` attached to the GitHub Release (new `assets` job in `release.yml`, also attaches the Python sdist/wheel) and Python from the git tag; Java/Kotlin from GitHub Packages, C# from source, Ruby from git. README "API Groups" is generated from the spec.
+- Java: `deleteDnssec(id, key)` added; `deleteDnssec(id)` is deprecated. C#: `DeleteDnssecAsync` takes an optional `key`, `PowerAsync` data is optional. Python `delete_dnssec_record` takes an optional `key`. Ruby `delete_dnssec(id, key = nil)`. Swift: new `HiTechCloudError.Kind.endpointNotAvailable` case (exhaustive `switch` statements need it).
+
 ## [2.2.0] - 2026-12-27
 
 ### Added

@@ -129,12 +129,12 @@ getIpDetails <- function(self, ...) {
   self$http$get("/api/service/{id}/ips/{ip}", list(...))
 }
 
-#' PUT /api/service/{id}/ips/{ip} - Edit IP
+#' POST /api/service/{id}/ips/{ip} - Edit IP
 #' @param self Resource object
 #' @param ... Additional parameters
 #' @return API response
 editIp <- function(self, ...) {
-  self$http$put("/api/service/{id}/ips/{ip}", list(...))
+  self$http$post("/api/service/{id}/ips/{ip}", list(...))
 }
 
 #' GET /api/service/{id}/reinstall - Return installation options
@@ -161,12 +161,12 @@ getStatus <- function(self, ...) {
   self$http$get("/api/service/{id}/status", list(...))
 }
 
-#' POST /api/service/{id}/power/{action} - Power action (start/stop/reboot/reset/shutdown)
+#' POST /api/service/{id}/{action} (action: poweron, poweroff, reboot) - Power action (start/stop/reboot/reset/shutdown)
 #' @param self Resource object
 #' @param ... Additional parameters
 #' @return API response
 powerAction <- function(self, ...) {
-  self$http$post("/api/service/{id}/power/{action}", list(...))
+  self$http$post("/api/service/{id}/{action}", list(...))
 }
 
 #' GET /api/serverstock - List servers in stock

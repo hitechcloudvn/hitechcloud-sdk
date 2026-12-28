@@ -7,6 +7,22 @@ Mọi thay đổi đáng chú ý của HiTechCloud SDK sẽ được ghi lại t
 Định dạng dựa trên [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 và dự án tuân theo [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.3.0] - 2026-12-29
+
+### Sửa lỗi
+- Mọi lời gọi của SDK nay khớp đặc tả User API production. `openapi.json` được thay bằng bản sao <https://api.hitechcloud.vn/openapi.json> (Swagger 2.0, 297 path / 353 thao tác; file cũ là bản OpenAPI 3.0 viết tay 88 path), và bước CI mới `tools/check_spec_paths.py` báo lỗi khi bất kỳ SDK nào (cả 20 ngôn ngữ) hoặc `mcp/server.js` gọi path/method không có trong đó.
+- Đổi sang đúng spec ở mọi ngôn ngữ: đồng bộ tên miền `POST /domain/{id}/sync`; chuyển tiếp e-mail `/domain/{id}/emforwarding`; kiểm tra tên miền `POST /domain/lookup` với `{"name": ...}`; thêm DNSSEC `PUT /domain/{id}/dnssec`, xoá `DELETE /domain/{id}/dnssec/{key}` (thiếu key = lỗi tham số, không gửi request); sửa IP bare metal `POST /service/{id}/ips/{ip}`; nguồn `POST /service/{id}/poweron|poweroff|reboot` (bí danh on/start, off/stop/shutdown, restart/reset; giá trị khác = lỗi tham số); biểu đồ băng thông `GET /service/{id}/bandwidth`; IP theo interface `GET /service/{id}/vms/{vm}/ips?iface=...`; cập nhật template AI Factory (Java/C#/Ruby) `POST /service/{id}/templates/{tid}/update`.
+- SDK v1 (C, Clojure, F#, Julia, Objective-C, OCaml, PowerShell, R, Shell): placeholder như `{id}` nay được điền từ tham số cùng tên (trước đây gửi nguyên văn); thiếu giá trị là lỗi phía client. Thêm preset URL OTE. Một số bản không biên dịch/nạp được (C, F#, `deps.edn` Clojure, Julia, tên module OCaml, header Objective-C, scope module PowerShell) đã được sửa, nhưng vẫn do cộng đồng duy trì và không kiểm trong CI.
+- `mcp/server.js`: start/stop dùng `poweron`/`poweroff`, vùng DNS dùng `GET /dns` (1.0.1).
+- Phiên bản thống nhất 2.3.0 ở mọi gói (Go, Python, Node.js, Rust, Java, C#, Ruby, PHP vẫn ghi 2.1.0 ở tag v2.2.0).
+
+### Ngừng hỗ trợ
+- Các hàm mà endpoint không có trong User API giữ nguyên tên và chữ ký nhưng báo lỗi mới *EndpointNotAvailable* (`EndpointNotAvailableError` / `EndpointNotAvailableException`, Go `ErrEndpointNotAvailable`, Rust `Error::EndpointNotAvailable`, Swift `.endpointNotAvailable`) mà không gửi request: toàn bộ `ProxmoxBackup` (`service/{id}/pbs*`), `EmailMfaV2`, `PasskeyV2`, `Vneidekyc`; ở CloudInstance: dung lượng đĩa, liệt kê/đổi cỡ storage, liệt kê/tạo image, thêm/xoá IP VM, đọc/ghi rDNS VM (dùng rDNS của NetworkServices trên `service/{id}/rdns`) và rebuild network; `setHostname` VM của CloudService (dùng `setHostname` của BareMetal trên `service/{id}/hostname`). Trước đây các hàm này nhận 404.
+
+### Thay đổi
+- Hướng dẫn cài: gói npm và PyPI chưa đăng, nên Node.js cài từ `hitechcloud-sdk-<version>.tgz` gắn vào GitHub Release (job `assets` mới trong `release.yml`, gắn cả sdist/wheel Python) và Python cài từ git tag; Java/Kotlin từ GitHub Packages, C# build từ mã nguồn, Ruby từ git. Bảng "Nhóm API" trong README sinh từ spec.
+- Java: thêm `deleteDnssec(id, key)`; `deleteDnssec(id)` ngừng hỗ trợ. C#: `DeleteDnssecAsync` nhận `key` tuỳ chọn, `data` của `PowerAsync` thành tuỳ chọn. Python `delete_dnssec_record` nhận `key` tuỳ chọn. Ruby `delete_dnssec(id, key = nil)`. Swift: thêm case `HiTechCloudError.Kind.endpointNotAvailable` (câu `switch` vét cạn cần thêm).
+
 ## [2.2.0] - 2026-12-27
 
 ### Thêm mới

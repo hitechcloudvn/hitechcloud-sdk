@@ -36,4 +36,3 @@ function Get-HCSslListServerSoftware {
     Invoke-HCRequest -Method "GET" -Path "/api/certificate/order/{product_id}/software" -Params $Params
 }
 
-Export-ModuleMember -Function *

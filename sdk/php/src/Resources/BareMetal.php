@@ -129,7 +129,7 @@ class BareMetal extends BaseResource
      */
     public function updateIp(int $serviceId, string $ip, array $data): array
     {
-        return $this->http->put('/service/' . $serviceId . '/ips/' . $ip, $data);
+        return $this->http->post('/service/' . $serviceId . '/ips/' . $ip, $data);
     }
 
     /**
@@ -157,13 +157,21 @@ class BareMetal extends BaseResource
     }
 
     /**
-     * Power action
+     * Power action: POST /service/{id}/poweron, /poweroff or /reboot.
+     * Accepted (case-insensitive): poweron, on, start; poweroff, off, stop, shutdown; reboot, restart, reset.
+     *
+     * @throws \InvalidArgumentException for any other action (no request is sent)
      */
     public function powerAction(int $serviceId, string $action): array
     {
-        $routes = ['reboot' => 'reboot', 'poweroff' => 'poweroff', 'off' => 'poweroff', 'poweron' => 'poweron', 'on' => 'poweron'];
+        $routes = [
+            'poweron' => 'poweron', 'on' => 'poweron', 'start' => 'poweron',
+            'poweroff' => 'poweroff', 'off' => 'poweroff', 'stop' => 'poweroff', 'shutdown' => 'poweroff',
+            'reboot' => 'reboot', 'restart' => 'reboot', 'reset' => 'reboot',
+        ];
+        $action = strtolower(trim($action));
         if (!isset($routes[$action])) {
-            throw new \InvalidArgumentException('Unsupported power action: ' . $action);
+            throw new \InvalidArgumentException('Unsupported power action: ' . $action . ' (use poweron, poweroff or reboot)');
         }
         return $this->http->post('/service/' . $serviceId . '/' . $routes[$action]);
     }

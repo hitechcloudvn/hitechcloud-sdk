@@ -96,3 +96,18 @@ export function errorForResponse(
   if (status >= 500) return new ServerError(message, status, body, headers);
   return new HiTechCloudError(message, status, body, headers);
 }
+
+/**
+ * The SDK method's endpoint is not part of the HiTechCloud User API (openapi.json); no request was sent.
+ * `operation` is the SDK method, `endpoint` the old request (e.g. `GET service/{id}/pbs`).
+ */
+export class EndpointNotAvailableError extends HiTechCloudError {
+  readonly operation: string;
+  readonly endpoint: string;
+
+  constructor(operation: string, endpoint: string, hint = "") {
+    super(`${operation} is not available in the HiTechCloud User API (${endpoint})${hint ? `; ${hint}` : ""}`);
+    this.operation = operation;
+    this.endpoint = endpoint;
+  }
+}

@@ -106,5 +106,62 @@ namespace HiTechCloud.SDK.Tests
             Assert.Contains("\"mfa_token\":\"abc\"", h2.Bodies[1]);
             Assert.Equal("jwt", c.Http.Token);
         }
+
+        [Fact]
+        public async Task RemappedEndpointsFollowTheSpec()
+        {
+            var h = new StubHandler();
+            for (var i = 0; i < 13; i++) h.Reply(200, "{\"success\":true}");
+            var c = Client(h);
+            await c.Domains.SyncDomainAsync(7);
+            await c.Domains.EmailForwardingAsync(7);
+            await c.Domains.UpdateEmailForwardingAsync(7, new Dictionary<string, object> { ["from"] = "a@x.vn", ["to"] = "b@y.vn" });
+            await c.Domains.AvailabilityAsync("example.vn");
+            await c.DnsManage.CreateDnssecAsync(7, new Dictionary<string, object> { ["flags"] = "257" });
+            await c.DnsManage.DeleteDnssecAsync(7, "k1");
+            await c.BareMetal.UpdateIpAsync(5, "10", new Dictionary<string, object> { ["domain"] = "h.example.vn" });
+            await c.BareMetal.PowerAsync(5, "on");
+            await c.BareMetal.PowerAsync(5, "SHUTDOWN");
+            await c.BareMetal.PowerAsync(5, "restart");
+            await c.Hosting.BandwidthGraphsAsync(5);
+            await c.CloudInstance.InterfaceIpsAsync(5, 9, "eth0");
+            await c.AiFactory.UpdateTemplateAsync(5, 3, new Dictionary<string, object> { ["name"] = "t" });
+            var want = new[]
+            {
+                ("POST", "/api/domain/7/sync"), ("GET", "/api/domain/7/emforwarding"), ("PUT", "/api/domain/7/emforwarding"),
+                ("POST", "/api/domain/lookup"), ("PUT", "/api/domain/7/dnssec"), ("DELETE", "/api/domain/7/dnssec/k1"),
+                ("POST", "/api/service/5/ips/10"), ("POST", "/api/service/5/poweron"), ("POST", "/api/service/5/poweroff"),
+                ("POST", "/api/service/5/reboot"), ("GET", "/api/service/5/bandwidth"), ("GET", "/api/service/5/vms/9/ips?iface=eth0"),
+                ("POST", "/api/service/5/templates/3/update"),
+            };
+            Assert.Equal(want.Length, h.Requests.Count);
+            for (var i = 0; i < want.Length; i++)
+            {
+                Assert.Equal(want[i].Item1, h.Requests[i].Method.Method);
+                Assert.Equal(want[i].Item2, h.Requests[i].RequestUri!.PathAndQuery);
+            }
+            Assert.Contains("\"name\":\"example.vn\"", h.Bodies[3]);
+        }
+
+        [Fact]
+        public async Task UnavailableEndpointsFailWithoutRequest()
+        {
+            var h = new StubHandler();
+            var c = Client(h);
+#pragma warning disable CS0618 // obsolete members are exercised on purpose
+            var e = await Assert.ThrowsAsync<EndpointNotAvailableException>(() => c.ProxmoxBackup.PbsAsync(5));
+            Assert.Contains("not available in the HiTechCloud User API", e.Message);
+            await Assert.ThrowsAsync<EndpointNotAvailableException>(() => c.CloudInstance.DiskUsageAsync(5, 9));
+            await Assert.ThrowsAsync<EndpointNotAvailableException>(() => c.CloudInstance.AddVmIpAsync(5, 9, new Dictionary<string, object>()));
+            await Assert.ThrowsAsync<EndpointNotAvailableException>(() => c.CloudService.SetHostnameAsync(5, 9, new Dictionary<string, object>()));
+            await Assert.ThrowsAsync<EndpointNotAvailableException>(() => c.EmailMfaV2.StatusAsync("client", 1));
+            await Assert.ThrowsAsync<EndpointNotAvailableException>(() => c.PasskeyV2.StatusAsync("client", 1));
+            await Assert.ThrowsAsync<EndpointNotAvailableException>(() => c.Vneidekyc.ClientStatusAsync(1));
+#pragma warning restore CS0618
+            Assert.True(typeof(HiTechCloudException).IsAssignableFrom(typeof(EndpointNotAvailableException)));
+            await Assert.ThrowsAsync<ArgumentException>(() => c.BareMetal.PowerAsync(5, "explode"));
+            await Assert.ThrowsAsync<ArgumentException>(() => c.DnsManage.DeleteDnssecAsync(7));
+            Assert.Empty(h.Requests);
+        }
     }
 }

@@ -84,7 +84,7 @@ public class BareMetal : BaseResource
 
     public async Task<Dictionary<string, object?>> UpdateIpAsync(int id, string ip, Dictionary<string, object> data)
     {
-        return await Http.PutAsync(string.Format("/service/{0}/ips/{1}", id, ip), data);
+        return await Http.PostAsync(string.Format("/service/{0}/ips/{1}", id, ip), data);
     }
 
     public async Task<Dictionary<string, object?>> ReinstallAsync(int id)
@@ -102,10 +102,22 @@ public class BareMetal : BaseResource
         return await Http.GetAsync(string.Format("/service/{0}/status", id));
     }
 
-    public async Task<Dictionary<string, object?>> PowerAsync(int id, string action, Dictionary<string, object> data)
+    /// <summary>
+    /// POST /service/{id}/poweron, /poweroff or /reboot. Accepted actions (case-insensitive): poweron, on, start;
+    /// poweroff, off, stop, shutdown; reboot, restart, reset. Anything else throws <see cref="ArgumentException"/>.
+    /// </summary>
+    public async Task<Dictionary<string, object?>> PowerAsync(int id, string action, Dictionary<string, object>? data = null)
     {
-        return await Http.PostAsync(string.Format("/service/{0}/power/{1}", id, action), data);
+        return await Http.PostAsync(string.Format("/service/{0}/{1}", id, PowerRoute(action)), data);
     }
+
+    internal static string PowerRoute(string? action) => (action ?? "").Trim().ToLowerInvariant() switch
+    {
+        "poweron" or "on" or "start" => "poweron",
+        "poweroff" or "off" or "stop" or "shutdown" => "poweroff",
+        "reboot" or "restart" or "reset" => "reboot",
+        _ => throw new ArgumentException($"Unsupported power action: {action} (use poweron, poweroff or reboot)", nameof(action)),
+    };
 
     public async Task<Dictionary<string, object?>> ServerStockAsync()
     {

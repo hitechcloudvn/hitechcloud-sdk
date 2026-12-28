@@ -18,8 +18,11 @@ func (r *CloudServiceResource) Reset(serviceId int, vmId int) (map[string]interf
 }
 
 // SetHostname - Set hostname
+//
+// Deprecated: POST service/{id}/vms/{}/hostname is not part of the HiTechCloud User API; this method
+// returns an *EndpointNotAvailableError (errors.Is(err, ErrEndpointNotAvailable)) without sending a request.
 func (r *CloudServiceResource) SetHostname(serviceId int, vmId int, data map[string]interface{}) (map[string]interface{}, error) {
-	return r.client.Post(fmt.Sprintf("/service/%d/vms/%d/hostname", serviceId, vmId), data)
+	return notAvailable("CloudService.SetHostname", "POST service/{id}/vms/{}/hostname", "use BareMetal.SetHostname (service/{id}/hostname)")
 }
 
 // GetIpPool - Get IP pool

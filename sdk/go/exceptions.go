@@ -107,3 +107,31 @@ func mapError(statusCode int, data map[string]interface{}, body []byte, retryAft
 		return &base
 	}
 }
+
+// ErrEndpointNotAvailable is matched (errors.Is) by the error returned from SDK methods whose
+// endpoint is not part of the HiTechCloud User API (openapi.json). No request is sent.
+var ErrEndpointNotAvailable = errors.New("hitechcloud: endpoint not available in the User API")
+
+// EndpointNotAvailableError is returned, without sending a request, by deprecated SDK methods whose
+// endpoint is not part of the HiTechCloud User API. Operation is the SDK method, Endpoint the old
+// request (e.g. "GET service/{id}/pbs").
+type EndpointNotAvailableError struct {
+	HiTechCloudError
+	Operation string
+	Endpoint  string
+}
+
+// Is reports whether target is ErrEndpointNotAvailable.
+func (e *EndpointNotAvailableError) Is(target error) bool { return target == ErrEndpointNotAvailable }
+
+func notAvailable(operation, endpoint, hint string) (map[string]interface{}, error) {
+	msg := fmt.Sprintf("%s is not available in the HiTechCloud User API (%s)", operation, endpoint)
+	if hint != "" {
+		msg += "; " + hint
+	}
+	return nil, &EndpointNotAvailableError{HiTechCloudError{Message: msg}, operation, endpoint}
+}
+
+func invalidArgument(msg string) error {
+	return &ValidationError{HiTechCloudError{Message: msg}}
+}

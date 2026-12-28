@@ -4,38 +4,38 @@ namespace HiTechCloud.SDK
 type AffiliateResource(httpClient: HttpClient) =
 
     /// GET /api/affiliates/summary - Get Affiliate summary
-    member this.GetSummary() =
+    member this.GetSummary(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/affiliates/summary")
+            return! httpClient.RequestAsync("GET", "/api/affiliates/summary", defaultArg parameters Map.empty)
         }
 
     /// GET /api/affiliates/campaigns - Get Affiliate campaigns
-    member this.ListCampaigns() =
+    member this.ListCampaigns(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/affiliates/campaigns")
+            return! httpClient.RequestAsync("GET", "/api/affiliates/campaigns", defaultArg parameters Map.empty)
         }
 
     /// GET /api/affiliates/commissions - Get Affiliate commissions
-    member this.ListCommissions() =
+    member this.ListCommissions(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/affiliates/commissions")
+            return! httpClient.RequestAsync("GET", "/api/affiliates/commissions", defaultArg parameters Map.empty)
         }
 
     /// GET /api/affiliates/payouts - Get Affiliate payouts
-    member this.ListPayouts() =
+    member this.ListPayouts(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/affiliates/payouts")
+            return! httpClient.RequestAsync("GET", "/api/affiliates/payouts", defaultArg parameters Map.empty)
         }
 
     /// GET /api/affiliates/vouchers - Get Affiliate vouchers
-    member this.ListVouchers() =
+    member this.ListVouchers(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/affiliates/vouchers")
+            return! httpClient.RequestAsync("GET", "/api/affiliates/vouchers", defaultArg parameters Map.empty)
         }
 
     /// GET /api/affiliates/commissionplans - Get Affiliate commission plans
-    member this.ListCommissionPlans() =
+    member this.ListCommissionPlans(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/affiliates/commissionplans")
+            return! httpClient.RequestAsync("GET", "/api/affiliates/commissionplans", defaultArg parameters Map.empty)
         }
 

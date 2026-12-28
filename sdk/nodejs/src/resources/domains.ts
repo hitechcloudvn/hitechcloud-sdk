@@ -38,9 +38,9 @@ export class DomainsResource extends BaseResource {
     return this.t.request("GET", `/domain/${seg(domainId)}/epp`);
   }
 
-  /** GET /domain/{id}/sync - Sync domain */
+  /** POST /domain/{id}/sync - Sync domain */
   sync(domainId: PathParam): Promise<JsonObject> {
-    return this.t.request("GET", `/domain/${seg(domainId)}/sync`);
+    return this.t.request("POST", `/domain/${seg(domainId)}/sync`);
   }
 
   /** GET /domain/{id}/reglock - Get registrar lock */
@@ -68,19 +68,19 @@ export class DomainsResource extends BaseResource {
     return this.t.request("PUT", `/domain/${seg(domainId)}/contact`, { body: data });
   }
 
-  /** GET /domain/{id}/email/forwarding - Get email forwarding */
+  /** GET /domain/{id}/emforwarding - Get email forwarding */
   getEmailForwarding(domainId: PathParam): Promise<JsonObject> {
-    return this.t.request("GET", `/domain/${seg(domainId)}/email/forwarding`);
+    return this.t.request("GET", `/domain/${seg(domainId)}/emforwarding`);
   }
 
-  /** PUT /domain/{id}/email/forwarding - Set email forwarding */
+  /** PUT /domain/{id}/emforwarding - Set email forwarding */
   setEmailForwarding(domainId: PathParam, data: JsonObject = {}): Promise<JsonObject> {
-    return this.t.request("PUT", `/domain/${seg(domainId)}/email/forwarding`, { body: data });
+    return this.t.request("PUT", `/domain/${seg(domainId)}/emforwarding`, { body: data });
   }
 
-  /** GET /domain/availability/{domain} - Check availability */
+  /** POST /domain/lookup - Check availability (body {"name": domain}) */
   checkAvailability(domain: PathParam): Promise<JsonObject> {
-    return this.t.request("GET", `/domain/availability/${seg(domain)}`);
+    return this.t.request("POST", "/domain/lookup", { body: { name: String(domain) } });
   }
 
   /** GET /domain/order - List domain orders */

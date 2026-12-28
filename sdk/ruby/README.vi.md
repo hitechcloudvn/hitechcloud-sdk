@@ -16,16 +16,15 @@ ote = HiTechCloud::Client.new(base_url: 'ote', email: 'demo@ote.hitechcloud.vn',
 raw = client.request(:get, '/details')
 ```
 
-JWT được làm mới một lần khi gặp `401` (`POST /token`); bước 2FA gửi mã trong `code`/`mfa` theo phản hồi của máy chủ. `429` được thử lại cho mọi phương thức, `502`/`503`/`504` chỉ cho GET, theo `Retry-After`. User-Agent: `hitechcloud-sdk-ruby/2.1.0`. Tài liệu: <https://developers.hitechcloud.vn/sdk>
+JWT được làm mới một lần khi gặp `401` (`POST /token`); bước 2FA gửi mã trong `code`/`mfa` theo phản hồi của máy chủ. `429` được thử lại cho mọi phương thức, `502`/`503`/`504` chỉ cho GET, theo `Retry-After`. User-Agent: `hitechcloud-sdk-ruby/2.3.0`. Tài liệu: <https://developers.hitechcloud.vn/sdk>
 
 ## Cài đặt
 
+Gem chưa có trên rubygems.org; cài từ tag git (hoặc từ GitHub Packages):
+
 ```ruby
 # Trong Gemfile của bạn
-gem 'hitechcloud'
-
-# Hoặc cài đặt trực tiếp
-gem install hitechcloud
+gem "hitechcloud", git: "https://github.com/hitechcloudvn/hitechcloud-sdk", glob: "sdk/ruby/*.gemspec", tag: "v2.3.0"
 ```
 
 ## Bắt đầu nhanh
@@ -236,10 +235,14 @@ rescue HiTechCloud::RateLimitError => e
   puts "Rate limited, retry after: #{e.retry_after}s"
 rescue HiTechCloud::ValidationError => e
   puts "Validation error: #{e.message}"
+rescue HiTechCloud::EndpointNotAvailableError => e
+  puts "Not in the User API: #{e.message}"
 rescue HiTechCloud::ServerError => e
   puts "Server error: #{e.message}"
 end
 ```
+
+Từ 2.3.0 các hàm có endpoint không nằm trong User API (`proxmox_backup`, `passkey_v2`, `email_mfa_v2`, `vneidekyc`, và `cloud_instance` storage/images/rDNS/thêm-xoá IP VM/`rebuild_network`, `cloud_service.set_hostname`) bị đánh dấu deprecated và ném `HiTechCloud::EndpointNotAvailableError` (con của `HiTechCloud::Error`), không gửi request.
 
 ## Giấy phép
 

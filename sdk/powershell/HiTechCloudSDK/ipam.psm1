@@ -24,4 +24,3 @@ function Get-HCIpamSetRdns {
     Invoke-HCRequest -Method "POST" -Path "/api/service/{id}/htcipam/rdns" -Params $Params
 }
 
-Export-ModuleMember -Function *

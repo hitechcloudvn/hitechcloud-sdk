@@ -4,56 +4,56 @@ namespace HiTechCloud.SDK
 type CloudVmResource(httpClient: HttpClient) =
 
     /// GET /api/service/{id}/upgrade - List resource upgrade options
-    member this.GetUpgradeOptions() =
+    member this.GetUpgradeOptions(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/service/{id}/upgrade")
+            return! httpClient.RequestAsync("GET", "/api/service/{id}/upgrade", defaultArg parameters Map.empty)
         }
 
     /// POST /api/service/{id}/upgrade - Estimate or request upgrade
-    member this.RequestUpgrade() =
+    member this.RequestUpgrade(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/service/{id}/upgrade")
+            return! httpClient.RequestAsync("POST", "/api/service/{id}/upgrade", defaultArg parameters Map.empty)
         }
 
     /// GET /api/service/{id}/resources - Show available and used resources
-    member this.GetResources() =
+    member this.GetResources(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/service/{id}/resources")
+            return! httpClient.RequestAsync("GET", "/api/service/{id}/resources", defaultArg parameters Map.empty)
         }
 
     /// GET /api/service/{id}/templates/{vmid} - List rebuild templates
-    member this.ListRebuildTemplates() =
+    member this.ListRebuildTemplates(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/service/{id}/templates/{vmid}")
+            return! httpClient.RequestAsync("GET", "/api/service/{id}/templates/{vmid}", defaultArg parameters Map.empty)
         }
 
     /// GET /api/service/{id}/vms/{vmid}/usage/memory - Memory usage graph
-    member this.GetMemoryUsage() =
+    member this.GetMemoryUsage(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/service/{id}/vms/{vmid}/usage/memory")
+            return! httpClient.RequestAsync("GET", "/api/service/{id}/vms/{vmid}/usage/memory", defaultArg parameters Map.empty)
         }
 
     /// GET /api/service/{id}/vms/{vmid}/images - List ISO images for VM
-    member this.ListIsoImages() =
+    member this.ListIsoImages(?parameters: Map<string, string>) =
         async {
-            return! httpClient.getAsync("/api/service/{id}/vms/{vmid}/images")
+            return! httpClient.RequestAsync("GET", "/api/service/{id}/vms/{vmid}/images", defaultArg parameters Map.empty)
         }
 
     /// POST /api/service/{id}/vms/{vmid}/images - Mount/Unmount ISO image
-    member this.MountIso() =
+    member this.MountIso(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/service/{id}/vms/{vmid}/images")
+            return! httpClient.RequestAsync("POST", "/api/service/{id}/vms/{vmid}/images", defaultArg parameters Map.empty)
         }
 
     /// POST /api/service/{id}/vms/{vmid}/boot - Change boot order
-    member this.SetBootOrder() =
+    member this.SetBootOrder(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/service/{id}/vms/{vmid}/boot")
+            return! httpClient.RequestAsync("POST", "/api/service/{id}/vms/{vmid}/boot", defaultArg parameters Map.empty)
         }
 
     /// POST /api/service/{id}/vms/{vmid}/tuntap - Enable PXE
-    member this.EnablePxe() =
+    member this.EnablePxe(?parameters: Map<string, string>) =
         async {
-            return! httpClient.postAsync("/api/service/{id}/vms/{vmid}/tuntap")
+            return! httpClient.RequestAsync("POST", "/api/service/{id}/vms/{vmid}/tuntap", defaultArg parameters Map.empty)
         }
 

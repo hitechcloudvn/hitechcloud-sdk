@@ -9,34 +9,40 @@ public class EmailMfaV2 extends BaseResource {
         super(http);
     }
 
-    /** Get status */
+    /** Get status @deprecated not available in the HiTechCloud User API; always throws EndpointNotAvailableException. */
+    @Deprecated
     public Map<String, Object> status(String userType, int userId) throws Exception {
-        return http.get(String.format("/email_mfa_v2/status/%s/%s", userType, userId));
+        return notAvailable("EmailMfaV2.status", "GET email_mfa_v2/status/{user_type}/{user_id}", "use the client area");
     }
 
-    /** Send OTP */
+    /** Send OTP @deprecated not available in the HiTechCloud User API; always throws EndpointNotAvailableException. */
+    @Deprecated
     public Map<String, Object> send(Map<String, Object> data) throws Exception {
-        return http.post("/email_mfa_v2/send", data);
+        return notAvailable("EmailMfaV2.send", "POST email_mfa_v2/send", "use the client area");
     }
 
-    /** Verify OTP */
+    /** Verify OTP @deprecated not available in the HiTechCloud User API; always throws EndpointNotAvailableException. */
+    @Deprecated
     public Map<String, Object> verify(Map<String, Object> data) throws Exception {
-        return http.post("/email_mfa_v2/verify", data);
+        return notAvailable("EmailMfaV2.verify", "POST email_mfa_v2/verify", "use the client area");
     }
 
-    /** List sessions */
+    /** List sessions @deprecated not available in the HiTechCloud User API; always throws EndpointNotAvailableException. */
+    @Deprecated
     public Map<String, Object> list(String userType, int userId) throws Exception {
-        return http.get(String.format("/email_mfa_v2/list/%s/%s", userType, userId));
+        return notAvailable("EmailMfaV2.list", "GET email_mfa_v2/list/{user_type}/{user_id}", "use the client area");
     }
 
-    /** Revoke all */
+    /** Revoke all @deprecated not available in the HiTechCloud User API; always throws EndpointNotAvailableException. */
+    @Deprecated
     public Map<String, Object> revokeAll(Map<String, Object> data) throws Exception {
-        return http.post("/email_mfa_v2/revokeall", data);
+        return notAvailable("EmailMfaV2.revokeAll", "POST email_mfa_v2/revokeall", "use the client area");
     }
 
-    /** Disable MFA */
+    /** Disable MFA @deprecated not available in the HiTechCloud User API; always throws EndpointNotAvailableException. */
+    @Deprecated
     public Map<String, Object> disable(Map<String, Object> data) throws Exception {
-        return http.post("/email_mfa_v2/disable", data);
+        return notAvailable("EmailMfaV2.disable", "POST email_mfa_v2/disable", "use the client area");
     }
 
 }

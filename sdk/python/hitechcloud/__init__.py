@@ -20,6 +20,7 @@ from .config import LEGACY_URL, OTE_URL, PRESETS, PRODUCTION_URL, resolve_base_u
 from .exceptions import (
     AuthenticationError,
     AuthorizationError,
+    EndpointNotAvailableError,
     HiTechCloudError,
     NetworkError,
     NotFoundError,
@@ -45,6 +46,7 @@ __all__ = [
     "NetworkError",
     "TimeoutError",
     "TwoFactorRequiredError",
+    "EndpointNotAvailableError",
     "PRESETS",
     "PRODUCTION_URL",
     "OTE_URL",

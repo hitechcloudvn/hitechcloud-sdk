@@ -84,4 +84,3 @@ function Get-HCAffiliatesAdvancedSetLandingPage {
     Invoke-HCRequest -Method "POST" -Path "/api/affiliates_adv/{client_id}/landing-page" -Params $Params
 }
 
-Export-ModuleMember -Function *

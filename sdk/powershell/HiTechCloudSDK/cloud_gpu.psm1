@@ -36,4 +36,3 @@ function Get-HCCloudGpuRemoveFirewallRule {
     Invoke-HCRequest -Method "DELETE" -Path "/api/service/{id}/vms/firewall/{position}" -Params $Params
 }
 
-Export-ModuleMember -Function *

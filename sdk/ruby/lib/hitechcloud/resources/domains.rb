@@ -37,9 +37,9 @@ module HiTechCloud
           @http.get("/domain/%{id}/epp" % { id: id })
         end
 
-        # Sync domain
+        # Sync domain (POST /domain/{id}/sync)
         def sync_domain(id)
-          @http.get("/domain/%{id}/sync" % { id: id })
+          @http.post("/domain/%{id}/sync" % { id: id })
         end
 
         # Get reglock
@@ -69,17 +69,17 @@ module HiTechCloud
 
         # Get email forwarding
         def email_forwarding(id)
-          @http.get("/domain/%{id}/email/forwarding" % { id: id })
+          @http.get("/domain/%{id}/emforwarding" % { id: id })
         end
 
         # Update email forwarding
         def update_email_forwarding(id, data)
-          @http.put("/domain/%{id}/email/forwarding" % { id: id }, data)
+          @http.put("/domain/%{id}/emforwarding" % { id: id }, data)
         end
 
-        # Check availability
+        # Check availability (POST /domain/lookup with name=domain)
         def availability(domain)
-          @http.get("/domain/availability/%{domain}" % { domain: domain })
+          @http.post("/domain/lookup", { 'name' => domain.to_s })
         end
 
         # List domain orders

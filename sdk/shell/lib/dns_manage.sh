@@ -38,14 +38,14 @@ get-dnssec-records() {
     hc_get "/api/domain/{id}/dnssec" "$@"
 }
 
-# POST /api/domain/{id}/dnssec - Create DNSSEC record
+# PUT /api/domain/{id}/dnssec - Create DNSSEC record
 create-dnssec-record() {
-    hc_post "/api/domain/{id}/dnssec" "$@"
+    hc_put "/api/domain/{id}/dnssec" "$@"
 }
 
-# DELETE /api/domain/{id}/dnssec - Remove DNSSEC record
+# DELETE /api/domain/{id}/dnssec/{key} - Remove DNSSEC record
 delete-dnssec-record() {
-    hc_delete "/api/domain/{id}/dnssec" "$@"
+    hc_delete "/api/domain/{id}/dnssec/{key}" "$@"
 }
 
 # POST /api/domain/{id}/reg - Register domain nameserver

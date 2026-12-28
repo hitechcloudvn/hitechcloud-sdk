@@ -19,9 +19,10 @@ public class CloudService extends BaseResource {
         return http.post(String.format("/service/%s/vms/%s/reset", id, vmid), null);
     }
 
-    /** Set hostname */
+    /** Set hostname @deprecated not available in the HiTechCloud User API; always throws EndpointNotAvailableException. */
+    @Deprecated
     public Map<String, Object> setHostname(int id, int vmid, Map<String, Object> data) throws Exception {
-        return http.post(String.format("/service/%s/vms/%s/hostname", id, vmid), data);
+        return notAvailable("CloudService.setHostname", "POST service/{id}/vms/{vmid}/hostname", "use BareMetal.setHostname (service/{id}/hostname)");
     }
 
     /** Get IP pool */

@@ -60,7 +60,7 @@ list-vm-ips() {
 
 # POST /api/service/{id}/vms/{vmid}/ips - Assign IP to VM
 assign-ip() {
-    hc_post "/api/service/{id}/vms/{vmid}/ips" "$@"
+    hc_unavailable "not available in the HiTechCloud User API: POST service/{id}/vms/{vmid}/ips (list IPs with GET service/{id}/vms/{vmid}/ips; add or remove them in the client area)"
 }
 
 # GET /api/service/{id}/vms/{vmid}/interfaces - List network interfaces
@@ -80,51 +80,51 @@ get-network-usage() {
 
 # GET /api/service/{id}/vms/{vmid}/usage/disk - Disk usage graph
 get-disk-usage() {
-    hc_get "/api/service/{id}/vms/{vmid}/usage/disk" "$@"
+    hc_unavailable "not available in the HiTechCloud User API: GET service/{id}/vms/{vmid}/usage/disk (use the client area)"
 }
 
 # GET /api/service/{id}/vms/{vmid}/storage - List disks attached to VM
 list-disks() {
-    hc_get "/api/service/{id}/vms/{vmid}/storage" "$@"
+    hc_unavailable "not available in the HiTechCloud User API: GET service/{id}/vms/{vmid}/storage (use the client area)"
 }
 
 # PUT /api/service/{id}/vms/{vmid}/storage/{diskid} - Resize disk
 resize-disk() {
-    hc_put "/api/service/{id}/vms/{vmid}/storage/{diskid}" "$@"
+    hc_unavailable "not available in the HiTechCloud User API: PUT service/{id}/vms/{vmid}/storage/{diskid} (use the client area)"
 }
 
 # GET /api/service/{id}/images - List ISO images
 list-iso-images() {
-    hc_get "/api/service/{id}/images" "$@"
+    hc_unavailable "not available in the HiTechCloud User API: GET service/{id}/images (use the client area)"
 }
 
 # POST /api/service/{id}/images - Add ISO image
 add-iso-image() {
-    hc_post "/api/service/{id}/images" "$@"
+    hc_unavailable "not available in the HiTechCloud User API: POST service/{id}/images (use the client area)"
 }
 
-# GET /api/service/{id}/vms/{vmid}/interfaces/{iface}/ips - List available IPs
+# GET /api/service/{id}/vms/{vmid}/ips (iface as query) - List available IPs
 list-available-ips() {
-    hc_get "/api/service/{id}/vms/{vmid}/interfaces/{iface}/ips" "$@"
+    hc_get "/api/service/{id}/vms/{vmid}/ips" "$@"
 }
 
 # DELETE /api/service/{id}/vms/{vmid}/ips/{ipid} - Remove IP from VM
 remove-ip() {
-    hc_delete "/api/service/{id}/vms/{vmid}/ips/{ipid}" "$@"
+    hc_unavailable "not available in the HiTechCloud User API: DELETE service/{id}/vms/{vmid}/ips/{ipid} (list IPs with GET service/{id}/vms/{vmid}/ips; add or remove them in the client area)"
 }
 
 # GET /api/service/{id}/vms/{vmid}/rdns - Get reverse DNS entries
 get-rdns() {
-    hc_get "/api/service/{id}/vms/{vmid}/rdns" "$@"
+    hc_unavailable "not available in the HiTechCloud User API: GET service/{id}/vms/{vmid}/rdns (use the Network Services rDNS call (service/{id}/rdns))"
 }
 
 # POST /api/service/{id}/vms/{vmid}/rdns - Update reverse DNS entries
 update-rdns() {
-    hc_post "/api/service/{id}/vms/{vmid}/rdns" "$@"
+    hc_unavailable "not available in the HiTechCloud User API: POST service/{id}/vms/{vmid}/rdns (use the Network Services rDNS call (service/{id}/rdns))"
 }
 
 # POST /api/service/{id}/vms/{vmid}/rebuild_network - Rebuild network
 rebuild-network() {
-    hc_post "/api/service/{id}/vms/{vmid}/rebuild_network" "$@"
+    hc_unavailable "not available in the HiTechCloud User API: POST service/{id}/vms/{vmid}/rebuild_network (use the client area)"
 }
 

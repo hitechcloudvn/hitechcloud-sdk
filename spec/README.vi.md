@@ -4,7 +4,7 @@
 
 ## Các tệp
 
-- `openapi.json` — Đặc tả OpenAPI 3.0 (gốc của kho lưu trữ)
+- `openapi.json` — đặc tả User API production (Swagger 2.0, gốc kho), bản sao của https://api.hitechcloud.vn/openapi.json. Cập nhật bằng `curl -s https://api.hitechcloud.vn/openapi.json -o openapi.json`; CI (`tools/check_spec_paths.py`) báo lỗi khi SDK gọi path hoặc method không có trong đó.
 - `postman_collection.json` — Postman collection dùng để kiểm thử
 - `insomnia_config.json` — Cấu hình workspace của Insomnia
 
