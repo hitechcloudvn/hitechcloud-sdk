@@ -1,15 +1,25 @@
-> **English** | [Tiếng Việt](README.vi.md)
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="HiTechCloud User API SDK: Services, domains, DNS, billing and tickets of your HiTechCloud account in eleven languages"></p>
 
 # HiTechCloud User API SDK
 
-[![CI](https://github.com/hitechcloudvn/hitechcloud-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-sdk/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+**English** · [Tiếng Việt](README.vi.md)
 
-Official multi-language SDK for the [HiTechCloud User API](https://developers.hitechcloud.vn/user-api): services, domains, DNS, billing, support tickets, SSL certificates and more (353 operations on 297 paths in 51 groups, matching `openapi.json`).
+Client libraries for the [HiTechCloud User API](https://developers.hitechcloud.vn/user-api), the same account API that the customer portal offers: 353 operations on 297 paths in 51 groups. Customers and partners use them for scripts, internal tools and integrations. You need a personal access token from my.hitechcloud.vn, or the public demo account of the OTE sandbox.
 
-Documentation: <https://developers.hitechcloud.vn/sdk>
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/hitechcloud-sdk-en.pptx), [PDF](docs/presentation/hitechcloud-sdk-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="What the v2 SDKs share: Three ways to sign in; Bounded retries; Typed errors; Pagination; OTE sandbox; Checked paths"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Create a token → Set the environment → Call a group → Handle errors"></p>
 
 ## Base URL and environments
+
+[![CI](https://github.com/hitechcloudvn/hitechcloud-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-sdk/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+Documentation: <https://developers.hitechcloud.vn/sdk>
 
 | Preset | Base URL | Use |
 |--------|----------|-----|
@@ -32,13 +42,13 @@ Every v2 SDK reads the same environment variables:
 
 ## Authentication
 
-1. **Personal access token (recommended for scripts, CI and CLI).** Create one at my.hitechcloud.vn → **API & MCP**, then export `HITECHCLOUD_TOKEN=hbuat_...`. Sent as `Authorization: Bearer hbuat_...`; never refreshed.
+1. **Personal access token (recommended for scripts, CI and CLI).** Create one at my.hitechcloud.vn, **API & MCP**, then export `HITECHCLOUD_TOKEN=hbuat_...`. Sent as `Authorization: Bearer hbuat_...`; never refreshed.
 2. **Email and password.** `POST /login` returns `{token, refresh}`; the SDK logs in lazily, refreshes once with `POST /token` when a request gets `401`, and retries that request once.
 3. **Two-factor authentication.** If the server response to `/login` asks for a second factor, the SDK calls your handler (or uses the code you passed) and sends the login again with the code in `code`/`mfa`. Without a code it raises a typed *TwoFactorRequired* error carrying the server challenge.
 
 Public OTE demo account (sandbox only): `demo@ote.hitechcloud.vn` / `ote-demo-2026`.
 
-## Reliability built in
+## Retries, errors and pagination
 
 1. Bounded retries: `429` for every method, `502`/`503`/`504` and network errors only for `GET`/`HEAD`; waits follow `Retry-After`, otherwise exponential backoff with jitter; waits longer than 30 s are not taken (you get a rate-limit error with `retryAfter`).
 2. Per-request timeout (30 s default) and `User-Agent: hitechcloud-sdk-<lang>/<version>`.
@@ -166,29 +176,29 @@ Java, C# and Ruby follow the same model; see each folder under [`sdk/`](sdk).
 
 Every call an SDK makes is checked in CI against [`openapi.json`](openapi.json), a copy of the production spec <https://api.hitechcloud.vn/openapi.json> (`tools/check_spec_paths.py`). Since 2.3.0 the methods whose endpoint does not exist (Proxmox Backup `service/{id}/pbs*`, VM storage/images/rDNS/hostname/rebuild-network, `EmailMfaV2`, `PasskeyV2`, `Vneidekyc`) keep their names but raise an *EndpointNotAvailable* error without sending a request; see [CHANGELOG.md](CHANGELOG.md).
 
-## Supported Languages
+## Languages
 
 | Language | Package | Status |
 |----------|---------|--------|
-| Python | `hitechcloud-sdk` (git tag; PyPI later) | ✅ v2 (retry, refresh, 2FA) |
-| TypeScript / Node.js | `hitechcloud-sdk` (release tarball; npm later) | ✅ v2 (retry, refresh, 2FA) |
-| PHP | `hitechcloud/sdk` (Composer) | ✅ v2 (retry, refresh, 2FA) |
-| Go | `github.com/hitechcloudvn/hitechcloud-sdk/sdk/go/v2` | ✅ v2 (retry, refresh, 2FA) |
-| Ruby | `hitechcloud` (GitHub Packages / git) | ✅ v2 (retry, refresh, 2FA) |
-| Java | `vn.hitechcloud:hitechcloud-sdk` (GitHub Packages) | ✅ v2 (retry, refresh, 2FA) |
-| C# | `HiTechCloud.SDK` (build from source) | ✅ v2 (retry, refresh, 2FA) |
-| Kotlin | `vn.hitechcloud:hitechcloud-sdk-kotlin` (GitHub Packages) | ✅ v2 (retry, refresh, 2FA) |
-| Swift | `HiTechCloudSDK` (SwiftPM, root `Package.swift`) | ✅ v2 (retry, refresh, 2FA) |
-| Rust | `hitechcloud-sdk` (crates.io) | ✅ v2 (retry, refresh, 2FA) |
-| Dart/Flutter | `hitechcloud_sdk` (git; pub.dev later) | ✅ v2 (retry, refresh, 2FA) |
-| R | `hitechcloudsdk` (CRAN) | ✅ |
-| Julia | `HiTechCloudSDK.jl` | ✅ |
-| Clojure | `hitechcloud/sdk` (Clojars) | ✅ |
-| OCaml | `hitechcloud-sdk` (opam) | ✅ |
-| Objective-C | HiTechCloudSDK (CocoaPods) | ✅ |
-| Shell (Bash) | `hitechcloud.sh` | ✅ |
-| PowerShell | `HiTechCloud.SDK` | ✅ |
-| C (libcurl) | `libhitechcloud` | ✅ |
+| Python | `hitechcloud-sdk` (git tag; PyPI later) | v2 (retry, refresh, 2FA) |
+| TypeScript / Node.js | `hitechcloud-sdk` (release tarball; npm later) | v2 (retry, refresh, 2FA) |
+| PHP | `hitechcloud/sdk` (Composer) | v2 (retry, refresh, 2FA) |
+| Go | `github.com/hitechcloudvn/hitechcloud-sdk/sdk/go/v2` | v2 (retry, refresh, 2FA) |
+| Ruby | `hitechcloud` (GitHub Packages / git) | v2 (retry, refresh, 2FA) |
+| Java | `vn.hitechcloud:hitechcloud-sdk` (GitHub Packages) | v2 (retry, refresh, 2FA) |
+| C# | `HiTechCloud.SDK` (build from source) | v2 (retry, refresh, 2FA) |
+| Kotlin | `vn.hitechcloud:hitechcloud-sdk-kotlin` (GitHub Packages) | v2 (retry, refresh, 2FA) |
+| Swift | `HiTechCloudSDK` (SwiftPM, root `Package.swift`) | v2 (retry, refresh, 2FA) |
+| Rust | `hitechcloud-sdk` (crates.io) | v2 (retry, refresh, 2FA) |
+| Dart/Flutter | `hitechcloud_sdk` (git; pub.dev later) | v2 (retry, refresh, 2FA) |
+| R | `hitechcloudsdk` (`sdk/r`) | v1, build from source |
+| Julia | `HiTechCloudSDK.jl` | v1, build from source |
+| Clojure | `hitechcloud/sdk` (`sdk/clojure`) | v1, build from source |
+| OCaml | `hitechcloud-sdk` (`sdk/ocaml`) | v1, build from source |
+| Objective-C | HiTechCloudSDK (`sdk/objc`) | v1, build from source |
+| Shell (Bash) | `hitechcloud.sh` | v1, build from source |
+| PowerShell | `HiTechCloud.SDK` | v1, build from source |
+| C (libcurl) | `libhitechcloud` | v1, build from source |
 
 The other languages (R, Julia, Clojure, OCaml, Objective-C, Shell, PowerShell, C, F#) are **v1, community-maintained and not tested in CI**: no retry/refresh/2FA, and their paths carry `/api`, so use the base URL without it (`https://api.hitechcloud.vn`, OTE `https://ote.hitechcloud.vn`, available as a preset since 2.3.0). Path parameters are passed by name, e.g. `id=123` fills `{id}`; before 2.3.0 the placeholders were sent literally and those calls failed. Prefer a v2 SDK for production use.
 
@@ -283,3 +293,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md) and [LICENS
 ## Support
 
 Open a support ticket at my.hitechcloud.vn, or an issue at <https://github.com/hitechcloudvn/hitechcloud-sdk/issues>. Service status: <https://hitechcloud.vn/trang-thai-dich-vu/>.
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)

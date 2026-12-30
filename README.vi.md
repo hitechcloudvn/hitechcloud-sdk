@@ -1,15 +1,25 @@
-> [English](README.md) | **Tiếng Việt**
+<p align="center"><img src="docs/presentation/images/banner-vi.png" alt="SDK User API HiTechCloud: Dịch vụ, tên miền, DNS, hoá đơn và phiếu hỗ trợ của tài khoản HiTechCloud trong 11 ngôn ngữ"></p>
 
-# HiTechCloud User API SDK
+# SDK User API HiTechCloud
 
-[![CI](https://github.com/hitechcloudvn/hitechcloud-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-sdk/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[English](README.md) · **Tiếng Việt**
 
-SDK đa ngôn ngữ chính thức cho [HiTechCloud User API](https://developers.hitechcloud.vn/user-api): dịch vụ, tên miền, DNS, hoá đơn, phiếu hỗ trợ, chứng chỉ SSL và nhiều hơn nữa (353 thao tác trên 297 path, 51 nhóm, khớp `openapi.json`).
+Thư viện gọi [HiTechCloud User API](https://developers.hitechcloud.vn/user-api), API tài khoản khách hàng gồm 353 thao tác trên 297 đường dẫn, chia thành 51 nhóm. Khách hàng và đối tác dùng để viết script, công cụ nội bộ và tích hợp. Bạn cần token cá nhân tạo tại my.hitechcloud.vn, hoặc dùng tài khoản demo công khai của sandbox OTE.
 
-Tài liệu: <https://developers.hitechcloud.vn/sdk>
+**Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/hitechcloud-sdk-vi.pptx), [PDF](docs/presentation/hitechcloud-sdk-vi.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-vi.png" alt="Các SDK v2 có chung: Ba cách đăng nhập; Thử lại có giới hạn; Lỗi có kiểu; Phân trang; Sandbox OTE; Đường dẫn được đối chiếu"></p>
+
+## Cách hoạt động
+
+<p align="center"><img src="docs/presentation/images/flow-vi.png" alt="Tạo token → Đặt biến môi trường → Gọi một nhóm → Xử lý lỗi"></p>
 
 ## Base URL và môi trường
+
+[![CI](https://github.com/hitechcloudvn/hitechcloud-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-sdk/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+Tài liệu: <https://developers.hitechcloud.vn/sdk>
 
 | Preset | Base URL | Dùng cho |
 |--------|----------|----------|
@@ -32,13 +42,13 @@ Mọi SDK v2 đọc chung các biến môi trường:
 
 ## Xác thực
 
-1. **Token cá nhân (khuyên dùng cho script, CI, CLI).** Tạo tại my.hitechcloud.vn → **API & MCP**, rồi `export HITECHCLOUD_TOKEN=hbuat_...`. Gửi dạng `Authorization: Bearer hbuat_...`; không làm mới.
+1. **Token cá nhân (khuyên dùng cho script, CI, CLI).** Tạo tại my.hitechcloud.vn, **API & MCP**, rồi `export HITECHCLOUD_TOKEN=hbuat_...`. Gửi dạng `Authorization: Bearer hbuat_...`; không làm mới.
 2. **Email và mật khẩu.** `POST /login` trả `{token, refresh}`; SDK đăng nhập khi cần, gặp `401` thì làm mới một lần bằng `POST /token` rồi gửi lại yêu cầu đó một lần.
 3. **Xác thực hai lớp.** Nếu phản hồi của máy chủ cho `/login` yêu cầu lớp thứ hai, SDK gọi hàm xử lý của bạn (hoặc dùng mã bạn truyền) và gửi lại đăng nhập kèm mã trong trường `code`/`mfa`. Không có mã thì SDK ném lỗi *TwoFactorRequired* có kiểu, kèm nội dung yêu cầu của máy chủ.
 
 Tài khoản demo OTE công khai (chỉ sandbox): `demo@ote.hitechcloud.vn` / `ote-demo-2026`.
 
-## Độ tin cậy có sẵn
+## Thử lại, lỗi và phân trang
 
 1. Thử lại có giới hạn: `429` cho mọi phương thức, `502`/`503`/`504` và lỗi mạng chỉ cho `GET`/`HEAD`; chờ theo `Retry-After`, nếu không có thì backoff mũ kèm jitter; không chờ quá 30 giây (khi đó trả lỗi giới hạn kèm `retryAfter`).
 2. Timeout từng yêu cầu (mặc định 30 giây) và `User-Agent: hitechcloud-sdk-<ngôn ngữ>/<phiên bản>`.
@@ -170,25 +180,25 @@ Mọi lời gọi của SDK được CI đối chiếu với [`openapi.json`](op
 
 | Ngôn ngữ | Gói | Trạng thái |
 |----------|-----|-----------|
-| Python | `hitechcloud-sdk` (git tag; PyPI sau) | ✅ v2 (thử lại, làm mới, 2FA) |
-| TypeScript / Node.js | `hitechcloud-sdk` (tệp .tgz trong release; npm sau) | ✅ v2 (thử lại, làm mới, 2FA) |
-| PHP | `hitechcloud/sdk` (Composer) | ✅ v2 (thử lại, làm mới, 2FA) |
-| Go | `github.com/hitechcloudvn/hitechcloud-sdk/sdk/go/v2` | ✅ v2 (thử lại, làm mới, 2FA) |
-| Ruby | `hitechcloud` (GitHub Packages / git) | ✅ v2 (thử lại, làm mới, 2FA) |
-| Java | `vn.hitechcloud:hitechcloud-sdk` (GitHub Packages) | ✅ v2 (thử lại, làm mới, 2FA) |
-| C# | `HiTechCloud.SDK` (build từ mã nguồn) | ✅ v2 (thử lại, làm mới, 2FA) |
-| Kotlin | `vn.hitechcloud:hitechcloud-sdk-kotlin` (GitHub Packages) | ✅ v2 (retry, refresh, 2FA) |
-| Swift | `HiTechCloudSDK` (SwiftPM, root `Package.swift`) | ✅ v2 (retry, refresh, 2FA) |
-| Rust | `hitechcloud-sdk` (crates.io) | ✅ v2 (thử lại, làm mới, 2FA) |
-| Dart/Flutter | `hitechcloud_sdk` (git; pub.dev sau) | ✅ v2 (retry, refresh, 2FA) |
-| R | `hitechcloudsdk` (CRAN) | ✅ |
-| Julia | `HiTechCloudSDK.jl` | ✅ |
-| Clojure | `hitechcloud/sdk` (Clojars) | ✅ |
-| OCaml | `hitechcloud-sdk` (opam) | ✅ |
-| Objective-C | HiTechCloudSDK (CocoaPods) | ✅ |
-| Shell (Bash) | `hitechcloud.sh` | ✅ |
-| PowerShell | `HiTechCloud.SDK` | ✅ |
-| C (libcurl) | `libhitechcloud` | ✅ |
+| Python | `hitechcloud-sdk` (git tag; PyPI sau) | v2 (thử lại, làm mới, 2FA) |
+| TypeScript / Node.js | `hitechcloud-sdk` (tệp .tgz trong release; npm sau) | v2 (thử lại, làm mới, 2FA) |
+| PHP | `hitechcloud/sdk` (Composer) | v2 (thử lại, làm mới, 2FA) |
+| Go | `github.com/hitechcloudvn/hitechcloud-sdk/sdk/go/v2` | v2 (thử lại, làm mới, 2FA) |
+| Ruby | `hitechcloud` (GitHub Packages / git) | v2 (thử lại, làm mới, 2FA) |
+| Java | `vn.hitechcloud:hitechcloud-sdk` (GitHub Packages) | v2 (thử lại, làm mới, 2FA) |
+| C# | `HiTechCloud.SDK` (build từ mã nguồn) | v2 (thử lại, làm mới, 2FA) |
+| Kotlin | `vn.hitechcloud:hitechcloud-sdk-kotlin` (GitHub Packages) | v2 (thử lại, làm mới, 2FA) |
+| Swift | `HiTechCloudSDK` (SwiftPM, root `Package.swift`) | v2 (thử lại, làm mới, 2FA) |
+| Rust | `hitechcloud-sdk` (crates.io) | v2 (thử lại, làm mới, 2FA) |
+| Dart/Flutter | `hitechcloud_sdk` (git; pub.dev sau) | v2 (thử lại, làm mới, 2FA) |
+| R | `hitechcloudsdk` (`sdk/r`) | v1, build từ mã nguồn |
+| Julia | `HiTechCloudSDK.jl` | v1, build từ mã nguồn |
+| Clojure | `hitechcloud/sdk` (`sdk/clojure`) | v1, build từ mã nguồn |
+| OCaml | `hitechcloud-sdk` (`sdk/ocaml`) | v1, build từ mã nguồn |
+| Objective-C | HiTechCloudSDK (`sdk/objc`) | v1, build từ mã nguồn |
+| Shell (Bash) | `hitechcloud.sh` | v1, build từ mã nguồn |
+| PowerShell | `HiTechCloud.SDK` | v1, build từ mã nguồn |
+| C (libcurl) | `libhitechcloud` | v1, build từ mã nguồn |
 
 Các ngôn ngữ còn lại (R, Julia, Clojure, OCaml, Objective-C, Shell, PowerShell, C, F#) là **v1, cộng đồng duy trì, không được kiểm trong CI**: không có thử lại/làm mới/2FA, path đã kèm `/api` nên dùng URL gốc không có `/api` (`https://api.hitechcloud.vn`, OTE `https://ote.hitechcloud.vn`, có sẵn preset từ 2.3.0). Tham số path truyền theo tên, ví dụ `id=123` điền vào `{id}`; trước 2.3.0 placeholder bị gửi nguyên văn nên các lời gọi đó hỏng. Nên dùng SDK v2 cho môi trường thật.
 
@@ -271,7 +281,7 @@ cd sdk/python && pip install -e ".[dev]" && ruff check . && pytest
 cd sdk/go && go vet ./... && go test ./...
 cd sdk/php && composer install && vendor/bin/phpunit
 cd sdk/rust && cargo fmt --check && cargo clippy --all-targets --all-features -- -D warnings && cargo test --all-features
-python3 tools/check_spec_paths.py   # every SDK call must exist in openapi.json
+python3 tools/check_spec_paths.py   # mọi lời gọi của SDK phải có trong openapi.json
 ```
 
 Kiểm thử thật (chỉ đọc) chỉ chạy khi có `HITECHCLOUD_TOKEN` (hoặc `HITECHCLOUD_USERNAME`/`HITECHCLOUD_PASSWORD`); CI bỏ qua.
@@ -283,3 +293,7 @@ Xem [CONTRIBUTING.vi.md](CONTRIBUTING.vi.md), [CHANGELOG.vi.md](CHANGELOG.vi.md)
 ## Hỗ trợ
 
 Mở phiếu hỗ trợ trên my.hitechcloud.vn, hoặc issue tại <https://github.com/hitechcloudvn/hitechcloud-sdk/issues>. Trạng thái dịch vụ: <https://hitechcloud.vn/trang-thai-dich-vu/>.
+
+## Tài liệu dự án
+
+[Giấy phép](LICENSE) · [Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.vi.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md) · [Nhật ký thay đổi](CHANGELOG.vi.md)
